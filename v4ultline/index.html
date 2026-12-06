@@ -1668,6 +1668,75 @@ h1,h2,.s-head h2,.row-head h2,.hq-head h2,.xhead h1,.guide-kick,.st-top b{font-f
 .s-head h2,.row-head h2,.hq-head h2{line-height:.98}
 .num,.mono,[class*="num"]{font-variant-numeric:tabular-nums}
 .btn{letter-spacing:-.005em}
+
+/* ===== Pass 6: PIPELINE on one screen ===== */
+.pline{position:relative;z-index:2;padding-block:calc(var(--sec) * .75) var(--sec)}
+.pline .pipe-word{position:relative;top:auto;left:auto;right:auto;z-index:1;margin:0;font-size:clamp(56px,13.6vw,230px)}
+.pline-lede{position:relative;z-index:3;text-align:center;margin:clamp(14px,1.6vw,22px) auto 0;max-width:40em;padding-inline:20px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#C3CBDD}
+.pline-lede span{color:var(--muted)}
+.pline-stage{position:relative;z-index:2;margin-top:clamp(4px,1vw,12px);aspect-ratio:16/5.4;touch-action:pan-y;user-select:none}
+html.car3d-ready .pline-stage{cursor:grab}
+html.car3d-ready .pline-stage.drag{cursor:grabbing}
+.pline-stage .show-fb{position:absolute;left:50%;top:56%;width:min(58%,700px);transform:translate(-50%,-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:opacity .8s}
+html.car3d-ready .pline-stage .show-fb{opacity:0}
+.pline-kick{position:absolute;left:0;top:8px;margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.pline-stage .drag-hint{position:absolute;left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%);font-size:14px}
+.psteps{list-style:none;margin:clamp(18px,2vw,28px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;z-index:3}
+.pstep{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 18px 18px;border-radius:22px;border:1px solid var(--line-2);
+  background:linear-gradient(180deg,rgba(30,32,50,.78),rgba(14,13,22,.82));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;outline:none;
+  transition:border-color .5s var(--ease),background .5s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pstep:hover,.pstep.on{border-color:rgba(153,179,198,.42)}
+.pstep.on{background:linear-gradient(180deg,rgba(48,56,84,.86),rgba(18,17,28,.88));transform:translateY(-4px);box-shadow:0 28px 60px -34px rgba(0,0,0,.9),0 0 0 1px rgba(211,215,231,.08) inset}
+.pstep:focus-visible{box-shadow:0 0 0 2px rgba(211,215,231,.6)}
+.ps-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px}
+.ps-bar{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(153,179,198,.15);overflow:hidden;margin-bottom:8px}
+.ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#99B3C6,#D3D7E7);transform-origin:left;transform:scaleX(clamp(0,calc(var(--pp,0) * 4 - var(--i)),1));transition:transform .2s linear}
+.ps-n{font-family:var(--f-mono);font-size:12.5px;color:var(--dim);transition:color .4s}
+.ps-name{font-size:12.5px;color:var(--muted)}
+.ps-pct{font-family:var(--f-mono);font-size:11.5px;color:var(--dim);padding:2px 8px;border:1px solid var(--line-2);border-radius:999px;transition:color .4s,border-color .4s}
+.pstep.on .ps-n,.pstep.on .ps-pct{color:var(--lime)}
+.pstep.on .ps-pct{border-color:rgba(211,215,231,.35)}
+.pstep .st-top b{display:block;margin:0;font-size:clamp(19px,1.55vw,23px);line-height:1.12}
+.pstep .st-top p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#C3CBDD}
+.pstep .st-ex{margin-top:auto;padding:14px;border-radius:16px;background:rgba(9,8,14,.6);backdrop-filter:none;-webkit-backdrop-filter:none;opacity:.72;transition:opacity .5s var(--ease),border-color .5s}
+.pstep.on .st-ex{opacity:1;border-color:rgba(153,179,198,.3)}
+.pstep .ex-l{margin-bottom:10px}
+.pstep .ex-opts{grid-template-columns:minmax(0,1fr);gap:6px}
+.pstep .ex-opts div{display:flex;align-items:baseline;gap:8px;padding:8px 10px}
+.pstep .ex-opts span{margin:0;font-size:12px}
+.pstep .paints{grid-template-columns:minmax(0,1fr);gap:6px}
+.pstep .paint{padding:7px 12px 7px 8px}
+.pstep .paint span:not(.pv){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pline .pstep .show-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pline .pstep .show-acts .btn{padding:0 10px;font-size:12.5px;white-space:nowrap;justify-content:center;width:100%}
+.pstep .ex-opts div{padding:7px 10px}
+@media (max-width:860px){.psteps{align-items:flex-start}.pstep .st-ex{margin-top:6px}}
+.pstep .show-acts{margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+.pstep .preel-win,.pstep .preel-strip div{height:44px}
+.pstep .preel-strip div{font-size:15px;padding:0 12px}
+.pstep .ex-row.big b{font-size:26px}
+.ex-bar i{transition:width 1.4s cubic-bezier(.22,1,.36,1) .25s}
+.psteps .ex-bar i{width:10%}
+.psteps .pstep:not(.counted) .ex-bar i{width:0}
+.pstep.on .ex-bar i{animation:barGlow 2.6s ease-in-out 1.6s infinite}
+.pstep.on .ex-bar::after{animation:gridRun 2.6s cubic-bezier(.5,0,.3,1) 1.4s infinite}
+.pstep.on .ex-row.big b{text-shadow:0 0 22px rgba(153,179,198,.55)}
+.psteps-dots{display:none}
+.pline .show-credit{position:static;margin:18px 0 0;text-align:right;max-width:none}
+@media (max-width:1180px) and (min-width:861px){.psteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .pline-stage{aspect-ratio:4/3.1;margin-inline:-20px}
+  .pline-kick{left:20px}
+  .pline-lede span{display:block}
+  .psteps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:6px 20px 10px;scroll-padding-inline:20px}
+  .psteps::-webkit-scrollbar{display:none}
+  .pstep{flex:0 0 min(84vw,360px);scroll-snap-align:center;transform:none!important}
+  .psteps-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .psteps-dots i{width:7px;height:7px;border-radius:50%;background:rgba(153,179,198,.25);transition:background .4s,width .4s var(--ease)}
+  .psteps-dots i.on{width:22px;border-radius:4px;background:#D3D7E7}
+  .pline .show-credit{text-align:center;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.pstep,.ps-bar i{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1735,49 +1804,47 @@ h1,h2,.s-head h2,.row-head h2,.hq-head h2,.xhead h1,.guide-kick,.st-top b{font-f
   </div>
 </section>
 
-<section class="show pg-h" id="showroom" aria-labelledby="showH">
-  <div class="show-pin">
-    <img class="show-fb" id="showFb" src="cars/911.webp" alt="Porsche 911 Carrera">
-    <div class="drag-hint" id="dragHint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag to look around</div>
-    <h2 class="pipe-word" id="showH" aria-label="The pipeline: how a car goes from Spin to your share"><span class="pw-row" aria-hidden="true"><span class="pl" style="--i:0"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:1"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:2"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:3"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span><span class="pl" style="--i:4"><span class="pl-b">L</span><span class="pl-f">L</span><span class="pl-g">L</span></span><span class="pl" style="--i:5"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:6"><span class="pl-b">N</span><span class="pl-f">N</span><span class="pl-g">N</span></span><span class="pl" style="--i:7"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span></span></h2>
-    <div class="wrap show-grid">
-      <div class="show-copy">
-        <p class="show-kick">Project #1847 · Porsche 911 Carrera 4S</p>
-        <ol class="chap" id="chap">
-          <li class="on">
-            <div class="st-top"><span class="st-n">Step 01 <i>25%</i></span><b>The Spin picks the car</b><p>The Street Vault pool filled at $90,000. The Spin ran across every car in the vault and landed on this 911. It was bought the same week.</p></div>
+<section class="pline pg-h" id="showroom" aria-labelledby="showH">
+  <h2 class="pipe-word" id="showH" aria-label="The pipeline: how a car goes from Spin to your share"><span class="pw-row" aria-hidden="true"><span class="pl" style="--i:0"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:1"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:2"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:3"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span><span class="pl" style="--i:4"><span class="pl-b">L</span><span class="pl-f">L</span><span class="pl-g">L</span></span><span class="pl" style="--i:5"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:6"><span class="pl-b">N</span><span class="pl-f">N</span><span class="pl-g">N</span></span><span class="pl" style="--i:7"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span></span></h2>
+  <p class="pline-lede">How a car goes from a pool to your share, in four steps. <span>Hover or tap a step to see it on the car.</span></p>
+  <div class="wrap">
+    <div class="pline-stage" id="showStage">
+      <img class="show-fb" id="showFb" src="cars/911.webp" alt="Porsche 911 Carrera">
+      <p class="pline-kick">Project #1847 · Porsche 911 Carrera 4S</p>
+      <div class="drag-hint" id="dragHint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag to look around</div>
+    </div>
+    <ol class="psteps" id="chap">
+      <li class="pstep on" data-i="0" tabindex="0" style="--i:0">
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">01</span><span class="ps-name">Spin</span><span class="ps-pct num">25%</span></div>
+        <div class="st-top"><b>The Spin picks the car</b><p>The Street Vault pool filled at $90,000. The Spin ran across every car in the vault and landed on this 911. It was bought the same week.</p></div>
             <div class="st-ex"><span class="ex-l">Example · Spin #0218</span>
               <div class="preel" id="preel" aria-hidden="true"><div class="preel-win"><div class="preel-strip" id="reelStrip"></div></div><span class="preel-tag" id="reelTag">Landed</span></div>
               <p class="ex-note">Pool $90,000 · 214 owners · 13 cars in the draw</p></div>
-          </li>
-          <li>
-            <div class="st-top"><span class="st-n">Step 02 <i>50%</i></span><b>Your share is real metal</b><p>Your share is your amount divided by the pool. Its value follows the price of the car, and so does yours.</p></div>
+      </li>
+      <li class="pstep" data-i="1" tabindex="0" style="--i:1">
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">02</span><span class="ps-name">Share</span><span class="ps-pct num">50%</span></div>
+        <div class="st-top"><b>Your share is real metal</b><p>Your share is your amount divided by the pool. Its value follows the price of the car, and so does yours.</p></div>
             <div class="st-ex"><span class="ex-l">Example · $9,000 in</span>
               <div class="ex-share num"><div class="ex-row"><span>Pool</span><b>$90,000</b></div><div class="ex-row"><span>You put in</span><b>$9,000</b></div>
               <div class="ex-bar"><i></i></div><div class="ex-row big"><span>Your share</span><b>10%</b></div></div>
               <p class="ex-note">10% of the car · 10% of every vote · 10% of any income</p></div>
-          </li>
-          <li>
-            <div class="st-top"><span class="st-n">Step 03 <i>75%</i></span><b>Owners vote on the colour</b><p>This month the owners are choosing a wrap. Every share is a weighted vote. Pick one to cast your 10%.</p></div>
+      </li>
+      <li class="pstep" data-i="2" tabindex="0" style="--i:2">
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">03</span><span class="ps-name">Colour vote</span><span class="ps-pct num">75%</span></div>
+        <div class="st-top"><b>Owners vote on the colour</b><p>This month the owners are choosing a wrap. Every share is a weighted vote. Pick one to cast your 10%.</p></div>
             <div class="st-ex"><span class="ex-l">Live vote · wrap colour</span>
               <div class="paints" id="paints" role="group" aria-label="Wrap colour vote"></div>
               <p class="vote-note" id="voteNote">Your 10% hasn't been cast yet. The vote closes in 4 days.</p></div>
-          </li>
-          <li>
-            <div class="st-top"><span class="st-n">Step 04 <i>100%</i></span><b>Then on what it does next</b><p>Put it out on Yield, Hold it, or Recycle it into a new pool. Every option is a vote, weighted by share.</p></div>
+      </li>
+      <li class="pstep" data-i="3" tabindex="0" style="--i:3">
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">04</span><span class="ps-name">Next move</span><span class="ps-pct num">100%</span></div>
+        <div class="st-top"><b>Then on what it does next</b><p>Put it out on Yield, Hold it, or Recycle it into a new pool. Every option is a vote, weighted by share.</p></div>
             <div class="st-ex"><span class="ex-l">Example · next vote</span>
               <div class="ex-opts"><div><b>Yield</b><span>Rental work, income split by share</span></div><div><b>Hold</b><span>Stays in its bay, insured</span></div><div><b>Recycle</b><span>Value rolls into the next Spin</span></div></div>
-              <div class="show-acts"><a href="#project" class="btn btn-ghost btn-sm mag">See the project <span class="arr">→</span></a><a href="#spin" class="btn btn-lime btn-sm mag">Join Spin #0219</a></div></div>
-          </li>
-        </ol>
-      </div>
-    </div>
-    <div class="pipe-scale" aria-hidden="true">
-      <div class="ps-seg" style="--i:0"><i></i><span>25%</span><b>Spin</b></div>
-      <div class="ps-seg" style="--i:1"><i></i><span>50%</span><b>Share</b></div>
-      <div class="ps-seg" style="--i:2"><i></i><span>75%</span><b>Colour vote</b></div>
-      <div class="ps-seg" style="--i:3"><i></i><span>100%</span><b>Next move</b></div>
-    </div>
+              <div class="show-acts"><a href="#project" class="btn btn-ghost btn-sm mag">The project <span class="arr">→</span></a><a href="#spin" class="btn btn-lime btn-sm mag">Join Spin</a></div></div>
+      </li>
+    </ol>
+    <div class="psteps-dots" id="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <p class="show-credit">3D model: <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by <a href="https://sketchfab.com/karolmiklas" target="_blank" rel="noopener">Karol Miklas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Compressed for the web and repainted live.</p>
   </div>
 </section>
@@ -3079,19 +3146,19 @@ idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
   $('paints').addEventListener('click',e=>{ const b=e.target.closest('.paint'); if(!b) return; const p=PAINTS[+b.dataset.i]; SH.pick=SH.pick===p.k?null:p.k; if(SH.pick) SH.cur=+b.dataset.i; renderPaints(); });
   renderPaints();
 
-  const sec=$('showroom'), lis=[...document.querySelectorAll('#chap li')], segs=[...document.querySelectorAll('.ps-seg')];
+  const sec=$('showroom'), lis=[...document.querySelectorAll('#chap li')], dots=[...document.querySelectorAll('#pdots i')], stageEl=$('showStage'), list=$('chap');
   /* step 1 example: a mini Spin that lands on the 911 */
   const REEL=['Audi RS6 Avant','BMW M4 Competition','Mercedes-AMG G63','Range Rover Sport','Lamborghini Urus','Tesla Model S Plaid','Porsche Cayenne','Aston Martin Vantage','Ferrari Roma','McLaren Artura','BMW M5','Audi R8'];
   const strip=$('reelStrip'), reel=$('preel');
-  const list=[...REEL,...REEL,...REEL.slice(0,6),'Porsche 911 Carrera 4S'];
-  strip.innerHTML=list.map((n,i)=>`<div class="${i===list.length-1?'t':''}">${n}</div>`).join('');
+  const rlist=[...REEL,...REEL,...REEL.slice(0,6),'Porsche 911 Carrera 4S'];
+  strip.innerHTML=rlist.map((n,i)=>`<div class="${i===rlist.length-1?'t':''}">${n}</div>`).join('');
   let reelPlayed=false;
   function playReel(){
     reelPlayed=true; reel.classList.remove('landed');
     const h=strip.firstElementChild.offsetHeight||52;
     strip.style.transition='none'; strip.style.transform='translateY(0)'; void strip.offsetHeight;
     const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;
-    strip.style.transition=`transform ${dur}ms cubic-bezier(.12,.72,.16,1)`; strip.style.transform=`translateY(${-(list.length-1)*h}px)`;
+    strip.style.transition=`transform ${dur}ms cubic-bezier(.12,.72,.16,1)`; strip.style.transform=`translateY(${-(rlist.length-1)*h}px)`;
     SH.spinAt=performance.now(); clearTimeout(playReel.t); playReel.t=setTimeout(()=>reel.classList.add('landed'),dur);
   }
   const clamp=v=>Math.min(1,Math.max(0,v));
@@ -3122,20 +3189,37 @@ idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
   /* step 2 example: count the share up when the step opens */
   function countShare(){
     const b=document.querySelector('#chap li:nth-child(2) .ex-row.big b'); if(!b) return;
+    lis[1].classList.remove('counted'); void lis[1].offsetWidth; lis[1].classList.add('counted');
     const t0=performance.now(), dur=RM?0:1400;
     (function f(t){ const k=dur?Math.min(1,(t-t0)/dur):1, e=1-Math.pow(1-k,3); b.textContent=Math.round(e*10)+'%'; if(k<1) requestAnimationFrame(f); })(t0);
   }
-  function measure(){
-    const r=sec.getBoundingClientRect(), span=Math.max(1,r.height-innerHeight);
-    SH.rect=r; SH.progress=clamp(-r.top/span); SH.t=clamp(1-r.top/innerHeight);
-    const c=Math.min(3,Math.floor(SH.progress*4+.0001));
-    if(c!==SH.chapter){ SH.chapter=c; lis.forEach((li,i)=>li.classList.toggle('on',i===c)); segs.forEach((g,i)=>g.classList.toggle('on',i<=c)); if(c===1) countShare(); }
-    PW.target=SH.t>=1?SH.progress:0; PW.kick();
-    if(c===0 && SH.t>.75 && !reelPlayed) playReel();
-    if((c!==0 || SH.t<.3) && reelPlayed){ reelPlayed=false; }
-    $('dragHint').classList.toggle('on',SH.ready && c===3 && SH.t>=1);
+  /* which step is lit: the one you hover or tap, otherwise the one the scroll has reached (swipe position on phones) */
+  let hoverI=-1, pinI=-1, swipeI=0;
+  const narrow=()=>innerWidth<=860;
+  function setStep(c){
+    if(c===SH.chapter) return; SH.chapter=c;
+    lis.forEach((li,i)=>li.classList.toggle('on',i===c)); dots.forEach((d,i)=>d.classList.toggle('on',i===c));
+    if(c===0) playReel(); if(c===1) countShare();
   }
-  segs[0].classList.add('on'); SH.measure=measure; addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure); measure();
+  function measure(){
+    const H=innerHeight, r=sec.getBoundingClientRect(), sr=stageEl.getBoundingClientRect(), lr=list.getBoundingClientRect();
+    SH.rect=sr; SH.t=clamp((H-sr.top)/(H*.72));
+    SH.progress=clamp((H*.98-r.top)/(r.height*.7));
+    const auto=narrow()?swipeI:Math.min(3,Math.floor(clamp((H*.92-lr.top)/(H*.62))*4+.0001));
+    setStep(hoverI>=0?hoverI:pinI>=0?pinI:auto);
+    PW.target=SH.progress; PW.kick();
+    if(SH.chapter===0 && SH.t>.6 && !reelPlayed) playReel();
+    if(SH.t<.15) reelPlayed=false;
+    $('dragHint').classList.toggle('on',SH.ready && SH.t>=1);
+  }
+  lis.forEach((li,i)=>{
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ hoverI=i; measure(); } });
+    li.addEventListener('focus',()=>{ pinI=i; measure(); });
+    li.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; pinI=i; if(narrow()) li.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); measure(); });
+  });
+  list.addEventListener('pointerleave',()=>{ hoverI=-1; measure(); });
+  list.addEventListener('scroll',()=>{ if(!narrow()) return; const w=list.scrollWidth-list.clientWidth; swipeI=w>0?Math.round(list.scrollLeft/w*3):0; pinI=-1; measure(); },{passive:true});
+  SH.measure=measure; addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure); measure();
 
   SH.status=(txt,pct)=>{ const l=$('carLoad'); if(!l) return; $('carLoadTxt').textContent=txt; if(pct!=null) $('carBar').style.width=pct+'%'; };
   /* if 3D can't run, the original photos stay and the reason is shown under the turntable */
@@ -3158,7 +3242,7 @@ if(THREE){
 
 const SH=window.VLShow, $=id=>document.getElementById(id), root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canvas=$('car3d'), stage=$('stage'), pin=document.querySelector('.show-pin');
+const canvas=$('car3d'), stage=$('stage'), pin=$('showStage');
 SH.engine=true; SH.status('Loading the car…',2);
 
 function unpack(ab){
@@ -3258,8 +3342,9 @@ function setupSplit(model){
   const box=new THREE.Box3();
   model.traverse(o=>{ if(o.isMesh && !(o.material&&o.material.name==='Material')) box.expandByObject(o); });
   const sz=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
-  const alongX=sz.x>sz.z; AX.set(alongX?1:0,0,alongX?0:1);
-  SPL.m0=alongX?box.min.x:box.min.z; SPL.m1=alongX?box.max.x:box.max.z; SPL.len=SPL.m1-SPL.m0; SPL.c=c;
+  /* the axis points from the nose to the tail, so the real 10% that stays solid is the rear of the car */
+  const alongX=sz.x>sz.z; AX.set(alongX?-1:0,0,alongX?0:-1);
+  SPL.m0=-(alongX?box.max.x:box.max.z); SPL.m1=-(alongX?box.min.x:box.min.z); SPL.len=SPL.m1-SPL.m0; SPL.c=c;
   solidPlane.normal.copy(AX); gridPlane.normal.copy(AX).negate();
   const mats=new Set(), add=[];
   model.traverse(o=>{ if(!o.isMesh) return; const m=o.material; if(m&&m.name==='Material') return; (Array.isArray(m)?m:[m]).forEach(x=>mats.add(x)); add.push(o); });
@@ -3323,7 +3408,7 @@ function bindDrag(el,skip){
   const end=()=>{ if(dragging===el){ dragging=null; el.classList.remove('drag'); } };
   el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
 }
-bindDrag(stage,'.gchip,a,button'); bindDrag(pin,'.show-copy,a,button');
+bindDrag(stage,'.gchip,a,button'); bindDrag(pin,'a,button');
 
 /* render only while the hero or the showroom is on screen */
 let onScreen=new Set(), raf=0;
@@ -3341,12 +3426,13 @@ function loop(now){
   /* where the car sits on screen: the hero turntable, then the showroom's right side */
   const sr=stage.getBoundingClientRect();
   const hx=sr.left+sr.width/2, hy=sr.top+sr.height*(mobile?.6:.56), hpx=Math.min(sr.width*(mobile?.92:.74),960);
-  let sx=mobile?W/2:W*.67, sy=mobile?H*.37:H*.53, spx=mobile?W*.9:Math.min(W*.5,800);
-  const rb=SH.rect; if(rb && rb.bottom<H) sy+=rb.bottom-H; /* leave with the section */
+  const pr=pin.getBoundingClientRect();
+  const sx=pr.left+pr.width/2, sy=pr.top+pr.height*.56, spx=Math.min(pr.width*(mobile?.96:.6),880);
   const X=lerp(hx,sx,T), Y=lerp(hy,sy,T), PX=lerp(hpx,spx,T);
   /* orientation: slow turntable in the hero, scripted path in the showroom */
   const time=(now-t0)/1000, turn=.35+(reduce?0:time*.42);
-  const P=pathAt(p);
+  const K=KEYS[Math.min(3,SH.chapter||0)], sway=reduce||dragging?0:Math.sin(time*.35)*.22;
+  const P={yaw:K.yaw+sway, pitch:K.pitch};
   let spinOff=0; if(SH.spinAt&&!reduce){ const st=(now-SH.spinAt)/2400; if(st<1) spinOff=-Math.PI*2*(1-Math.pow(1-st,3)) + Math.PI*2; }
   const wantYaw=turn+wrap(P.yaw-turn)*T+drag+spinOff*T, wantPitch=lerp(.15,P.pitch,T);
   if(!dragging){ dragV*=.92; drag+=dragV; }
@@ -3363,7 +3449,7 @@ function loop(now){
 
   /* paint: chapter 3 walks through the options unless the visitor voted */
   let idx=SH.pick?SH.PAINTS.findIndex(x=>x.k===SH.pick):0;
-  if(!SH.pick && T>.99 && p>.5 && p<.86){ idx=Math.min(3,Math.floor((p-.5)/.3*4)); }
+  if(!SH.pick && T>.99 && SH.chapter===2){ idx=reduce?1:Math.floor(time/1.7)%4; }
   SH.setCur(idx); paintTarget.set(SH.PAINTS[idx].hex); paint.color.lerp(paintTarget,reduce?1:1-Math.exp(-dt*3.5));
 
   /* headlights come on once */

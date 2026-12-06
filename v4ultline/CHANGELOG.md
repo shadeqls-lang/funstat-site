@@ -5,6 +5,25 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-06 · Real 10% at the rear, PIPELINE on one screen
+
+### Hero split
+- The real 10% is now the **rear** of the car (tail lights, plate, bumper). The other 90%, from the nose back, turns into the grid. The scan sweeps from the nose towards the tail, and the light pulses run the same way, into your share.
+
+### PIPELINE redesigned for reading
+- Before, the block was pinned for about 5 screens of scrolling and showed only one step at a time.
+- Now it is a normal section, about 1.5 screens tall:
+  - the PIPELINE word fills with light as you scroll past;
+  - the 3D car sits under it;
+  - all four steps sit side by side under the car (Spin, Share, Colour vote, Next move), each with its description on top and its example at the bottom.
+- **Hover or tap a step** and the car reacts. Step 1 replays the Spin and the car does a full turn. Step 2 fills and counts the share. Step 3 cycles the wrap colours on the car, or shows your pick. Each step has its own camera angle. Without hovering, the lit step follows the scroll.
+- Each card has its own progress bar (25 / 50 / 75 / 100%), which fills with the scroll.
+- Colour vote: the options are listed one per row, so names and percentages no longer overlap.
+- Phones: the steps are a swipeable row with dots under it, so there is no long vertical scroll.
+- Drag the car to look around, as before.
+
+---
+
 ## 2026-11-14 · Hover fixes, typography, page upgrades
 
 ### Bugs fixed
