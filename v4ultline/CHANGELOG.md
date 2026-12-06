@@ -5,6 +5,35 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-06 · One header on every page, first cleanup pass
+
+### Same top on every page
+- New shared header on all five pages (`vl.css` + `vl.js`):
+  - logo;
+  - Home · How it works · Market · Roadmap, with the current page marked;
+  - demo balance · Profile (with project count) · Join Spin.
+- Pages with sections get a second row of section links in the same style, which follows the scroll:
+  - explore: Six steps … FAQ;
+  - profile: Profit, Cards, Achievements, Activity, plus "Copy profile link";
+  - roadmap: its phases;
+  - market: the breadcrumb.
+- Phones: logo, Join Spin and a menu button that opens a full list of pages with the balance.
+- One demo notice on every page instead of three different ones.
+- The demo balance is shared: the market now trades with the same USDC as the Spin and the profile (it used to start its own 100,000).
+- Anchor jumps account for the header height on every page.
+
+### Cleanup ("AI look")
+- Headings are one plain line in one colour. The grey second half is gone, as are the closing periods (e.g. "From pool to payout in six steps", "What ships next", "Where your profit came from").
+- Hero headline: "A share of the whole car", solid colour, no gradient.
+- Small labels are no longer UPPERCASE with wide tracking on any page. The Spin garage signage keeps its caps, because it is a sign.
+- Display headings drop from 760–800 to 600.
+- Primary buttons are a flat off-white with dark text: no gradient, no shine sweep, no glow.
+- Removed: floating hero chips, pulsing turntable rings, glow blob under the vault, hotspot pings, glow on the share chip and bars, looping glow on the PIPELINE word, film grain, hero parallax.
+- Removed the 01 / 02 / 03 numbers on cards, tiles and Pipeline steps, and the duplicate jump-chips on explore (the section row replaces them).
+- Cards use a 16px radius, and hover is a 2px lift instead of a big jump.
+
+---
+
 ## 2026-12-06 · Lighter, smoother, calmer car
 
 ### Hero car

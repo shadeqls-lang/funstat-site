@@ -179,7 +179,7 @@ header.site .wrap{display:flex;align-items:center;gap:22px;height:64px}
 @keyframes flash{from{background:rgba(211,215,231,.12)}}
 
 /* side: ticket, position, vote */
-.side{display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.side{display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px)}
 @media (max-width:1080px){.side{position:static}}
 .ticket .tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:14px}
 .ticket .tabs button{height:40px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:600;cursor:pointer}
@@ -307,16 +307,38 @@ p,li,dd{text-wrap:pretty}
 h1,h2{font-stretch:112%;letter-spacing:-.038em}
 .num,[class*="num"]{font-variant-numeric:tabular-nums}
 </style>
+<link rel="stylesheet" href="vl.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div class="page">
-<div class="preview"><div class="wrap"><span><b>Roadmap preview.</b> The share market is not live yet. Everything here runs on demo USDC in your browser.</span><a href="index.html">Back to Vaultline</a></div></div>
-<header class="site">
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline<i>.</i></span></a>
-    <nav class="crumb" aria-label="Breadcrumb"><a href="#" id="crumbMk">Share market</a><span id="crumbP" hidden></span></nav>
-    <div class="hdr-r"><div class="balance num"><span class="lbl">USDC</span><b id="bal">100,000</b></div><a href="index.html" class="btn btn-ghost btn-sm">Home</a><a href="profile.html" class="btn btn-ghost btn-sm">Profile</a></div>
+
+<div class="vn-note"><span>Concept demo. Everything runs on demo USDC in your browser, nothing here is real money.</span><span class="vn-18">18+</span></div>
+<header class="vlnav" id="vlnav">
+  <div class="vn-in">
+    <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+    <nav class="vn-links" aria-label="Site">
+      <a href="index.html" data-page="index">Home</a>
+      <a href="explore.html" data-page="explore">How it works</a>
+      <a href="marketplace.html" data-page="marketplace">Market</a>
+      <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    </nav>
+    <div class="vn-right">
+      <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
+      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
+      <button type="button" id="openDrawer" hidden></button>
+      <a href="explore.html#spin" class="vn-cta" id="hdrSpin">Join Spin</a>
+      <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="vn-sub"><div class="vn-in"><nav class="vn-crumb" aria-label="Breadcrumb"><a href="#" id="crumbMk">Share market</a><span id="crumbP" hidden></span></nav></div></div>
+  <div class="vn-sheet" id="vnSheet">
+    <a href="index.html" data-page="index">Home</a>
+    <a href="explore.html" data-page="explore">How it works</a>
+    <a href="marketplace.html" data-page="marketplace">Market</a>
+    <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="profile.html" data-page="profile">Profile</a>
+    <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
 </header>
 
@@ -325,7 +347,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   <section id="list" class="wrap">
     <div class="hero">
       <div>
-        <h1>Share Market. <em>Buy into a car that already exists.</em></h1>
+        <h1>Buy into a car that already exists</h1>
         <p>Every project has its own market. Owners list any part of their share at their price, buyers take all or part of it, and ownership moves the moment the trade settles.</p>
       </div>
       <div class="kpis num">
@@ -378,7 +400,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   <!-- rules -->
   <section class="wrap rules" id="rules" aria-labelledby="rulesH">
     <div class="s-head">
-      <h2 id="rulesH">How the market works. <em>Start to finish.</em></h2>
+      <h2 id="rulesH">How the market works</h2>
       <p>The full path for a seller and a buyer, from the first listing to the moment the share changes hands.</p>
     </div>
     <div class="paths">
@@ -465,7 +487,10 @@ P.forEach(p=>{
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const W=new Set((()=>{ try{ return JSON.parse(localStorage.getItem('vl-watch')||'[]'); }catch(e){ return []; } })());
 const saveW=()=>{ try{ localStorage.setItem('vl-watch',JSON.stringify([...W])); }catch(e){} };
-const S={usdc:100000, vf:'all', q:'', cur:null, side:'buy', bmode:'now', range:30, buyPct:1, offerPct:1, offerPer:0, sellPct:1, sellPer:0, sellMode:'list'};
+/* the demo balance is shared with the rest of the site */
+const VLKEY='vaultline-v10';
+function vlLoad(){ try{ return JSON.parse(localStorage.getItem(VLKEY)||'null')||{}; }catch(e){ return {}; } }
+const S={usdc:(typeof vlLoad().usdc==='number'?vlLoad().usdc:25000), vf:'all', q:'', cur:null, side:'buy', bmode:'now', range:30, buyPct:1, offerPct:1, offerPer:0, sellPct:1, sellPer:0, sellMode:'list'};
 const FEE=.025, CAP=50, MINLOT=.5;
 const listed=p=>p.asks.filter(a=>a.you).reduce((s,a)=>s+a.pct,0);
 const free=p=>Math.max(0,p.mine-listed(p));
@@ -692,7 +717,8 @@ function execute(){
   }
   refresh(true);
 }
-function refresh(fresh,passive){ $('bal').textContent=Math.round(S.usdc).toLocaleString('en-US'); if(S.cur){ renderHead(); renderChart(); renderBook(); renderTrades(fresh); if(!(passive && $('ticket').contains(document.activeElement))) renderTicket(); renderPos(); } else renderList(); }
+function refresh(fresh,passive){ $('balHdr').textContent=Math.round(S.usdc).toLocaleString('en-US');
+  try{ const st=vlLoad(); if(st.usdc!==S.usdc){ st.usdc=S.usdc; localStorage.setItem(VLKEY,JSON.stringify(st)); } }catch(e){} if(S.cur){ renderHead(); renderChart(); renderBook(); renderTrades(fresh); if(!(passive && $('ticket').contains(document.activeElement))) renderTicket(); renderPos(); } else renderList(); }
 
 /* ---------- position + vote ---------- */
 function renderPos(){
@@ -725,6 +751,8 @@ route();
 </script>
 <script>window.SOFT_REVEAL=['#rules h2','#rules .path','#rules .rule','.kpi'];</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.VL_OWN_BALANCE=true;</script>
+<script src="vl.js"></script>
 <script src="soft.js"></script>
 </body>
 </html>

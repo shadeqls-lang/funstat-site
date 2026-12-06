@@ -151,7 +151,7 @@ header.site .wrap{display:flex;align-items:center;gap:24px;height:64px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1 .l > span{animation:none}}
 
 /* the 3D card */
-.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);height:620px;perspective:1600px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);height:620px;perspective:1600px;display:flex;flex-direction:column;align-items:center;gap:26px}
 .cardwrap{position:relative;width:340px;aspect-ratio:5/7.2;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.3,.7,.15,1);transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg)) rotateZ(-2deg)}
 .cardwrap .edge{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,#5A6A8C,#2A3150 60%,#1A1630);transform:translateZ(var(--z))}
 .face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;padding:20px;gap:14px;
@@ -246,7 +246,7 @@ header.site .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .vbtn[aria-pressed="true"]{background:var(--mist);color:#221831;border-color:var(--mist)}
 .vbtn[aria-pressed="true"] svg{transform:translateY(-2px)}
 .vbtn[disabled]{opacity:.4;cursor:not-allowed}
-.vside{border:1px solid var(--line);border-radius:22px;background:rgba(14,11,22,.6);padding:22px;display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+.vside{border:1px solid var(--line);border-radius:22px;background:rgba(14,11,22,.6);padding:22px;display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 128px)}
 .vside h4{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .vleft{display:flex;gap:8px}
 .vleft i{flex:1;height:8px;border-radius:4px;background:rgba(211,215,231,.08);transition:background .3s}
@@ -365,17 +365,39 @@ p,li,dd{text-wrap:pretty}
 h1,h2{font-stretch:112%;letter-spacing:-.038em}
 .num,[class*="num"]{font-variant-numeric:tabular-nums}
 </style>
+<link rel="stylesheet" href="vl.css">
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
-<header class="site">
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline<i>.</i></span></a>
-    <nav class="hnav" aria-label="Roadmap"><a href="#overview">Overview</a><a href="#market">Share Market</a><a href="#showroom">3D Showroom</a><a href="#racing">Race Manager</a><a href="#upgrade">Upgrade Spin</a><a href="#shipped">Shipped</a><a href="#vote">Vote</a><a href="#faq">FAQ</a></nav>
-    <div class="hdr-r"><a href="index.html" class="btn btn-ghost btn-sm">Back to site</a></div>
+<div class="vn-note"><span>Concept demo. Everything runs on demo USDC in your browser, nothing here is real money.</span><span class="vn-18">18+</span></div>
+<header class="vlnav" id="vlnav">
+  <div class="vn-in">
+    <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+    <nav class="vn-links" aria-label="Site">
+      <a href="index.html" data-page="index">Home</a>
+      <a href="explore.html" data-page="explore">How it works</a>
+      <a href="marketplace.html" data-page="marketplace">Market</a>
+      <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    </nav>
+    <div class="vn-right">
+      <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
+      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
+      <button type="button" id="openDrawer" hidden></button>
+      <a href="explore.html#spin" class="vn-cta" id="hdrSpin">Join Spin</a>
+      <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="vn-sub"><div class="vn-in"><nav aria-label="On this page"><a href="#overview">Overview</a><a href="#market">Share Market</a><a href="#showroom">3D Showroom</a><a href="#racing">Race Manager</a><a href="#upgrade">Upgrade Spin</a><a href="#shipped">Shipped</a><a href="#vote">Vote</a><a href="#faq">FAQ</a></nav></div></div>
+  <div class="vn-sheet" id="vnSheet">
+    <a href="index.html" data-page="index">Home</a>
+    <a href="explore.html" data-page="explore">How it works</a>
+    <a href="marketplace.html" data-page="marketplace">Market</a>
+    <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="profile.html" data-page="profile">Profile</a>
+    <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
 </header>
-<nav class="mnav" aria-label="Roadmap sections"><div class="wrap" id="mnav"></div></nav>
+<nav class="mnav" aria-label="Roadmap sections" hidden><div class="wrap" id="mnav"></div></nav>
 
 <main id="top">
   <section class="hero">
@@ -396,7 +418,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   </section>
 
   <section class="tl-sec wrap" aria-labelledby="tlH">
-    <div class="sec-h rv"><h2 id="tlH">One phase at a time. <em>In this order.</em></h2><p>Each phase builds on the one before it. The bar under every title shows how far it has come, from first idea to live.</p></div>
+    <div class="sec-h rv"><h2 id="tlH">One phase at a time</h2><p>Each phase builds on the one before it. The bar under every title shows how far it has come, from first idea to live.</p></div>
     <div class="tl-grid">
       <div class="tl" id="tl"><span class="fill"></span></div>
       <aside class="stage" aria-hidden="true">
@@ -411,12 +433,12 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   </section>
 
   <section class="ship-sec wrap" id="shipped" aria-labelledby="shH">
-    <div class="sec-h rv"><h2 id="shH">Recently shipped. <em>Already in your hands.</em></h2><p>The newest pieces of Vaultline, most recent first.</p></div>
+    <div class="sec-h rv"><h2 id="shH">Recently shipped</h2><p>The newest pieces of Vaultline, most recent first.</p></div>
     <div class="ship" id="ship"></div>
   </section>
 
   <section class="vote-sec wrap" id="vote" aria-labelledby="vH">
-    <div class="sec-h rv"><h2 id="vH">What should come next? <em>You pick.</em></h2><p>You get three votes. Put them on what you want built first, and change them any time.</p></div>
+    <div class="sec-h rv"><h2 id="vH">What should come next?</h2><p>You get three votes. Put them on what you want built first, and change them any time.</p></div>
     <div class="vote">
       <div class="vlist rv" id="vlist"></div>
       <aside class="vside rv" style="transition-delay:.08s">
@@ -429,7 +451,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   </section>
 
   <section class="idea-sec wrap" id="ideas" aria-labelledby="iH">
-    <div class="sec-h rv"><h2 id="iH">Shape the roadmap. <em>Tell us what's missing.</em></h2><p>Every idea is read by the team. The ones owners ask for most end up in the vote above.</p></div>
+    <div class="sec-h rv"><h2 id="iH">Tell us what's missing</h2><p>Every idea is read by the team. The ones owners ask for most end up in the vote above.</p></div>
     <div class="idea">
       <form class="box rv" id="ideaF" novalidate>
         <h3>Suggest a feature</h3>
@@ -456,7 +478,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
 
   <section class="faq-sec wrap" id="faq" aria-labelledby="fH">
     <div class="faq-grid">
-      <div class="sec-h rv"><h2 id="fH">Roadmap <em>questions.</em></h2><p>How we plan, what the dates mean and how your vote counts.</p></div>
+      <div class="sec-h rv"><h2 id="fH">Roadmap questions</h2><p>How we plan, what the dates mean and how your vote counts.</p></div>
       <div class="rv">
         <details open><summary>How often is this page updated?<i aria-hidden="true"></i></summary><p>Every time a milestone moves, and at least once a month. The date under the title shows the last update.</p></details>
         <details><summary>Are the target dates promises?<i aria-hidden="true"></i></summary><p>No. They're the quarter we're aiming for today. If a phase slips, we move the date here and say why.</p></details>
@@ -672,6 +694,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]');
 </script>
 <script>window.SOFT_REVEAL=[];</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="vl.js"></script>
 <script src="soft.js"></script>
 </body>
 </html>

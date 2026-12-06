@@ -1340,7 +1340,7 @@ html.car3d-ready .show-fb{opacity:0}
 /* ===== Boss pass 1: compact hero, split car, bigger hint, guide cards ===== */
 .hero{padding-block:26px 34px}
 .hero h1{font-size:clamp(34px,5vw,76px);line-height:.98;letter-spacing:-.04em}
-@media (min-width:761px){.hero h1 .l1,.hero h1 .l2{display:inline}.hero h1 .l1{margin-right:.25em}}
+@media (min-width:761px){.hero h1 .l1,.hero h1 .l2{display:inline}.hero h1 .l1{margin-right:0}}
 .hero .lede{margin-top:14px;font-size:clamp(15px,1.3vw,17px);max-width:44em}
 .hero-ctas{margin-top:20px}
 .hero-ctas .btn{height:50px}
@@ -1801,43 +1801,84 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 #car3d{will-change:opacity}
 .bgv video{will-change:transform}
 @media (prefers-reduced-motion:reduce){.hs i::after{animation:none}}
+
+/* ===== Pass 9: unslop ===== */
+.hero h1 .l1,.hero h1 .l2{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#ECEEF6!important;animation:none!important}
+.hero h1{font-weight:600;letter-spacing:-.035em}
+.s-head h2 em,.row-head h2 em,.hq-head h2 em,.xhead h1 em,.guide-kick em{display:inline;color:inherit}
+.gchip{animation:none!important}
+.gchip b,.gchip .big{text-shadow:none!important}
+.gchip .big{color:#ECEEF6}
+html.share-scan .gchip.b,html.share-ping .gchip.b{box-shadow:none;scale:1;border-color:rgba(211,215,231,.45);background:rgba(28,26,40,.95)}
+html.share-scan .gchip.b b,html.share-ping .gchip.b b{text-shadow:none;color:#ECEEF6}
+html.share-scan .split-key .k-grid i,html.share-ping .split-key .k-grid i{box-shadow:none;transform:none}
+.stage .rings i{animation:none!important;opacity:.18}
+.stage .rings i:nth-child(n+2){display:none}
+.stage .disc{animation:none!important;opacity:.7}
+.hq-art::before{display:none}
+.hs i{box-shadow:0 0 0 4px rgba(211,215,231,.14)!important}
+.hs i::after{display:none}
+.rm-win li.done .rm-dot{box-shadow:none}
+.pstep.on .ex-row.big b,.chap li.on .ex-row.big b{text-shadow:none}
+.pstep.on .ex-bar i,.chap li.on .ex-bar i{box-shadow:none}
+.pipe-word.full .pl-g{animation:none!important;opacity:.35}
+.fact .fn,.xt-n,.ps-n{display:none!important}
+.fact{transition:transform .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+@media (hover:hover){.fact:hover{transform:translateY(-2px);box-shadow:none}}
+.xt:hover{transform:translateY(-2px)}
+.pstep.on{transform:none;box-shadow:none}
+.pstep::after{display:none}
+.fact,.xt,.pstep,.nx{border-radius:16px}
+.fact .more{border-radius:0 0 16px 16px}
+.pstep .st-ex{border-radius:12px}
+body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
 <div class="bgv" aria-hidden="true"><video id="bgVideo" src="bg.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+<link rel="stylesheet" href="vl.css">
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <canvas id="car3d" class="pg-h" aria-hidden="true"></canvas>
 
-<div class="notice"><div class="wrap"><span class="dot"></span><span><b>Interactive concept.</b> Demo USDC only, no real purchases.</span><span>18+</span></div></div>
 
-<header class="site">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="vaultline home">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg>
-      <span>vaultline<i>.</i></span>
-    </a>
-    <nav class="main" aria-label="On this page"><a href="#top" class="pg-h">The car</a><a href="#showroom" class="pg-h">Pipeline</a><a href="#vault" class="pg-h">The vault</a><a href="#roadmap-win" class="pg-h">Roadmap</a><a href="#how" class="pg-x">How it works</a><a href="#pools" class="pg-x">Vaults</a><a href="#spin" class="pg-x">Spin</a><a href="#classes" class="pg-x">Rarities</a><a href="#project" class="pg-x">Project</a><a href="#vehicles" class="pg-x">Cars</a><a href="#faq" class="pg-x">FAQ</a></nav>
-    <div class="hdr-right">
-      <div class="balance num" id="balPill" title="Demo USDC"><span class="lbl">USDC</span><strong id="balHdr">25,000</strong></div>
-      <a href="explore.html" class="btn btn-ghost btn-sm mag pg-h hdr-page">How it works</a>
-      <a href="index.html" class="btn btn-ghost btn-sm mag pg-x hdr-page">Home</a>
-      <a href="profile.html" class="btn btn-ghost btn-sm mag" id="hdrProfile">Profile <span class="count num" id="countHdr">1</span></a>
+
+<div class="vn-note"><span>Concept demo. Everything runs on demo USDC in your browser, nothing here is real money.</span><span class="vn-18">18+</span></div>
+<header class="vlnav" id="vlnav">
+  <div class="vn-in">
+    <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+    <nav class="vn-links" aria-label="Site">
+      <a href="index.html" data-page="index">Home</a>
+      <a href="explore.html" data-page="explore">How it works</a>
+      <a href="marketplace.html" data-page="marketplace">Market</a>
+      <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    </nav>
+    <div class="vn-right">
+      <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
+      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
       <button type="button" id="openDrawer" hidden></button>
-      <a href="#spin" class="btn btn-lime btn-sm btn-open-hdr mag" id="hdrSpin">Join Spin</a>
+      <a href="explore.html#spin" class="vn-cta" id="hdrSpin">Join Spin</a>
+      <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+  </div>
+  <div class="vn-sub pg-x"><div class="vn-in"><nav aria-label="On this page"><a href="#how">Six steps</a><a href="#pools">Vaults</a><a href="#spin">Spin</a><a href="#classes">Rarities</a><a href="#project">Project</a><a href="#vehicles">Cars</a><a href="#faq">FAQ</a></nav></div></div>
+  <div class="vn-sheet" id="vnSheet">
+    <a href="index.html" data-page="index">Home</a>
+    <a href="explore.html" data-page="explore">How it works</a>
+    <a href="marketplace.html" data-page="marketplace">Market</a>
+    <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="profile.html" data-page="profile">Profile</a>
+    <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
 </header>
 
-<div class="nav-scroll">
-  <nav aria-label="On this page"><a href="#top" class="pg-h">The car</a><a href="#showroom" class="pg-h">Pipeline</a><a href="#vault" class="pg-h">The vault</a><a href="#roadmap-win" class="pg-h">Roadmap</a><a href="#how" class="pg-x">How it works</a><a href="#pools" class="pg-x">Vaults</a><a href="#spin" class="pg-x">Spin</a><a href="#classes" class="pg-x">Rarities</a><a href="#project" class="pg-x">Project</a><a href="#vehicles" class="pg-x">Cars</a><a href="#faq" class="pg-x">FAQ</a></nav>
-</div>
+
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <main id="top">
 <section class="hero pg-h">
   <div class="wrap">
-    <h1><span class="l1">A share.</span><span class="l2">Of the whole car.</span></h1>
+    <h1><span class="l1">A share</span> <span class="l2">of the whole car</span></h1>
     <p class="lede">Fund a Spin pool together. The Spin sets the Vault, the Vault buys a real car, and that car becomes <strong>a project you co-own</strong>. Vote on what it does next, or put it to work for Yield.</p>
     <div class="hero-ctas">
       <a href="#showroom" class="btn btn-ghost mag">See the pipeline <span class="arr down">↓</span></a>
@@ -1859,11 +1900,11 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
     <div class="split-key" aria-hidden="true"><span class="k-grid"><i></i>Your 10%: marked on the car</span><span class="k-real"><i></i>The whole car: real, owned together</span></div>
     <div class="hero-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag the car to turn it</div>
 
-    <h2 class="guide-kick">The short version. <em>Three things to know.</em></h2>
+    <h2 class="guide-kick">How it works in short</h2>
     <div class="facts">
-      <div class="fact"><span class="fn">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>Your contribution sets your share</b><span>$5,000 in a $50,000 pool is 10%, whatever the Spin lands on.</span><div class="more"><div><p>Your share is <b>your amount ÷ the pool</b>, locked the moment the pool fills. If the Spin lands on a $90,000 911, your 10% is $9,000 of that car. You hold the same 10% of its votes and 10% of anything it earns.</p></div></div></div><span class="more-cue">Hover for details <span class="arr">→</span></span></div>
-      <div class="fact"><span class="fn">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div><b>Owners decide the car’s fate</b><span>Every decision about the car is a vote, weighted by share.</span><div class="more"><div><p>Owners vote on the big call: <b>Yield</b> puts it to work, <b>Hold</b> keeps it in its bay, <b>Recycle</b> rolls its value into the next Spin. Smaller calls too, like the colour of its wrap. 10% of the car is 10% of every vote.</p></div></div></div><span class="more-cue">Hover for details <span class="arr">→</span></span></div>
-      <div class="fact"><span class="fn">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></div><div><b>The car earns its keep</b><span>Vote for Yield and the car goes into rental work.</span><div class="more"><div><p>On Yield the car is rented out for <b>rental, chauffeur or taxi work</b>. The income is split by share and shows up in your profile. If owners change their mind, the next vote can bring it back to Hold.</p></div></div></div><span class="more-cue">Hover for details <span class="arr">→</span></span></div>
+      <div class="fact"><span class="fn">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>Your contribution sets your share</b><span>$5,000 in a $50,000 pool is 10%, whatever the Spin lands on.</span><div class="more"><div><p>Your share is <b>your amount ÷ the pool</b>, locked the moment the pool fills. If the Spin lands on a $90,000 911, your 10% is $9,000 of that car. You hold the same 10% of its votes and 10% of anything it earns.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
+      <div class="fact"><span class="fn">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div><b>Owners decide the car’s fate</b><span>Every decision about the car is a vote, weighted by share.</span><div class="more"><div><p>Owners vote on the big call: <b>Yield</b> puts it to work, <b>Hold</b> keeps it in its bay, <b>Recycle</b> rolls its value into the next Spin. Smaller calls too, like the colour of its wrap. 10% of the car is 10% of every vote.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
+      <div class="fact"><span class="fn">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></div><div><b>The car earns its keep</b><span>Vote for Yield and the car goes into rental work.</span><div class="more"><div><p>On Yield the car is rented out for <b>rental, chauffeur or taxi work</b>. The income is split by share and shows up in your profile. If owners change their mind, the next vote can bring it back to Hold.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
     </div>
   </div>
 </section>
@@ -1916,7 +1957,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="hq pg-h" id="vault">
   <div class="wrap">
     <div class="hq-head">
-      <h2>Where your car lives. <em>Between votes.</em></h2>
+      <h2>Where your car lives between votes</h2>
       <p>Nobody takes it home. Until the owners vote, the car sits in its own bay: insured, logged and untouched. Everything that happens to it shows up in your project.</p>
     </div>
     <div class="hq-grid">
@@ -1954,7 +1995,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-h" id="explore-cta">
   <div class="wrap">
     <div class="row-head rise">
-      <div><h2>Everything else. <em>On one page.</em></h2><p>How it works, the Vaults, the Spin, projects, every car and the FAQ.</p></div>
+      <div><h2>Everything else, on one page</h2><p>How it works, the Vaults, the Spin, projects, every car and the FAQ.</p></div>
       <a href="explore.html" class="btn btn-lime breathe mag big-cta">Open how it works <span class="arr">→</span></a>
     </div>
     <div class="xtiles"><a class="xt" href="#how"><span class="xt-n">01</span><b>Six steps</b><span>From pool to payout, with a worked example.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#pools"><span class="xt-n">02</span><b>Three Vaults</b><span>Every car each Vault can land on, and its odds.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#spin"><span class="xt-n">03</span><b>The Spin</b><span>Pick a Vault, put in an amount, watch the car land.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#project"><span class="xt-n">04</span><b>Your project</b><span>Its value, its owners and the vote on what it does next.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#vehicles"><span class="xt-n">05</span><b>Thirteen cars</b><span>Every car in the draw and what it is worth.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#faq"><span class="xt-n">06</span><b>FAQ</b><span>Straight answers about shares, votes and risk.</span><span class="xt-go">Open <span class="arr">→</span></span></a></div>
@@ -1964,7 +2005,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-h" id="roadmap-win">
   <div class="wrap">
     <div class="row-head rise">
-      <div><h2>The roadmap. <em>What ships next.</em></h2><p>Four phases after launch, in order. Each bar shows how far that phase has come.</p></div>
+      <div><h2>What ships next</h2><p>Four phases after launch, in order. Each bar shows how far that phase has come.</p></div>
       <a href="roadmap.html" class="btn btn-ghost mag big-cta">Read the roadmap in detail <span class="arr">→</span></a>
     </div>
     <ol class="rm-win"><li class="done"><span class="rm-dot"></span><span class="rm-t num">Live now</span><b>The base</b><p>Spins, three Vaults, projects and votes, Yield.</p><span class="rm-bar" style="--p:100%"><i></i></span><span class="rm-f num"><span>Shipped</span><b>100%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q1 2027</span><b>Share Market</b><p>Sell part of your share, or buy into a car that already exists.</p><span class="rm-bar" style="--p:38%"><i></i></span><span class="rm-f num"><span>In progress</span><b>38%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q1 2027</span><b>3D Showroom</b><p>Every project car in 3D, with wrap previews before you vote.</p><span class="rm-bar" style="--p:56%"><i></i></span><span class="rm-f num"><span>In progress</span><b>56%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q3 2027</span><b>Race Manager</b><p>Vote your car into a race, hire a driver, split the prize.</p><span class="rm-bar" style="--p:12%"><i></i></span><span class="rm-f num"><span>In progress</span><b>12%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q4 2027</span><b>Upgrade Spin</b><p>Trade the car up for a bigger one, odds shown first.</p><span class="rm-bar" style="--p:8%"><i></i></span><span class="rm-f num"><span>In progress</span><b>8%</b></span></li></ol>
@@ -1973,18 +2014,15 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 
 <section class="xhead pg-x" aria-labelledby="xhH">
   <div class="wrap">
-    <h1 id="xhH">How it all works. <em>Spin, Vaults, projects.</em></h1>
+    <h1 id="xhH">How Vaultline works</h1>
     <p>Pick a Vault, join a pool, watch the Spin land, then vote on what your car does next. Everything below the car, on one page.</p>
-    <div class="xh-jump">
-      <a href="#how">Six steps</a><a href="#pools">Three Vaults</a><a href="#spin">The Spin</a><a href="#classes">Rarities</a><a href="#project">Your project</a><a href="#vehicles">Thirteen cars</a><a href="#faq">FAQ</a>
-    </div>
   </div>
 </section>
 
 <section class="s pg-x" id="how" style="padding-top:40px">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Six steps. <em>From pool to payout.</em></h2>
+      <h2>From pool to payout in six steps</h2>
       <p>One pool buys one car. Everyone in the pool owns a piece of it and votes on what it does next.</p>
     </div>
     <div class="pipe rise">
@@ -2007,7 +2045,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s tint pg-x" id="pools">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Three Vaults. <em>Every car they can land on.</em></h2>
+      <h2>Three Vaults and every car they can land on</h2>
       <p>Each Vault is its own collection. Pick one to see every car in its pool and the exact chance of each.</p>
     </div>
     <div class="vtabs" role="tablist" aria-label="Vault" id="poolTabs"></div>
@@ -2018,7 +2056,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-x" id="spin" style="padding-top:40px">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Pick a Vault. <em>Watch the car land.</em></h2>
+      <h2>Pick a Vault and watch the car land</h2>
       <p>Three Vaults, three pool sizes. The roulette picks the Vault and the car it buys, then the door shows you what you now co-own.</p>
     </div>
     <div class="vaults" role="radiogroup" aria-label="Vault" id="vaults"></div>
@@ -2076,7 +2114,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-x" id="classes">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Five rarities. <em>You'll know by the shine.</em></h2>
+      <h2>Five rarities</h2>
       <p>Rarity follows the Vault the Spin lands on. Bigger Vaults sit higher up the ladder, and every card shows exactly where it landed.</p>
     </div>
     <div class="fan" id="fan"></div>
@@ -2086,7 +2124,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s tint pg-x" id="project">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Your project. <em>Your vote.</em></h2>
+      <h2>Your project and your vote</h2>
       <p>Each car is a separate project with its own owners and value. Owners pick what happens next, weighted by voting power.</p>
     </div>
     <div class="proj-tabs" id="projTabs"></div>
@@ -2105,7 +2143,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-x" id="vehicles">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>Thirteen cars. <em>Three Vaults.</em></h2>
+      <h2>Thirteen cars across three Vaults</h2>
       <p>Every car the roulette can land on, which Vaults carry it, and what it is worth there.</p>
     </div>
     <div class="v-bar">
@@ -2122,7 +2160,7 @@ html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
 <section class="s pg-x" id="faq">
   <div class="wrap faq">
     <div class="faq-side">
-      <h2>Before you join.</h2>
+      <h2>Before you join</h2>
       <p>Straight answers about shares, votes and risk.</p>
     </div>
     <div>
@@ -3064,7 +3102,7 @@ if(!reduce && window.Lenis){
 }
 function goTo(el, block){
   if(!el) return;
-  const off = block==='center' ? -(innerHeight/2 - el.getBoundingClientRect().height/2) : -76;
+  const off = block==='center' ? -(innerHeight/2 - el.getBoundingClientRect().height/2) : (window.VLNav?VLNav.offset():-80);
   if(lenis) lenis.scrollTo(el,{offset:off, duration:1.2});
   else el.scrollIntoView({behavior:reduce?'auto':'smooth', block:block||'start'});
 }
@@ -3181,7 +3219,7 @@ $('railNext').addEventListener('click',()=>$('rail').scrollBy({left:620,behavior
 function renderAll(){ renderBalance(); renderSpin(); renderProject(); renderDrawer(); }
 
 /* ---------- Init ---------- */
-buildHero(); renderFan(); renderFilters(); renderVehicles(); renderAll(); buildMega(); runMega(); setupReveal(); setupParallax(); setupPause();
+buildHero(); renderFan(); renderFilters(); renderVehicles(); renderAll(); buildMega(); runMega(); setupReveal(); setupPause();
 setupSpy(); setupProgress(); setupFocusTrap();
 idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
   document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',()=>{ document.querySelectorAll('.hs').forEach(x=>x.classList.toggle('on',x===h)); }));
@@ -3311,6 +3349,7 @@ idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
   setTimeout(()=>{ if(!SH.ready && !SH.failed && !SH.engine) SH.status('Still loading the 3D engine…'); },15000);
 })();
 </script>
+<script src="vl.js"></script>
 <script type="module" onerror="window.VLShow&&VLShow.fallback('the 3D engine (three.js) could not be downloaded')">
 let THREE=null, GLTFLoader, RoomEnvironment;
 if(document.documentElement.dataset.page!=='explore'){

@@ -1,0 +1,88 @@
+/* Vaultline shared layer
+   VOICE   calm, exact, a bit nocturnal: a garage after hours
+   CHROME  one ink ramp, hairlines, off-white primary, no glow
+   MOMENTS the 3D car, the PIPELINE word, the vault photo, the Spin garage
+   TYPE    Archivo for display (600), Geist for text, Geist Mono for figures */
+
+/* ---------- header (same on every page) ---------- */
+.vlnav{position:sticky;top:0;z-index:60;background:rgba(9,8,14,.94);border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.vlnav.scrolled{border-bottom-color:rgba(255,255,255,.07);background:rgba(9,8,14,.97)}
+.vn-in{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px));height:64px;display:flex;align-items:center;gap:28px}
+.vn-logo{display:flex;align-items:center;gap:8px;color:#ECEEF6;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:-.02em;flex:none}
+.vn-logo svg{width:20px;height:20px}
+.vn-links{display:flex;align-items:center;gap:4px;min-width:0}
+.vn-links a,.vn-sub a{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;color:#99B3C6;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.vn-links a:hover,.vn-sub a:hover{color:#ECEEF6;background:rgba(255,255,255,.04)}
+.vn-links a[aria-current="page"]{color:#ECEEF6;background:rgba(255,255,255,.07)}
+.vn-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.vn-bal{display:inline-flex;align-items:baseline;gap:6px;height:36px;padding:0 12px;align-items:center;border-radius:10px;color:#ECEEF6;text-decoration:none;font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.08)}
+.vn-bal span{color:#6B7C9E}
+.vn-bal.bump{animation:none}
+.vn-btn,.vn-cta{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}
+.vn-btn{color:#ECEEF6;border:1px solid rgba(255,255,255,.1)}
+.vn-btn:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.vn-btn[aria-current="page"]{background:rgba(255,255,255,.07)}
+.vn-count{min-width:18px;height:18px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.08);color:#ECEEF6;font-family:var(--f-mono);font-size:11px;display:inline-grid;place-items:center}
+.vn-cta{background:#E6E9F2;color:#17131F;border:1px solid #E6E9F2}
+.vn-cta:hover{background:#F4F5FA}
+.vn-cta:active,.vn-btn:active{transform:scale(.97)}
+.vn-menu{display:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:none;color:#ECEEF6;cursor:pointer;align-items:center;justify-content:center}
+.vn-menu svg{width:18px;height:18px}
+.vn-menu .x{display:none}
+.vn-menu[aria-expanded="true"] .x{display:block}
+.vn-menu[aria-expanded="true"] .m{display:none}
+.vlnav a:focus-visible,.vlnav button:focus-visible{outline:2px solid #D3D7E7;outline-offset:2px}
+
+/* section row (pages with sections) */
+.vn-sub{border-top:1px solid rgba(255,255,255,.06)}
+.vn-sub .vn-in{height:44px;gap:16px}
+.vn-sub nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.vn-sub nav::-webkit-scrollbar{display:none}
+.vn-sub a{height:30px;padding:0 10px;font-size:13.5px;border-radius:8px}
+.vn-sub a[aria-current="true"]{color:#ECEEF6;background:rgba(255,255,255,.06)}
+.vn-sub .vn-act{flex:none;margin-left:auto}
+.vn-sub .vn-act button,.vn-sub .vn-act a{height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:none;color:#ECEEF6;font:500 13px/1 var(--f-body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.vn-crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6B7C9E;min-width:0}
+.vn-crumb a{padding:0;height:auto;color:#99B3C6}
+.vn-crumb span:not([hidden])::before{content:"/";margin-right:8px;color:#6B7C9E}
+.vn-crumb span{color:#ECEEF6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* phone sheet */
+.vn-sheet{position:fixed;left:0;right:0;top:var(--vn-top,64px);bottom:0;z-index:59;background:rgba(9,8,14,.985);padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+.vn-sheet.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s var(--ease),transform .25s var(--ease),visibility 0s}
+.vn-sheet a{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.06);color:#ECEEF6;text-decoration:none;font-size:18px;font-weight:500}
+.vn-sheet a[aria-current="page"]{color:#D3D7E7}
+.vn-sheet a[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:#D3D7E7}
+.vn-sheet .vn-sbal{margin-top:auto;display:flex;justify-content:space-between;color:#99B3C6;font-size:14px;padding:16px 4px 0}
+.vn-sheet .vn-sbal b{font-family:var(--f-mono);font-weight:500;color:#ECEEF6}
+html.vn-locked,html.vn-locked body{overflow:hidden}
+
+@media (max-width:1100px){.vn-bal{display:none}}
+@media (max-width:900px){
+  .vn-links,.vn-btn{display:none}
+  .vn-menu{display:inline-flex}
+  .vn-in{gap:12px}
+  .vn-cta{padding:0 12px}
+}
+
+/* ---------- polish shared by every page ---------- */
+/* no shouting labels: sentence case, normal tracking (the garage signage in the Spin keeps its caps) */
+body *:not(.u-name):not(.u-bayno):not(.u-stat):not(.u-stat *):not(.unit-tag):not(.vlt-tier){text-transform:none!important}
+small,.pline-kick,.ex-l,.hq-sub,.mono,dt,.chip,.pc-tag,.roul-head,.roul-head span,.odds-head,.odds-head span,.own-h,.own-h span,
+.k,.tier,th,.kick,.updated,.ph,.pill,.done,.cur,h4,.d,.d span,.thead,.trow span,.q,.stat > span,.kpi span,.gchip small,.ps-pct,.st-n,.show-kick{letter-spacing:0!important}
+.chip{font-weight:500}
+/* one flat primary button, no shine, no glow */
+.btn-lime{background:#E6E9F2!important;color:#17131F!important;border-color:#E6E9F2!important;box-shadow:none!important}
+.btn-lime:hover{background:#F4F5FA!important}
+.btn-lime::before{display:none!important}
+.breathe{animation:none!important;box-shadow:none!important}
+.btn{transition:transform .15s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)!important}
+/* no decorative loops */
+.grain,.dot{display:none!important}
+/* headings: one colour, one line of thought */
+h1 em,h2 em{color:inherit}
+body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
+.vn-note{display:flex;justify-content:center;gap:12px;padding:8px 20px;font-size:12.5px;line-height:1.4;color:#99B3C6;background:#0B0A11;border-bottom:1px solid rgba(255,255,255,.05);text-align:center;position:relative;z-index:61}
+.vn-18{color:#6B7C9E;font-family:var(--f-mono)}
+.mnav{display:none!important}

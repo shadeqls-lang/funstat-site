@@ -35,7 +35,7 @@
     if (!id) { e.preventDefault(); L.scrollTo(0, { duration: 1.2 }); return; }
     if (!el) return;
     e.preventDefault(); e.stopPropagation();
-    L.scrollTo(el, { offset: -88, duration: 1.2 });
+    L.scrollTo(el, { offset: window.VLNav ? VLNav.offset() : -120, duration: 1.2 });
     try { history.replaceState(null, '', '#' + id); } catch (_) {}
   }, true);
 
