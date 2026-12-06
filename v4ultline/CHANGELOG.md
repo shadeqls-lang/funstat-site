@@ -5,6 +5,30 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-06 · Rear 10% in grid, smoother scrolling, Pipeline plays itself
+
+### Hero split, the right way round
+- The body of the car is real and only the **rear 10% turns into the grid**: that is your share, marked on the car. The scan comes in from the tail and stops at the 10% line. The light pulses run from the tail into the line.
+- Legend under the car: "Your 10%: marked on the car" · "The whole car: real, owned together". The share chip reads "$9,000 of this car".
+- The scan is faster (1.7 s instead of 2.6 s).
+
+### Smoother scrolling
+- Removed every live blur (`backdrop-filter`) on the page. Glass panels, cards, the header and the Pipeline cards were re-blurring the moving video and the 3D canvas on every frame, which was the main cause of scroll stutter. They now use solid tinted glass that looks the same.
+- The 3D car renders at a pixel ratio of up to 1.5 (was 2). If frames get slow, it drops the ratio step by step on its own.
+- The Pipeline's scroll handler now runs once per frame, and it reads layout before writing styles instead of interleaving them.
+
+### PIPELINE
+- The steps play by themselves like a story while the section is on screen: 5.2 s per step, with the card's bar filling as a timer. The car turns, the reel spins, the share counts and the wraps cycle in sync.
+- Hover pauses on a step. A tap or a swipe picks a step and holds it for 12 s.
+- A light sweeps across a card when it becomes active, and the step cards fade in one after another.
+- Step 1: the "Landed" tag no longer covers the car name.
+
+### Mobile
+- The vault bay card no longer covers the vault photo. It now sits below the picture.
+- The three guide cards show their details straight away (no hover on phones), without the empty space.
+
+---
+
 ## 2026-12-06 · Real 10% at the rear, PIPELINE on one screen
 
 ### Hero split

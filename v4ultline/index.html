@@ -1592,9 +1592,9 @@ html.share-scan .gchip.b b,html.share-ping .gchip.b b{color:#fff;text-shadow:0 0
 html.share-scan .gchip.b small,html.share-ping .gchip.b small{color:#D3D7E7}
 .split-key span{transition:color .6s var(--ease)}
 .split-key i{transition:box-shadow .8s var(--ease),transform .8s var(--ease)}
-html.share-scan .split-key .k-real,html.share-ping .split-key .k-real{color:var(--text)}
-html.share-scan .split-key .k-real i,html.share-ping .split-key .k-real i{box-shadow:0 0 14px 2px rgba(211,215,231,.7);transform:scale(1.15)}
-html.share-scan .split-key .k-grid i{box-shadow:0 0 10px rgba(153,179,198,.6)}
+html.share-scan .split-key .k-grid,html.share-ping .split-key .k-grid{color:var(--text)}
+html.share-scan .split-key .k-grid i,html.share-ping .split-key .k-grid i{box-shadow:0 0 14px 2px rgba(211,215,231,.7);transform:scale(1.15)}
+
 
 /* step 2: the share bar fills and glows, the grid has a running scan */
 .ex-bar i{width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1) .25s}
@@ -1713,6 +1713,9 @@ html.car3d-ready .pline-stage .show-fb{opacity:0}
 @media (max-width:860px){.psteps{align-items:flex-start}.pstep .st-ex{margin-top:6px}}
 .pstep .show-acts{margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
 .pstep .preel-win,.pstep .preel-strip div{height:44px}
+.pstep .preel{display:block;position:static}
+.pstep .st-ex{position:relative}
+.pstep .preel-tag{position:absolute;right:14px;top:10px;font-size:11px;padding:4px 9px}
 .pstep .preel-strip div{font-size:15px;padding:0 12px}
 .pstep .ex-row.big b{font-size:26px}
 .ex-bar i{transition:width 1.4s cubic-bezier(.22,1,.36,1) .25s}
@@ -1737,6 +1740,52 @@ html.car3d-ready .pline-stage .show-fb{opacity:0}
   .pline .show-credit{text-align:center;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.pstep,.ps-bar i{transition:none}}
+
+/* ===== Pass 7: smooth scrolling ===== */
+/* live blur over a moving video and a WebGL canvas is re-rendered every frame: replaced by solid glass */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.site{background:rgba(9,8,14,.9)}
+.pl-g{will-change:opacity}
+.pipe-word .pl{will-change:transform}
+.gchip{will-change:auto}
+html.share-scan .gchip.b,html.share-ping .gchip.b{transform:none;scale:1.04}
+.gchip{transition:border-color .6s var(--ease),box-shadow .8s var(--ease),background .6s var(--ease),scale .8s var(--ease),opacity .24s var(--ease),translate .24s var(--ease)}
+
+/* ===== Pass 7: PIPELINE plays like a story ===== */
+.ps-bar i{transform:scaleX(var(--sp,0));transition:none}
+.pstep.done .ps-bar i{transform:scaleX(1)}
+.pstep{overflow:hidden}
+.pstep::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(211,215,231,.09),transparent);transform:skewX(-12deg);opacity:0}
+.pstep.on::after{animation:stepSheen 1.4s cubic-bezier(.22,1,.36,1)}
+@keyframes stepSheen{0%{left:-60%;opacity:1}100%{left:120%;opacity:0}}
+.pstep .st-top,.pstep .st-ex{transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.pstep:not(.on) .st-top{opacity:.78}
+.pstep.on .st-ex{transform:translateY(-2px)}
+.pline.paused .pstep.on .ps-bar i{background:linear-gradient(90deg,#99B3C6,#99B3C6)}
+.pline-lede span{white-space:nowrap}
+@media (max-width:860px){.pline-lede span{white-space:normal}}
+
+/* hero chips on phones sit above the car, side by side */
+@media (max-width:760px){
+  .stage .gchip{max-width:48%}
+  .stage .gchip.a{left:0;top:0}
+  .stage .gchip.b{right:0;left:auto;top:0;bottom:auto}
+  .stage .gchip b{font-size:13.5px}
+}
+
+/* ===== Pass 7: mobile fixes ===== */
+.guide-kick{margin-bottom:28px}
+@media (max-width:980px){
+  .hq-art{margin-bottom:270px}
+  .bay-card{position:absolute;left:10%;right:10%;top:100%;bottom:auto;width:auto;margin:16px 0 0;background:rgba(14,13,22,.97)}
+}
+@media (max-width:760px){
+  .fact{min-height:0}
+  .fact .more{position:static;transform:none;background:none;padding:0;border-radius:0}
+  .fact .more p{margin-top:14px}
+  .fact .more-cue{display:none}
+  .fact > div > span{opacity:1!important;filter:none!important}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1789,10 +1838,10 @@ html.car3d-ready .pline-stage .show-fb{opacity:0}
       <div class="hero-car" id="heroCars"></div>
       <div class="car-load" id="carLoad" aria-live="polite"><span id="carLoadTxt">Loading the 3D car…</span><i><b id="carBar"></b></i></div>
       <div class="gchip a"><small id="hcNo">Project #1847</small><b id="hcName">Porsche 911 Carrera</b><span id="hcVal">Vault $90,000</span></div>
-      <div class="gchip b"><small>Your share</small><div class="big num" id="hcPct">10%</div><span class="num" id="hcUsd">$9,000 of real metal</span></div>
+      <div class="gchip b"><small>Your share</small><div class="big num" id="hcPct">10%</div><span class="num" id="hcUsd">$9,000 of this car</span></div>
     </div>
     <div class="dots" id="heroDots" role="tablist" aria-label="Featured projects"></div>
-    <div class="split-key" aria-hidden="true"><span class="k-real"><i></i>Your 10%: real metal</span><span class="k-grid"><i></i>The other 90%: owned by the pool</span></div>
+    <div class="split-key" aria-hidden="true"><span class="k-grid"><i></i>Your 10%: marked on the car</span><span class="k-real"><i></i>The whole car: real, owned together</span></div>
     <div class="hero-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag the car to turn it</div>
 
     <h2 class="guide-kick">The short version. <em>Three things to know.</em></h2>
@@ -1806,7 +1855,7 @@ html.car3d-ready .pline-stage .show-fb{opacity:0}
 
 <section class="pline pg-h" id="showroom" aria-labelledby="showH">
   <h2 class="pipe-word" id="showH" aria-label="The pipeline: how a car goes from Spin to your share"><span class="pw-row" aria-hidden="true"><span class="pl" style="--i:0"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:1"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:2"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:3"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span><span class="pl" style="--i:4"><span class="pl-b">L</span><span class="pl-f">L</span><span class="pl-g">L</span></span><span class="pl" style="--i:5"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:6"><span class="pl-b">N</span><span class="pl-f">N</span><span class="pl-g">N</span></span><span class="pl" style="--i:7"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span></span></h2>
-  <p class="pline-lede">How a car goes from a pool to your share, in four steps. <span>Hover or tap a step to see it on the car.</span></p>
+  <p class="pline-lede">How a car goes from a pool to your share, in four steps. <span>They play on their own. Hover or tap a step to hold it.</span></p>
   <div class="wrap">
     <div class="pline-stage" id="showStage">
       <img class="show-fb" id="showFb" src="cars/911.webp" alt="Porsche 911 Carrera">
@@ -2320,7 +2369,7 @@ function showHero(i){
   const write=()=>{
     $('hcNo').textContent=`Project #${f.no}`+(f.vk?' · '+VAULTS[f.vk].name:''); $('hcNo').style.color=RAR[r].c;
     $('hcName').textContent=c.name; $('hcName').className='nm-'+r; $('hcVal').textContent=`Vault ${money(f.v)}`;
-    $('hcPct').textContent='10%'; $('hcUsd').textContent=`${money(f.v/10)} of real metal`;
+    $('hcPct').textContent='10%'; $('hcUsd').textContent=`${money(f.v/10)} of this car`;
     chips.forEach(x=>x.classList.remove('swap'));
   };
   clearTimeout(heroSwap);
@@ -3018,7 +3067,7 @@ function setupReveal(){
     ['.s-head',0],['.hq-copy',0],['.hq-art',0],['.hq-list li',1],['.facts .fact',1],['.pipe .node',1],['.paths .path',1],['.loop',0],['.m-grid > *',1],
     ['.fan-item',1],['.proj > *',1],['.proj-tabs',0],['.modes .mode',1],['.up-run',0],['.mkt > *',1],
     ['.v-bar',0],['.vtabs',0],['.pool',0],['.faq-side',0],['.faq details',1],['.mega-cta',0],
-    ['.guide-kick',0],['.row-head',0],['.xt',1],['.rm-win li',1],['.xhead h1',0],['.xhead p',0],['.xh-jump',0],['.bay-card',0],['.hq-head',0]
+    ['.guide-kick',0],['.pline-lede',0],['.pstep',1],['.row-head',0],['.xt',1],['.rm-win li',1],['.xhead h1',0],['.xhead p',0],['.xh-jump',0],['.bay-card',0],['.hq-head',0]
   ];
   const settle=el=>{ const d=+(el.style.getPropertyValue('--d')||0); setTimeout(()=>{ el.classList.add('sr-done'); el.classList.remove('sr-in','sr-scale','in'); el.style.removeProperty('--d'); },1250+d*90); };
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); settle(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.08});
@@ -3189,37 +3238,53 @@ idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
   /* step 2 example: count the share up when the step opens */
   function countShare(){
     const b=document.querySelector('#chap li:nth-child(2) .ex-row.big b'); if(!b) return;
-    lis[1].classList.remove('counted'); void lis[1].offsetWidth; lis[1].classList.add('counted');
+    lis[1].classList.remove('counted'); requestAnimationFrame(()=>lis[1].classList.add('counted'));
     const t0=performance.now(), dur=RM?0:1400;
     (function f(t){ const k=dur?Math.min(1,(t-t0)/dur):1, e=1-Math.pow(1-k,3); b.textContent=Math.round(e*10)+'%'; if(k<1) requestAnimationFrame(f); })(t0);
   }
-  /* which step is lit: the one you hover or tap, otherwise the one the scroll has reached (swipe position on phones) */
-  let hoverI=-1, pinI=-1, swipeI=0;
+  /* which step is lit: it plays by itself like a story (5.2 s a step) while the section is on screen.
+     Hover pauses it on that step, a tap or a swipe picks a step and holds it for a while. */
+  const STEP_MS=5200, HOLD_MS=12000;
+  let hoverI=-1, holdUntil=0, el=0, lastT=0, aRaf=0, visible=false, touching=false;
   const narrow=()=>innerWidth<=860;
-  function setStep(c){
-    if(c===SH.chapter) return; SH.chapter=c;
-    lis.forEach((li,i)=>li.classList.toggle('on',i===c)); dots.forEach((d,i)=>d.classList.toggle('on',i===c));
+  function setStep(c,fromUser){
+    if(c===SH.chapter){ return; } SH.chapter=c; el=0;
+    lis.forEach((li,i)=>{ li.classList.toggle('on',i===c); li.classList.toggle('done',i<c); li.style.setProperty('--sp',i<c?1:0); });
+    dots.forEach((d,i)=>d.classList.toggle('on',i===c));
     if(c===0) playReel(); if(c===1) countShare();
+    if(narrow() && visible && !touching){ const li=lis[c]; list.scrollTo({left:li.offsetLeft-(list.clientWidth-li.offsetWidth)/2,behavior:RM?'auto':'smooth'}); }
   }
+  function tick(t){
+    aRaf=0; const dt=lastT?Math.min(1000,t-lastT):16; lastT=t;
+    const paused=RM||hoverI>=0||t<holdUntil||document.hidden;
+    if(!paused){ el+=dt; if(el>=STEP_MS) setStep((SH.chapter+1)%4); }
+    const li=lis[SH.chapter]; if(li) li.style.setProperty('--sp',Math.min(1,el/STEP_MS).toFixed(3));
+    sec.classList.toggle('paused',paused&&!RM);
+    if(visible) aRaf=requestAnimationFrame(tick); else lastT=0;
+  }
+  const vio=new IntersectionObserver(es=>{ visible=es[0].isIntersecting && es[0].intersectionRatio>.25; if(visible){ sec.classList.add('seen'); if(!aRaf) aRaf=requestAnimationFrame(tick); } },{threshold:[0,.25,.5]});
+  vio.observe(list);
   function measure(){
-    const H=innerHeight, r=sec.getBoundingClientRect(), sr=stageEl.getBoundingClientRect(), lr=list.getBoundingClientRect();
+    const H=innerHeight, r=sec.getBoundingClientRect(), sr=stageEl.getBoundingClientRect();
     SH.rect=sr; SH.t=clamp((H-sr.top)/(H*.72));
     SH.progress=clamp((H*.98-r.top)/(r.height*.7));
-    const auto=narrow()?swipeI:Math.min(3,Math.floor(clamp((H*.92-lr.top)/(H*.62))*4+.0001));
-    setStep(hoverI>=0?hoverI:pinI>=0?pinI:auto);
     PW.target=SH.progress; PW.kick();
     if(SH.chapter===0 && SH.t>.6 && !reelPlayed) playReel();
     if(SH.t<.15) reelPlayed=false;
     $('dragHint').classList.toggle('on',SH.ready && SH.t>=1);
   }
   lis.forEach((li,i)=>{
-    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ hoverI=i; measure(); } });
-    li.addEventListener('focus',()=>{ pinI=i; measure(); });
-    li.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; pinI=i; if(narrow()) li.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); measure(); });
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ hoverI=i; setStep(i,true); } });
+    li.addEventListener('focus',()=>{ holdUntil=performance.now()+HOLD_MS; setStep(i,true); });
+    li.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; holdUntil=performance.now()+HOLD_MS; setStep(i,true); });
   });
-  list.addEventListener('pointerleave',()=>{ hoverI=-1; measure(); });
-  list.addEventListener('scroll',()=>{ if(!narrow()) return; const w=list.scrollWidth-list.clientWidth; swipeI=w>0?Math.round(list.scrollLeft/w*3):0; pinI=-1; measure(); },{passive:true});
-  SH.measure=measure; addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure); measure();
+  list.addEventListener('pointerleave',()=>{ hoverI=-1; });
+  list.addEventListener('touchstart',()=>{ touching=true; holdUntil=performance.now()+HOLD_MS; },{passive:true});
+  list.addEventListener('touchend',()=>{ setTimeout(()=>{ touching=false; },600); },{passive:true});
+  let sT=0;
+  list.addEventListener('scroll',()=>{ if(!narrow()||!touching) return; clearTimeout(sT); sT=setTimeout(()=>{ const w=list.scrollWidth-list.clientWidth; const i=w>0?Math.round(list.scrollLeft/w*3):0; holdUntil=performance.now()+HOLD_MS; setStep(i,true); },120); },{passive:true});
+  let mq=0; const qm=()=>{ if(!mq) mq=requestAnimationFrame(()=>{ mq=0; measure(); }); };
+  SH.measure=measure; addEventListener('scroll',qm,{passive:true}); addEventListener('resize',measure); measure();
 
   SH.status=(txt,pct)=>{ const l=$('carLoad'); if(!l) return; $('carLoadTxt').textContent=txt; if(pct!=null) $('carBar').style.width=pct+'%'; };
   /* if 3D can't run, the original photos stay and the reason is shown under the turntable */
@@ -3345,7 +3410,7 @@ function setupSplit(model){
   /* the axis points from the nose to the tail, so the real 10% that stays solid is the rear of the car */
   const alongX=sz.x>sz.z; AX.set(alongX?-1:0,0,alongX?0:-1);
   SPL.m0=-(alongX?box.max.x:box.max.z); SPL.m1=-(alongX?box.min.x:box.min.z); SPL.len=SPL.m1-SPL.m0; SPL.c=c;
-  solidPlane.normal.copy(AX); gridPlane.normal.copy(AX).negate();
+  solidPlane.normal.copy(AX).negate(); gridPlane.normal.copy(AX);
   const mats=new Set(), add=[];
   model.traverse(o=>{ if(!o.isMesh) return; const m=o.material; if(m&&m.name==='Material') return; (Array.isArray(m)?m:[m]).forEach(x=>mats.add(x)); add.push(o); });
   mats.forEach(m=>{ m.clippingPlanes=[solidPlane]; m.needsUpdate=true; });
@@ -3357,10 +3422,11 @@ function setupSplit(model){
 function updateSplit(now,T){
   if(!SPL.ready) return;
   if(!SPL.start) SPL.start=now+700;
-  const sp=reduce?1:ss(Math.min(1,Math.max(0,(now-SPL.start)/2600)));
+  const sp=reduce?1:ss(Math.min(1,Math.max(0,(now-SPL.start)/1700)));
   const split=sp*(1-T), pad=.02*SPL.len;
-  const lo=SPL.m0-pad+(.9*SPL.len+pad)*split;
-  solidPlane.constant=-lo; gridPlane.constant=lo;
+  /* the boundary walks in from the tail: behind it (the rear 10%) is grid, the rest of the body is real */
+  const lo=SPL.m1+pad-(.1*SPL.len+pad)*split;
+  solidPlane.constant=lo; gridPlane.constant=-lo;
   const on=split>.002;
   scan.visible=on;
   GU.uScan.value=lo; GU.uAx.value.copy(AX);
@@ -3368,8 +3434,8 @@ function updateSplit(now,T){
   /* after the first sweep, a pulse of light runs through the grid into your 10% every few seconds */
   let pa=0;
   if(sp>=1 && !reduce && on){
-    const ph=((now-SPL.start-2600)%4600)/4600, run=Math.min(1,ph/.62);
-    GU.uPulse.value=SPL.m0+(lo-SPL.m0)*(1-Math.pow(1-run,2)); pa=run<1?Math.sin(run*Math.PI)*.9+.25:0;
+    const ph=((now-SPL.start-1700)%4600)/4600, run=Math.min(1,ph/.62);
+    GU.uPulse.value=SPL.m1+(lo-SPL.m1)*(1-Math.pow(1-run,2)); pa=run<1?Math.sin(run*Math.PI)*.9+.25:0;
     if(ph>=.6 && ph<.66 && !SPL.pinged){ SPL.pinged=true; root.classList.add('share-ping'); setTimeout(()=>root.classList.remove('share-ping'),1100); }
     if(ph<.5) SPL.pinged=false;
   }
@@ -3396,8 +3462,14 @@ function pathAt(p){
   const t=ss(Math.min(1,Math.max(0,(p-a.p)/((b.p-a.p)||1)))); return {yaw:lerp(a.yaw,b.yaw,t), pitch:lerp(a.pitch,b.pitch,t)};
 }
 
+/* adaptive quality: if frames run slow, render the car at a lower pixel ratio */
+const Q={dpr:Math.min(devicePixelRatio||1,1.5), ema:16, slow:0};
+function quality(dt){
+  Q.ema=Q.ema*.92+dt*1000*.08;
+  if(Q.ema>24){ if(++Q.slow>45 && Q.dpr>1){ Q.dpr=Math.max(1,Q.dpr-.25); Q.slow=0; resize(); } } else Q.slow=Math.max(0,Q.slow-1);
+}
 let W=1,H=1;
-function resize(){ W=innerWidth; H=innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2)); renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); }
+function resize(){ W=innerWidth; H=innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio||1, Q.dpr)); renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
 
 /* drag to turn, on the hero turntable and in the showroom */
@@ -3420,13 +3492,12 @@ const look=new THREE.Vector3(0,-.12,0);
 let t0=performance.now(), ignStart=0, last=0;
 function loop(now){
   raf=0; if(!onScreen.size) return;
-  const dt=Math.min(.1,last?(now-last)/1000:.016); last=now;
-  SH.measure();
+  const dt=Math.min(.1,last?(now-last)/1000:.016); last=now; quality(dt);
   const p=SH.progress, T=ss(SH.t), mobile=W<=860;
   /* where the car sits on screen: the hero turntable, then the showroom's right side */
-  const sr=stage.getBoundingClientRect();
+  const sr=stage.getBoundingClientRect(), pr=pin.getBoundingClientRect();
+  SH.measure(); /* reads first, then the one batch of writes */
   const hx=sr.left+sr.width/2, hy=sr.top+sr.height*(mobile?.6:.56), hpx=Math.min(sr.width*(mobile?.92:.74),960);
-  const pr=pin.getBoundingClientRect();
   const sx=pr.left+pr.width/2, sy=pr.top+pr.height*.56, spx=Math.min(pr.width*(mobile?.96:.6),880);
   const X=lerp(hx,sx,T), Y=lerp(hy,sy,T), PX=lerp(hpx,spx,T);
   /* orientation: slow turntable in the hero, scripted path in the showroom */
