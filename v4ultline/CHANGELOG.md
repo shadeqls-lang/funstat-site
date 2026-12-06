@@ -23,6 +23,10 @@ Live: http://funstat.xyz/v4ultline/
 - A light sweeps across a card when it becomes active, and the step cards fade in one after another.
 - Step 1: the "Landed" tag no longer covers the car name.
 
+### New vault picture
+- "Where your car lives" now uses the new Vaultline bay render: a lit glass enclosure with one car.
+- New hotspots placed for it: One car per bay, Check-up panel, Glass walls, Way out. The "Lift level" spot is gone, since this bay has no lift.
+
 ### Mobile
 - The vault bay card no longer covers the vault photo. It now sits below the picture.
 - The three guide cards show their details straight away (no hover on phones), without the empty space.
