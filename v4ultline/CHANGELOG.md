@@ -5,6 +5,25 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-06 · Lighter, smoother, calmer car
+
+### Hero car
+- Turns about half as fast (0.2 rad/s, was 0.42), and it is about 15% smaller on the hero stage.
+- Softer easing on the turn, and dragging coasts to a stop the same way at any frame rate.
+
+### Less work per frame
+- 3D renders at a pixel ratio of up to 1.25. If frames run slow, it steps down on its own (to 1 on retina screens, 0.85 on others).
+- The grid copy of the car is only drawn while the split is on screen, which halves draw calls in the Pipeline.
+- PIPELINE word: letters only repaint when their fill actually changes, and the fill eases by time instead of by frame.
+- Every endless animation that repainted each frame now runs on the GPU or is gone:
+  - the breathing glow on Join buttons (now a static glow);
+  - the hotspot pings (now a scaling ring);
+  - the share-bar glow (now static);
+  - the step sheen (now a transform).
+- Smooth scroll is a touch softer.
+
+---
+
 ## 2026-12-06 · Bigger grid zone
 
 - The grid on the hero car now covers the whole rear, up to and including the rear wheels (about 37% of the car's length, was 10%). The rest of the body stays real. The labels still describe the 10% share.
