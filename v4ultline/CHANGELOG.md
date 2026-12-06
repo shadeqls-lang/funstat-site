@@ -5,6 +5,12 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-06 · Bigger grid zone
+
+- The grid on the hero car now covers the whole rear, up to and including the rear wheels (about 37% of the car's length, was 10%). The rest of the body stays real. The labels still describe the 10% share.
+
+---
+
 ## 2026-12-06 · Rear 10% in grid, smoother scrolling, Pipeline plays itself
 
 ### Hero split, the right way round

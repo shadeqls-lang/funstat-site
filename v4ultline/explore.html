@@ -3425,7 +3425,7 @@ function updateSplit(now,T){
   const sp=reduce?1:ss(Math.min(1,Math.max(0,(now-SPL.start)/1700)));
   const split=sp*(1-T), pad=.02*SPL.len;
   /* the boundary walks in from the tail: behind it (the rear 10%) is grid, the rest of the body is real */
-  const lo=SPL.m1+pad-(.1*SPL.len+pad)*split;
+  const lo=SPL.m1+pad-(.375*SPL.len+pad)*split;
   solidPlane.constant=lo; gridPlane.constant=-lo;
   const on=split>.002;
   scan.visible=on;
