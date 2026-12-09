@@ -5,6 +5,43 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · Car catalogue (cars.html)
+
+A full catalogue page built on the patterns of real car marketplaces (mobile.de, AutoScout24, Carvana).
+
+### Catalogue
+- **13 cars.** Seven new listings, each with full data and its own page: Honda Civic Type R, Toyota GR86, Mazda MX-5 RF, Honda NSX, Ferrari SF90 Stradale (pool full, buying), McLaren 750S, Ford GT (bought, in the vault).
+- **Search** by make, model, dealer or colour.
+- **Tabs with counts:** All cars, Funding now, Ending soon (10 days or less), Watching, Bought or buying.
+- **Filters:**
+  - make and dealer country, with live counts;
+  - pool target from/to, year from/to, mileage up to;
+  - body type, gearbox, drive, fuel, and inspection score 95+ / 97+.
+- **Active filter tags** you can remove one by one, plus Clear all and Reset all.
+- **Sort:** Recommended, Newest listed, Ending soon, Most funded, Price low/high, Mileage lowest, Year newest.
+- **Grid or list view.**
+- **Each card:**
+  - status badge (Funding / Ends in N days / Funded, buying / In the vault) and a watch heart;
+  - trim, then year · km · hp · gearbox · drive;
+  - dealer and country, inspection score, funding bar with % and amount, people;
+  - Details and Chip in (Market for cars in the vault).
+- **Compare up to 3 cars:** a tray at the bottom, then a side-by-side table (target, car price, funded, year, mileage, power, 0–100, gearbox, drive, fuel, owners, inspection, dealer, days left) with the best value in bold.
+- **Empty state** with a clear button.
+- Filters, view and watchlist are remembered in the browser.
+- **Phones:** filters open as a full-screen panel with a "Show cars" button, and the tabs scroll sideways.
+
+### Elsewhere
+- New **Cars** link in the header on every page. **Pick a car** now opens the catalogue.
+- The main page shows the 6 cars it showed before, plus an **All 13 cars** button.
+- Car pages:
+  - cars that are bought or buying show their state;
+  - the Ford GT sends you to the Market;
+  - the refund badge only shows while a pool is open;
+  - "Other cars" lists the closest ones by price.
+- Pool state lives in `VL_POOL()` in `cars-data.js`, shared by every page.
+
+---
+
 ## 2026-12-09 · Full car listings you can trust
 
 ### New page: car.html (one per car)

@@ -227,6 +227,7 @@ dialog::backdrop{background:rgba(5,5,8,.72)}
     <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
     <nav class="vn-links" aria-label="Site">
       <a href="index.html" data-page="index">Home</a>
+      <a href="cars.html" data-page="cars">Cars</a>
       <a href="explore.html" data-page="explore">How it works</a>
       <a href="explore.html#spin">Spin</a>
       <a href="marketplace.html" data-page="marketplace">Market</a>
@@ -236,12 +237,13 @@ dialog::backdrop{background:rgba(5,5,8,.72)}
       <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
       <button type="button" id="openDrawer" hidden></button>
-      <a href="index.html#cars" class="vn-cta" id="hdrSpin">Pick a car</a>
+      <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div></div>
   <div class="vn-sheet" id="vnSheet">
     <a href="index.html" data-page="index">Home</a>
+    <a href="cars.html" data-page="cars">Cars</a>
     <a href="explore.html" data-page="explore">How it works</a>
     <a href="explore.html#spin">Spin</a>
     <a href="marketplace.html" data-page="marketplace">Market</a>
@@ -283,7 +285,7 @@ if(!L){
   const C=window.VL_COSTS(L), price=C.total;
   let st=load(); st.funds=st.funds||{}; st.mine=st.mine||{};
   if(typeof st.usdc!=='number') st.usdc=25000;
-  const F=()=>{ const f=st.funds[id]||{}; return {price, raised:Math.min(price,typeof f.raised==='number'?f.raised:L.raised), people:typeof f.people==='number'?f.people:L.people}; };
+  const F=()=>window.VL_POOL(id,st);
 
   /* seeded backers so the list is stable between visits */
   let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0; const rnd=()=>((seed=Math.imul(seed^seed>>>15,2246822507)>>>0)%10000)/10000;
@@ -299,12 +301,12 @@ if(!L){
 
   function render(){
     const f=F(), pc=f.raised/f.price*100, full=pc>=100, mine=st.mine[id]||0;
-    const others=Object.keys(LIST).filter(k=>k!==id).slice(0,3);
+    const others=Object.keys(LIST).filter(k=>k!==id&&!LIST[k].status).sort((a,b)=>Math.abs(LIST[a].car-L.car)-Math.abs(LIST[b].car-L.car)).slice(0,3);
     $('page').innerHTML=`
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#cars">Cars being funded</a><span>/</span><span>${esc(L.title)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="cars.html">Cars</a><span>/</span><span>${esc(L.title)}</span></nav>
     <div class="head">
       <div><h1>${esc(L.title)}</h1><p class="trim">${esc(L.trim)} · ${L.year} · ${km(L.km)} · ${esc(L.dealer.city)}</p>
-      <div class="badges"><span class="badge ok">${ICON.check}Inspected · ${L.score}/100</span><span class="badge ok">${ICON.check}Documents checked</span><span class="badge">${ICON.shield}Full refund if not funded</span><span class="badge">${ICON.pin}${esc(L.dealer.name)}</span></div></div>
+      <div class="badges"><span class="badge ok">${ICON.check}Inspected · ${L.score}/100</span><span class="badge ok">${ICON.check}Documents checked</span>${L.status?'':`<span class="badge">${ICON.shield}Full refund if not funded</span>`}<span class="badge">${ICON.pin}${esc(L.dealer.name)}</span></div></div>
     </div>
     <div class="grid">
       <div class="main">
@@ -315,9 +317,9 @@ if(!L){
           <ol class="tl">
             <li class="done"><i></i><b>Listed</b><span>${fmtDate(L.listed)}</span></li>
             <li class="${full?'done':'now'}" style="--p:${Math.round(pc)}%"><i></i><b>Funding</b><span>${full?'Complete':Math.round(pc)+'% · '+daysLeft+' days left'}</span></li>
-            <li class="${full?'now':''}"><i></i><b>Purchase</b><span>Within 5 days of a full pool</span></li>
-            <li><i></i><b>Inspection and transport</b><span>7–10 days</span></li>
-            <li><i></i><b>In the vault</b><span>Owners vote from day one</span></li>
+            <li class="${L.status==='vault'?'done':full?'now':''}"><i></i><b>Purchase</b><span>${L.status==='vault'?'Done':'Within 5 days of a full pool'}</span></li>
+            <li class="${L.status==='vault'?'done':''}"><i></i><b>Inspection and transport</b><span>${L.status==='vault'?'Done':'7–10 days'}</span></li>
+            <li class="${L.status==='vault'?'done':''}"><i></i><b>In the vault</b><span>${L.status==='vault'?'Since Sep 2026':'Owners vote from day one'}</span></li>
           </ol></section>
 
         <section class="card" id="spec"><div class="ch"><h2>Specification</h2><span class="sub">From the registration and the dealer</span></div>
@@ -359,7 +361,7 @@ if(!L){
           <div class="backers">${mine?`<div class="bk you"><span class="av">You</span><span>You</span><span class="num">${money(mine)}</span><em>${(mine/price*100).toFixed(2)}%</em></div>`:''}
           ${BACK.map(b=>`<div class="bk"><span class="av">${b.who.slice(2,4)}</span><span class="mono">${b.who}</span><span class="num">${money(b.amt)}</span><em>${b.ago<60?b.ago+' min ago':Math.round(b.ago/60)+' h ago'}</em></div>`).join('')}</div></section>
 
-        <section id="more"><div class="ch" style="margin:16px 0 12px"><h2 style="font-size:22px">Other cars being funded</h2><a href="index.html#cars" style="color:var(--muted);font-size:14px">All cars</a></div>
+        <section id="more"><div class="ch" style="margin:16px 0 12px"><h2 style="font-size:22px">Other cars being funded</h2><a href="cars.html" style="color:var(--muted);font-size:14px">All cars</a></div>
           <div class="more-cars">${others.map(k=>{ const o=LIST[k]; return `<a class="mc" href="car.html#${k}"><img src="cars/${k}.webp" alt="${esc(o.title)}" decoding="async"><b>${esc(o.title)}</b><span>${o.year} · ${km(o.km)}</span></a>`; }).join('')}</div>
           <p class="demo">Demo listing: the dealer, VIN, people and documents are examples.</p></section>
       </div>
@@ -369,14 +371,14 @@ if(!L){
           <div class="price"><b class="num">${money(price)}</b><span>pool target</span></div>
           <div class="bar" role="progressbar" aria-label="Funded" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div>
           <div class="bstats"><div><span>Funded</span><b>${Math.round(pc)}%</b></div><div><span>People</span><b>${f.people}</b></div><div><span>Days left</span><b>${full?'—':daysLeft}</b></div></div>
-          ${full?`<p class="sub" style="margin:16px 0 0">The pool is full. The car is being bought from ${esc(L.dealer.name)}.</p>`:`
+          ${full?(L.status==='vault'?`<p class="sub" style="margin:16px 0 12px">Bought and stored in the vault. You can still buy into it: owners sell parts of their share on the Market.</p><a class="btn btn-lime go" href="marketplace.html">Buy a share on the Market</a>`:`<p class="sub" style="margin:16px 0 0">The pool is full. The car is being bought from ${esc(L.dealer.name)}.</p>`):`
           <label for="amt" style="display:block;margin-top:18px;font-size:13px;color:var(--dim)">Your amount</label>
           <div class="amt" style="margin-top:6px"><input id="amt" type="number" inputmode="numeric" min="100" step="50" value="${Math.min(1000,Math.floor(f.price-f.raised))}"><span>USDC</span></div>
           <div class="quick" id="quick"><button type="button" data-v="100">100</button><button type="button" data-v="1000">1,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="max">Max</button></div>
           <div class="out"><div><span>Your share</span><b id="oShare">–</b></div><div><span>Left in the pool</span><b>${money(f.price-f.raised)}</b></div><div><span>Your balance after</span><b id="oBal">–</b></div></div>
           <p class="err" id="err" hidden></p>
           <button type="button" class="btn btn-lime go" id="go">Chip in</button>`}
-          <div class="safe">${ICON.shield}<span>If the pool is not full by <b>${fmtDate(L.deadline)}</b>, everyone gets their money back in full, automatically.</span></div>
+          ${full?'':`<div class="safe">${ICON.shield}<span>If the pool is not full by <b>${fmtDate(L.deadline)}</b>, everyone gets their money back in full, automatically.</span></div>`}
         </div>
         ${mine?`<div class="mine">You own <b>${(mine/price*100).toFixed(2)}%</b> of this car · <b>${money(mine)}</b>. <a href="profile.html">See it in your profile</a></div>`:''}
       </aside>

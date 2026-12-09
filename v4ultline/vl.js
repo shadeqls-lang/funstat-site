@@ -3,7 +3,7 @@
 (function () {
   var d = document, root = d.documentElement;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') || 'index';
-  if (!/^(index|explore|profile|roadmap|marketplace|car)$/.test(file)) file = 'index';
+  if (!/^(index|explore|profile|roadmap|marketplace|car|cars)$/.test(file)) file = 'index';
   var nav = d.getElementById('vlnav'); if (!nav) return;
 
   /* current page */

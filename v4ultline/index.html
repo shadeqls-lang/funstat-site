@@ -1911,6 +1911,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
     <nav class="vn-links" aria-label="Site">
       <a href="index.html" data-page="index">Home</a>
+      <a href="cars.html" data-page="cars">Cars</a>
       <a href="explore.html" data-page="explore">How it works</a>
       <a href="explore.html#spin">Spin</a>
       <a href="marketplace.html" data-page="marketplace">Market</a>
@@ -1920,13 +1921,14 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
       <button type="button" id="openDrawer" hidden></button>
-      <a href="index.html#cars" class="vn-cta" id="hdrSpin">Pick a car</a>
+      <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
   <div class="vn-sub pg-x"><div class="vn-in"><nav aria-label="On this page"><a href="#how">Six steps</a><a href="#pools">Vaults</a><a href="#spin">Spin</a><a href="#classes">Rarities</a><a href="#project">Project</a><a href="#vehicles">Cars</a><a href="#faq">FAQ</a></nav></div></div>
   <div class="vn-sheet" id="vnSheet">
     <a href="index.html" data-page="index">Home</a>
+    <a href="cars.html" data-page="cars">Cars</a>
     <a href="explore.html" data-page="explore">How it works</a>
     <a href="explore.html#spin">Spin</a>
     <a href="marketplace.html" data-page="marketplace">Market</a>
@@ -1979,6 +1981,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
   <div class="wrap">
     <div class="row-head rise">
       <div><h2 id="carsH">Cars being funded now</h2><p>Pick one and chip in from $100. When a pool is full, the car is bought and every backer owns their share.</p></div>
+      <a href="cars.html" class="btn btn-ghost mag big-cta">All 13 cars <span class="arr">→</span></a>
     </div>
     <div class="fgrid" id="fgrid"></div>
     <div class="luck rise">
@@ -3316,7 +3319,8 @@ function renderAll(){ renderBalance(); renderSpin(); renderProject(); renderDraw
 
 /* ---------- cars being funded: the main way in ---------- */
 const LST=window.VL_LISTINGS||{};
-const FUND0={}; Object.keys(LST).forEach(k=>{ const L=LST[k]; FUND0[k]={price:window.VL_COSTS(L).total,raised:L.raised,people:L.people}; });
+const HOME_CARS=['911','rs6','supra','huracan','gtr','m3'];
+const FUND0={}; HOME_CARS.filter(k=>LST[k]).forEach(k=>{ const L=LST[k]; FUND0[k]={price:window.VL_COSTS(L).total,raised:L.raised,people:L.people}; });
 S.funds=S.funds||{}; Object.keys(FUND0).forEach(k=>{ const o=S.funds[k]||{}; S.funds[k]={price:FUND0[k].price,raised:Math.min(FUND0[k].price,typeof o.raised==='number'?o.raised:FUND0[k].raised),people:typeof o.people==='number'?o.people:FUND0[k].people}; });
 S.mine=S.mine||{};
 function fundOf(id){ return S.funds[id]; }
