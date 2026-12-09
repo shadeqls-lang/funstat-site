@@ -1918,6 +1918,20 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .s-head{align-items:flex-start!important;text-align:left!important}
 .s-head h2,.s-head p{margin-inline:0!important}
 .mega{opacity:.55}
+
+/* ===== explore: costs and timeline ===== */
+.ctab2{border-top:1px solid var(--line-2)}
+.cr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cr span:last-child{font-family:var(--f-mono);font-size:14px;text-align:right}
+.cr.ch{font-size:13px;color:var(--dim)}
+.cr.ch span:last-child{font-family:var(--f-body);font-size:13px}
+.cr span:nth-child(2){color:var(--muted)}
+.tl2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px;border-top:2px solid #D3D7E7}
+.tl2 div{padding:14px 16px 0 0}
+.tl2 b{display:block;font:500 14px/1.3 var(--f-mono)}
+.tl2 span{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr span:nth-child(2){display:none}.tl2{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #D3D7E7}.tl2 div{padding:0 0 14px 16px}}
+.pipe .node b .sn{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1949,7 +1963,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-  <div class="vn-sub pg-x"><div class="vn-in"><nav aria-label="On this page"><a href="#how">Six steps</a><a href="#pools">Vaults</a><a href="#spin">Spin</a><a href="#classes">Rarities</a><a href="#project">Project</a><a href="#vehicles">Cars</a><a href="#faq">FAQ</a></nav></div></div>
+  <div class="vn-sub pg-x"><div class="vn-in"><nav aria-label="On this page"><a href="#how">Six steps</a><a href="#costs">Costs</a><a href="#project">Your project</a><a href="#exit">Exit</a><a href="#luck">Spin</a><a href="#vehicles">Spin cars</a><a href="#faq">FAQ</a></nav></div></div>
   <div class="vn-sheet" id="vnSheet">
     <a href="index.html" data-page="index">Home</a>
     <a href="cars.html" data-page="cars">Cars</a>
@@ -2119,25 +2133,20 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 <section class="xhead pg-x" aria-labelledby="xhH">
   <div class="wrap">
     <h1 id="xhH">How Vaultline works</h1>
-    <p>Pick a Vault, join a pool, watch the Spin land, then vote on what your car does next. Everything below the car, on one page.</p>
+    <p>How a car is listed, funded, bought and owned on Vaultline, what it costs, and how you get your money out. The Spin, an optional way to let chance pick the car, is at the end.</p>
   </div>
 </section>
 
 <section class="s pg-x" id="how" style="padding-top:40px">
   <div class="wrap">
     <div class="s-head rise">
-      <h2>From pool to payout in six steps</h2>
-      <p>One pool buys one car. Everyone in the pool owns a piece of it and votes on what it does next.</p>
+      <h2>From listing to ownership in six steps</h2>
+      <p>One pool buys one car that you chose. Everyone in the pool owns a part of it and votes on what it does next.</p>
     </div>
     <div class="pipe rise">
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17"/></svg></div><b><i class="sn">01</i>Pick a Vault</b><span>Street, Track or Collector. Each Vault has its own pool of cars and its own odds.</span></div>
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6v2M12 16v2"/></svg></div><b><i class="sn">02</i>Join the pool</b><span>Put in any amount. Your share is your amount divided by the pool: $5,000 of $50,000 is 10%.</span></div>
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9v6M12 9v6M16 9v6"/></svg></div><b><i class="sn">03</i>The Spin picks the car</b><span>When the pool fills, the Spin lands on one car from that Vault’s pool, at the odds shown below.</span></div>
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="3" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg></div><b><i class="sn">04</i>The car is bought</b><span>The platform buys that car. It becomes a project owned by everyone in the pool.</span></div>
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><b><i class="sn">05</i>Vote with your share</b><span>Your share is your voting power. Owners choose Yield, Hold or Recycle.</span></div>
-      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div><b><i class="sn">06</i>The car earns Yield</b><span>On Yield the car goes into rental work, and the income is paid out by share.</span></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17"/></svg></div><b>Pick a car</b><span>Every listing has the dealer, a 120-point inspection, service history and a pool target with every cost in it.</span></div><div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6v2M12 16v2"/></svg></div><b>Chip in</b><span>From 100 USDC. Your share is your amount divided by the pool target: $9,192 of $91,920 is 10%.</span></div><div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9v6M12 9v6M16 9v6"/></svg></div><b>The pool fills</b><span>Each pool has a deadline of up to 40 days. If it does not fill in time, everyone is refunded in full.</span></div><div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="3" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg></div><b>The car is bought</b><span>Within 5 days the dealer agreement is signed, the car is inspected again, insured and brought to the vault.</span></div><div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><b>Vote with your share</b><span>Owners vote on the wrap, on Yield, Hold or Recycle, and on when to sell. 10% of the car is 10% of every vote.</span></div><div class="node"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div><b>Earn or exit</b><span>On Yield the car is rented out and income is paid monthly by share. Sell part or all of your share on the Market at any time.</span></div>
     </div>
-    <div class="how-ex rise"><span class="mono">Example</span><p>You put <b>$5,000</b> into the Street Vault’s <b>$50,000</b> pool, so you own <b>10%</b>. The Spin lands on a Porsche 911. You now own 10% of that 911, cast 10% of every vote, and get 10% of its Yield.</p></div>
+    <div class="how-ex rise"><span class="mono">Example</span><p>You put <b>$9,192</b> into the <b>$91,920</b> pool of a 2021 Porsche 911 from Northgate Motors, so you own <b>10%</b>. When it is bought, you own 10% of that 911, cast 10% of every vote, and get 10% of its Yield.</p></div>
     <div class="paths rise">
       <div class="path"><b>Yield</b><span>The car goes into rental, chauffeur or taxi work. Income is split by share.</span></div>
       <div class="path"><b>Hold</b><span>The car stays in its bay for a set period, then owners vote again.</span></div>
@@ -2145,6 +2154,68 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     </div>
   </div>
 </section>
+
+<section class="s pg-x" id="costs" aria-labelledby="costsH">
+  <div class="wrap">
+    <div class="s-head rise"><h2 id="costsH">What it costs</h2><p>Every cost is inside the pool target and shown on the listing. Nothing is charged later without a vote.</p></div>
+    <div class="ctab2 rise">
+      <div class="cr ch"><span>Item</span><span>Who pays</span><span>How much</span></div>
+      <div class="cr"><span>Car price, agreed with the dealer</span><span>The pool</span><span>Fixed per listing</span></div>
+      <div class="cr"><span>Inspection, transport and registration</span><span>The pool</span><span>$1,200 flat</span></div>
+      <div class="cr"><span>Insurance, first year</span><span>The pool</span><span>≈ 1.9% of the car price</span></div>
+      <div class="cr"><span>Storage in the vault, first year</span><span>The pool</span><span>$2,400 a car</span></div>
+      <div class="cr"><span>Repair reserve</span><span>The pool</span><span>1% of the car price</span></div>
+      <div class="cr"><span>Vaultline fee</span><span>The pool, once</span><span>2% of the car price</span></div>
+      <div class="cr"><span>Selling a share on the Market</span><span>The seller</span><span>2.5% of the sale</span></div>
+      <div class="cr"><span>Buying a share on the Market</span><span>Nobody</span><span>0%</span></div>
+      <div class="cr"><span>From year two: insurance and storage</span><span>Paid from Yield income first</span><span>Voted on by owners</span></div>
+    </div>
+    <div class="tl2 rise">
+      <div><b>Day 0</b><span>The car is listed with its documents</span></div>
+      <div><b>Up to day 40</b><span>The pool fills, or everyone is refunded</span></div>
+      <div><b>+5 days</b><span>The dealer agreement is signed and paid</span></div>
+      <div><b>+7–10 days</b><span>Inspection, transport and insurance</span></div>
+      <div><b>In the vault</b><span>The first vote opens the same day</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s tint pg-x" id="project">
+  <div class="wrap">
+    <div class="s-head rise">
+      <h2>Your project and your vote</h2>
+      <p>Each car is a separate project with its own owners and value. Owners pick what happens next, weighted by voting power.</p>
+    </div>
+    <div class="proj-tabs" id="projTabs"></div>
+    <div class="proj">
+      <div class="panel" id="projMain"></div>
+      <div class="panel">
+        <div class="vote-h"><h3>What happens to the car?</h3><span id="voteCast">51% of votes cast</span></div>
+        <div class="opts" role="radiogroup" aria-label="Project strategy" id="opts"></div>
+        <div class="vote-act"><button class="btn btn-lime" id="voteBtn">Cast your 10% vote</button></div>
+        <p class="vote-note" id="voteNote">The option with the most voting power when voting closes is applied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s pg-x" id="exit" aria-labelledby="exitH">
+  <div class="wrap">
+    <div class="s-head rise"><h2 id="exitH">Getting your money out</h2><p>There are three ways out. You choose the first, owners vote on the other two.</p></div>
+    <div class="safe4 rise">
+      <div><b>Sell your share</b><p>List part or all of your share on the Market at your price. It settles the moment a buyer takes it. Sellers pay 2.5%.</p></div>
+      <div><b>Owners vote to sell the car</b><p>The car is sold to a dealer and the money, minus costs, is paid out by share.</p></div>
+      <div><b>Recycle</b><p>Owners can vote to roll the car's value into a new pool and get a share of the next car instead.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s pg-x" id="luck" aria-labelledby="luckH" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="s-head rise"><h2 id="luckH">The Spin, optional</h2><p>If you would rather not choose, put in from 50 USDC and let the Spin pick the car for your pool. It works in three Vaults with different cars and odds, shown below. The car it lands on is owned exactly like a car you picked.</p></div>
+  </div>
+</section>
+
 
 <section class="s tint pg-x" id="pools">
   <div class="wrap">
@@ -2225,24 +2296,6 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
   </div>
 </section>
 
-<section class="s tint pg-x" id="project">
-  <div class="wrap">
-    <div class="s-head rise">
-      <h2>Your project and your vote</h2>
-      <p>Each car is a separate project with its own owners and value. Owners pick what happens next, weighted by voting power.</p>
-    </div>
-    <div class="proj-tabs" id="projTabs"></div>
-    <div class="proj">
-      <div class="panel" id="projMain"></div>
-      <div class="panel">
-        <div class="vote-h"><h3>What happens to the car?</h3><span id="voteCast">51% of votes cast</span></div>
-        <div class="opts" role="radiogroup" aria-label="Project strategy" id="opts"></div>
-        <div class="vote-act"><button class="btn btn-lime" id="voteBtn">Cast your 10% vote</button></div>
-        <p class="vote-note" id="voteNote">The option with the most voting power when voting closes is applied.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="s pg-x" id="vehicles">
   <div class="wrap">
@@ -2268,12 +2321,15 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <p>Straight answers about shares, votes and risk.</p>
     </div>
     <div>
-      <details name="faq"><summary>What do I own after a Spin?<span class="pm"></span></summary><div class="ans">A fractional share of one project, and each project holds one real vehicle. Your share also gives you the same percentage of voting power. On this concept page, USDC, projects and cars are simulated.</div></details>
-      <details name="faq"><summary>How is my share decided?<span class="pm"></span></summary><div class="ans">Your contribution divided by the pool size, fixed before the Spin. $5,000 in a $50,000 pool is 10%, whether the Vault lands on $30,000 or $250,000.</div></details>
-      <details name="faq"><summary>What if the Spin lands on a small Vault?<span class="pm"></span></summary><div class="ans">Your percentage stays the same, and the project buys a less expensive car. The odds and the expected Vault are published above, so you can see the range before you contribute.</div></details>
-      <details name="faq"><summary>Does the platform own the cars in advance?<span class="pm"></span></summary><div class="ans">No. Once the Vault is set, the platform sources a matching car through dealers and private sellers, buys it, and creates the project.</div></details>
-      <details name="faq"><summary>Who decides what happens to the car?<span class="pm"></span></summary><div class="ans">The owners. Each owner votes with their voting power for Yield, Hold or Recycle, and the option with the most voting power when voting closes is applied.</div></details>
-      <details name="faq"><summary>Who can take part?<span class="pm"></span></summary><div class="ans">Adults 18 and over, where this kind of product is allowed. Spending limits and cool-off periods can be set from your account.</div></details>
+      <details name="faq"><summary>What exactly do I own?<span class="pm"></span></summary><div class="ans">A share of one specific car, recorded on your profile. Your share is your amount divided by the pool target, and it gives you the same share of every vote and of any income.</div></details>
+      <details name="faq"><summary>What happens if the pool does not fill?<span class="pm"></span></summary><div class="ans">Every backer gets their full amount back automatically on the deadline shown on the listing. No fee is kept.</div></details>
+      <details name="faq"><summary>Where do the cars come from?<span class="pm"></span></summary><div class="ans">From dealers we work with. Each listing names the dealer, the city and how many cars it has sold through Vaultline, and the price is fixed in a reservation agreement until the pool closes.</div></details>
+      <details name="faq"><summary>Who checks the car?<span class="pm"></span></summary><div class="ans">An independent inspector, before listing and again on delivery. The 120-point report, paint and tyre readings and the service history are on the listing.</div></details>
+      <details name="faq"><summary>Can I sell my share?<span class="pm"></span></summary><div class="ans">Yes, at any time after the car is bought. List it on the Market at your price. Buyers pay no fee, sellers pay 2.5%.</div></details>
+      <details name="faq"><summary>Who pays for repairs, insurance and storage?<span class="pm"></span></summary><div class="ans">The first year is inside the pool target, plus a 1% repair reserve. After that, costs are paid from Yield income first. Anything else is voted on by owners.</div></details>
+      <details name="faq"><summary>Can I drive the car?<span class="pm"></span></summary><div class="ans">No. Cars are owned together and stay insured in the vault or in rental work. Owners decide what the car does by vote.</div></details>
+      <details name="faq"><summary>Is there a minimum?<span class="pm"></span></summary><div class="ans">100 USDC for a car you pick, 50 USDC for the Spin.</div></details>
+      <details name="faq"><summary>Who can take part?<span class="pm"></span></summary><div class="ans">Adults 18 and over. This site is a concept demo: everything runs on demo USDC in your browser.</div></details>
     </div>
   </div>
 </section>

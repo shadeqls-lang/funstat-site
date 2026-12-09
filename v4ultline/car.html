@@ -199,6 +199,21 @@ dialog::backdrop{background:rgba(5,5,8,.72)}
 .dlg p{margin:0;font-size:13px;color:var(--dim)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#E6E9F2;color:#17131F;padding:12px 18px;border-radius:12px;font-weight:500;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .missing{padding:120px 0;text-align:center}
+.head>div{position:relative}
+.hacts{position:absolute;right:0;top:0;display:flex;gap:8px}
+.hacts .btn{height:36px;font-size:13.5px}
+.hacts .btn[aria-pressed="true"]{background:rgba(255,255,255,.07)}
+.qa details{border-bottom:1px solid var(--line);padding:12px 0}
+.qa summary{cursor:pointer;font-weight:500;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";float:right;color:var(--dim)}
+.qa details[open] summary::after{content:"−"}
+.qa p{margin:8px 0 4px;color:var(--muted);font-size:14.5px}
+.qa span{font-size:12.5px;color:var(--dim)}
+.ask{margin-top:16px}
+.askrow{display:flex;gap:8px;margin-top:6px}
+.askrow input{flex:1;height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);font-size:15px}
+@media (max-width:680px){.hacts{position:static;margin-bottom:12px}}
 
 @media (max-width:1020px){
   .head,.grid{grid-template-columns:minmax(0,1fr)}
@@ -298,6 +313,11 @@ if(!L){
   if(/repaint|due/i.test(L.paint+L.tyres)) CHECKS[/repaint/i.test(L.paint)?1:5][1]='wn';
   const DOCS=[['Inspection report','120 points, '+L.score+'/100','report'],['Registration certificate','Ownership confirmed','reg'],['Dealer purchase agreement','Draft, signed when the pool is full','deal'],['Insurance quote','First year, full value','ins'],['Service history','Stamped book and dealer printouts','svc']];
   const listedAgo=Math.round((Date.now()-L.listed)/864e5);
+  const WK='vl-watch-cars', getW=()=>{ try{ return JSON.parse(localStorage.getItem(WK)||'[]'); }catch(e){ return []; } };
+  const watched=()=>getW().includes(id);
+  const QA=[['Can I see the car before it is bought?',`Yes. ${L.dealer.name} shows the car by appointment in ${L.dealer.city.split(',')[0]} until the pool closes.`,'Dealer · 2 days ago'],
+    ['What if the inspection on delivery finds a problem?','The purchase is paused. The dealer fixes it at its cost, or the pool is refunded in full. Owners are told before anything is signed.','Vaultline · 5 days ago'],
+    ['Is the mileage verified?',`Yes: ${km(L.km)} on the dashboard at inspection, matched against the service records and the registration.`,'Vaultline · 1 week ago']];
 
   function render(){
     const f=F(), pc=f.raised/f.price*100, full=pc>=100, mine=st.mine[id]||0;
@@ -305,7 +325,7 @@ if(!L){
     $('page').innerHTML=`
     <nav class="crumbs" aria-label="Breadcrumb"><a href="cars.html">Cars</a><span>/</span><span>${esc(L.title)}</span></nav>
     <div class="head">
-      <div><h1>${esc(L.title)}</h1><p class="trim">${esc(L.trim)} · ${L.year} · ${km(L.km)} · ${esc(L.dealer.city)}</p>
+      <div><div class="hacts"><button type="button" class="btn" id="wBtn" aria-pressed="${watched()}">${watched()?'Watching':'Watch'}</button><button type="button" class="btn" id="shBtn">Copy link</button></div><h1>${esc(L.title)}</h1><p class="trim">${esc(L.trim)} · ${L.year} · ${km(L.km)} · ${esc(L.dealer.city)}</p>
       <div class="badges"><span class="badge ok">${ICON.check}Inspected · ${L.score}/100</span><span class="badge ok">${ICON.check}Documents checked</span>${L.status?'':`<span class="badge">${ICON.shield}Full refund if not funded</span>`}<span class="badge">${ICON.pin}${esc(L.dealer.name)}</span></div></div>
     </div>
     <div class="grid">
@@ -347,6 +367,10 @@ if(!L){
 
         <section class="card" id="docs"><div class="ch"><h2>Documents</h2><span class="sub">Checked by Vaultline before listing</span></div>
           <div class="docs">${DOCS.map(d=>`<div class="doc"><span class="di">${ICON.doc}</span><div><b>${d[0]}</b><p>${d[1]}</p></div><button type="button" class="btn" data-doc="${d[2]}">Preview</button></div>`).join('')}</div></section>
+
+        <section class="card" id="qa"><div class="ch"><h2>Questions about this car</h2><span class="sub">Answered by the dealer and Vaultline</span></div>
+          <div class="qa">${QA.map(([q,a,w])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p><span>${esc(w)}</span></details>`).join('')}</div>
+          <form class="ask" id="ask"><label for="askQ" class="sub">Ask your own question</label><div class="askrow"><input id="askQ" maxlength="240" placeholder="For example: are winter wheels included?"><button class="btn" type="submit">Send</button></div><p class="sub" id="askMsg" hidden></p></form></section>
 
         <section class="card" id="terms"><div class="ch"><h2>What you own</h2></div>
           <div class="terms">
@@ -407,7 +431,12 @@ if(!L){
     upd();
   }
 
+  document.addEventListener('submit',e=>{ if(e.target.id!=='ask') return; e.preventDefault(); const q=$('askQ').value.trim(); if(q.length<5) return;
+    $('askMsg').hidden=false; $('askMsg').textContent='Sent. The dealer usually answers within a day; the answer will show here and in your profile.'; $('askQ').value=''; });
   document.addEventListener('click',e=>{
+    if(e.target.id==='wBtn'){ const w=getW(), i=w.indexOf(id); i<0?w.push(id):w.splice(i,1); try{ localStorage.setItem(WK,JSON.stringify(w)); }catch(_){}
+      e.target.setAttribute('aria-pressed',i<0); e.target.textContent=i<0?'Watching':'Watch'; toast(i<0?'Added to your watchlist':'Removed from your watchlist'); return; }
+    if(e.target.id==='shBtn'){ const u=location.href; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u)); return; }
     const b=e.target.closest('[data-doc]'); if(!b) return;
     const f=F(), k=b.dataset.doc;
     const D={report:['Inspection report',[['Inspector','Independent, licensed'],['Date',fmtDate(L.listed-3*864e5)],['Mileage at check',km(L.km)],['Score',L.score+' / 100'],['Paint',L.paint],['Tyres',L.tyres]]],

@@ -5,6 +5,29 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · How it works rebuilt for the chip-in model, car page Q&A
+
+### How it works (explore.html)
+- Intro: how a car is listed, funded, bought and owned, what it costs and how you get your money out. The Spin comes last.
+- **Six steps** rewritten: Pick a car → Chip in → The pool fills (deadline, full refund) → The car is bought (within 5 days) → Vote with your share → Earn or exit. The example uses a real listing (the 911 from Northgate Motors).
+- New **What it costs** table: every cost, who pays it and how much, including Market fees and costs from year two. Under it, a timeline: listed → up to day 40 → +5 days → +7–10 days → in the vault.
+- New **Getting your money out**: sell your share, owners vote to sell the car, or Recycle.
+- The Spin now sits under its own heading, **The Spin, optional**, followed by the Vaults, the Spin and its cars.
+- FAQ rewritten for the new model, 9 questions:
+  - what you own, and what happens if the pool does not fill;
+  - where the cars come from, who checks them, and whether the mileage is verified;
+  - selling your share;
+  - repairs, insurance and storage;
+  - whether you can drive the car;
+  - the minimum, and who can take part.
+- The section row reads: Six steps, Costs, Your project, Exit, Spin, Spin cars, FAQ.
+
+### Car pages
+- **Watch** and **Copy link** buttons by the title. Watch is the same list as the heart in the catalogue.
+- New **Questions about this car**: answered questions from the dealer and Vaultline, plus a form to ask your own.
+
+---
+
 ## 2026-12-09 · A real opening page, stricter design
 
 ### Main page = the opening page
