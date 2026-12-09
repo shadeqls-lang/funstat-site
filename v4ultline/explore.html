@@ -1838,6 +1838,54 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .hero .brand svg{width:clamp(34px,3.4vw,52px);height:auto}
 .hero .brand .u-name{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3vw,46px);line-height:1;letter-spacing:.34em!important;text-transform:uppercase!important;margin-right:-.34em;color:#ECEEF6}
 .hero h1{font-size:clamp(30px,4.2vw,64px)}
+
+/* ===== cars being funded ===== */
+.hero-ctas .hero-luck .mono{color:var(--muted)}
+#cars{padding-top:calc(var(--sec) * .7)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fc{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:16px;background:rgba(18,17,26,.92);overflow:hidden;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.fc:hover{border-color:rgba(153,179,198,.4);transform:translateY(-2px)}
+.fc-ph{aspect-ratio:16/8.4;display:grid;place-items:center;background:radial-gradient(70% 80% at 50% 70%,rgba(70,87,121,.28),transparent 70%)}
+.fc-ph img{width:88%;height:auto;object-fit:contain}
+.fc-b{display:flex;flex-direction:column;gap:12px;padding:16px 20px 20px}
+.fc-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fc-t b{font-size:17px;font-weight:600}
+.fc-t span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.fc-bar{height:6px;border-radius:3px;background:rgba(153,179,198,.14);overflow:hidden}
+.fc-bar i{display:block;height:100%;background:#D3D7E7;border-radius:3px;transition:width .8s var(--ease)}
+.fc-m{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.fc-mine{margin:0;font-size:13px;color:var(--text)}
+.fc-go{margin-top:4px;height:44px;justify-content:center}
+.fc.full .fc-bar i{background:#99B3C6}
+.luck{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;margin-top:16px;padding:24px 28px;border:1px dashed rgba(153,179,198,.35);border-radius:16px}
+.luck h3{margin:0;font-size:20px;font-weight:600}
+.luck p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:40em}
+@media (max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.fgrid{grid-template-columns:minmax(0,1fr)}.luck .btn{width:100%;justify-content:center}}
+.chip-dlg{border:1px solid var(--line-2);border-radius:20px;background:#121119;color:var(--text);padding:0;width:min(440px,calc(100vw - 32px))}
+.chip-dlg::backdrop{background:rgba(5,5,8,.7)}
+.chip-dlg form{display:flex;flex-direction:column;gap:14px;padding:24px}
+.cd-top{display:flex;gap:16px;align-items:center}
+.cd-top img{width:112px;height:60px;object-fit:contain}
+.cd-top small{display:block;font-size:12px;color:var(--dim)}
+.cd-top b{display:block;font-size:18px;font-weight:600}
+.cd-top span{font-size:13px;color:var(--muted)}
+.cd-l{font-size:13px;color:var(--muted)}
+.cd-amt{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.03)}
+.cd-amt:focus-within{border-color:rgba(211,215,231,.55)}
+.cd-amt input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:500 20px/1 var(--f-mono);outline:none}
+.cd-amt span{font-size:13px;color:var(--dim)}
+.cd-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd-quick button{height:36px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--text);font:500 13px/1 var(--f-mono);cursor:pointer}
+.cd-quick button:hover{background:rgba(255,255,255,.05)}
+.cd-out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cd-out div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03)}
+.cd-out span{display:block;font-size:12px;color:var(--dim)}
+.cd-out b{font-size:18px;font-weight:600}
+.cd-err{margin:0;font-size:13px;color:#E9A3A3}
+.cd-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.cd-acts .btn{height:48px;justify-content:center}
+.cd-acts .btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1856,6 +1904,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     <nav class="vn-links" aria-label="Site">
       <a href="index.html" data-page="index">Home</a>
       <a href="explore.html" data-page="explore">How it works</a>
+      <a href="explore.html#spin">Spin</a>
       <a href="marketplace.html" data-page="marketplace">Market</a>
       <a href="roadmap.html" data-page="roadmap">Roadmap</a>
     </nav>
@@ -1863,7 +1912,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
       <button type="button" id="openDrawer" hidden></button>
-      <a href="explore.html#spin" class="vn-cta" id="hdrSpin">Join Spin</a>
+      <a href="index.html#cars" class="vn-cta" id="hdrSpin">Pick a car</a>
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
@@ -1871,6 +1920,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
   <div class="vn-sheet" id="vnSheet">
     <a href="index.html" data-page="index">Home</a>
     <a href="explore.html" data-page="explore">How it works</a>
+    <a href="explore.html#spin">Spin</a>
     <a href="marketplace.html" data-page="marketplace">Market</a>
     <a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
@@ -1889,12 +1939,10 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <span class="u-name">Vaultline</span>
     </div>
     <h1><span class="l1">A share</span> <span class="l2">of the whole car</span></h1>
-    <p class="lede">Fund a Spin pool together. The Spin sets the Vault, the Vault buys a real car, and that car becomes <strong>a project you co-own</strong>. Vote on what it does next, or put it to work for Yield.</p>
+    <p class="lede">Pick a real car and chip in with other people. When the pool is full, the car is bought and <strong>you own your share of it</strong>. Vote on what it does next, or put it to work for Yield.</p>
     <div class="hero-ctas">
-      <a href="#showroom" class="btn btn-ghost mag">See the pipeline <span class="arr down">↓</span></a>
-      <span class="cta-gap" aria-hidden="true"></span>
-      <a href="#how" class="btn btn-ghost mag">How it works <span class="arr">→</span></a>
-      <a href="#spin" class="btn btn-lime breathe mag" id="heroJoin">Join Spin <span class="mono num" id="heroSpinNo">#0219</span></a>
+      <a href="#cars" class="btn btn-lime mag" id="heroJoin">Pick a car <span class="arr">→</span></a>
+      <a href="#spin" class="btn btn-ghost mag hero-luck">Or let the Spin pick <span class="mono num" id="heroSpinNo">#0219</span></a>
     </div>
 
     <div class="stage" id="stage">
@@ -1903,21 +1951,46 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <div class="rings"><i></i><i></i><i></i></div>
       <div class="hero-car" id="heroCars"></div>
       <div class="car-load" id="carLoad" aria-live="polite"><span id="carLoadTxt">Loading the 3D car…</span><i><b id="carBar"></b></i></div>
-      <div class="gchip a"><small id="hcNo">Project #1847</small><b id="hcName">Porsche 911 Carrera</b><span id="hcVal">Vault $90,000</span></div>
-      <div class="gchip b"><small>Your share</small><div class="big num" id="hcPct">10%</div><span class="num" id="hcUsd">$9,000 of this car</span></div>
+      <div class="gchip a"><small id="hcNo">Funding now</small><b id="hcName">Porsche 911 Carrera</b><span id="hcVal">$90,000 car</span></div>
+      <div class="gchip b"><small>Funded</small><div class="big num" id="hcPct">74%</div><span class="num" id="hcUsd">$66,600 of $90,000 · 214 people</span></div>
     </div>
     <div class="dots" id="heroDots" role="tablist" aria-label="Featured projects"></div>
-    <div class="split-key" aria-hidden="true"><span class="k-grid"><i></i>Your 10%: marked on the car</span><span class="k-real"><i></i>The whole car: real, owned together</span></div>
+    <div class="split-key" aria-hidden="true"><span class="k-real"><i></i>Real metal: funded so far</span><span class="k-grid"><i></i>Grid: still open, chip in</span></div>
     <div class="hero-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag the car to turn it</div>
 
     <h2 class="guide-kick">How it works in short</h2>
     <div class="facts">
-      <div class="fact"><span class="fn">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>Your contribution sets your share</b><span>$5,000 in a $50,000 pool is 10%, whatever the Spin lands on.</span><div class="more"><div><p>Your share is <b>your amount ÷ the pool</b>, locked the moment the pool fills. If the Spin lands on a $90,000 911, your 10% is $9,000 of that car. You hold the same 10% of its votes and 10% of anything it earns.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
+      <div class="fact"><span class="fn">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>Pick a car, chip in</b><span>$9,000 into a $90,000 car is 10% of that car.</span><div class="more"><div><p>Your share is <b>your amount ÷ the price of the car</b>, locked the moment the pool fills. Can't choose? Let the Spin pick the car for your pool instead. You hold the same 10% of its votes and 10% of anything it earns.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
       <div class="fact"><span class="fn">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div><b>Owners decide the car’s fate</b><span>Every decision about the car is a vote, weighted by share.</span><div class="more"><div><p>Owners vote on the big call: <b>Yield</b> puts it to work, <b>Hold</b> keeps it in its bay, <b>Recycle</b> rolls its value into the next Spin. Smaller calls too, like the colour of its wrap. 10% of the car is 10% of every vote.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
       <div class="fact"><span class="fn">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></div><div><b>The car earns its keep</b><span>Vote for Yield and the car goes into rental work.</span><div class="more"><div><p>On Yield the car is rented out for <b>rental, chauffeur or taxi work</b>. The income is split by share and shows up in your profile. If owners change their mind, the next vote can bring it back to Hold.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
     </div>
   </div>
 </section>
+
+<section class="s pg-h" id="cars" aria-labelledby="carsH">
+  <div class="wrap">
+    <div class="row-head rise">
+      <div><h2 id="carsH">Cars being funded now</h2><p>Pick one and chip in from $100. When a pool is full, the car is bought and every backer owns their share.</p></div>
+    </div>
+    <div class="fgrid" id="fgrid"></div>
+    <div class="luck rise">
+      <div><h3>Can't pick? Let the Spin choose</h3><p>Put in from $50. When the pool fills, the Spin picks which car it buys. It can land on a car worth far more than the pool.</p></div>
+      <a href="#spin" class="btn btn-ghost mag">Try the Spin <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<dialog class="chip-dlg" id="chipDlg" aria-labelledby="cdName">
+  <form method="dialog" id="chipForm">
+    <div class="cd-top"><img id="cdImg" alt=""><div><small>Chip in</small><b id="cdName">Porsche 911 Carrera</b><span class="num" id="cdLeft">$23,400 left of $90,000</span></div></div>
+    <label class="cd-l" for="cdAmt">Your amount, USDC</label>
+    <div class="cd-amt"><input id="cdAmt" type="number" inputmode="numeric" min="100" step="50" value="1000"><span>USDC</span></div>
+    <div class="cd-quick" id="cdQuick"><button type="button" data-v="100">100</button><button type="button" data-v="1000">1,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="max">Max</button></div>
+    <div class="cd-out"><div><span>Your share</span><b class="num" id="cdShare">1.11%</b></div><div><span>Balance after</span><b class="num" id="cdBal">24,000</b></div></div>
+    <p class="cd-err" id="cdErr" hidden></p>
+    <div class="cd-acts"><button type="button" class="btn btn-ghost" id="cdCancel">Cancel</button><button type="submit" class="btn btn-lime" id="cdGo">Chip in</button></div>
+  </form>
+</dialog>
 
 <section class="pline pg-h" id="showroom" aria-labelledby="showH">
   <h2 class="pipe-word" id="showH" aria-label="The pipeline: how a car goes from Spin to your share"><span class="pw-row" aria-hidden="true"><span class="pl" style="--i:0"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:1"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:2"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:3"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span><span class="pl" style="--i:4"><span class="pl-b">L</span><span class="pl-f">L</span><span class="pl-g">L</span></span><span class="pl" style="--i:5"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:6"><span class="pl-b">N</span><span class="pl-f">N</span><span class="pl-g">N</span></span><span class="pl" style="--i:7"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span></span></h2>
@@ -1930,17 +2003,17 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     </div>
     <ol class="psteps" id="chap">
       <li class="pstep on" data-i="0" tabindex="0" style="--i:0">
-        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">01</span><span class="ps-name">Spin</span><span class="ps-pct num">25%</span></div>
-        <div class="st-top"><b>The Spin picks the car</b><p>The Street Vault pool filled at $90,000. The Spin ran across every car in the vault and landed on this 911. It was bought the same week.</p></div>
-            <div class="st-ex"><span class="ex-l">Example · Spin #0218</span>
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">01</span><span class="ps-name">Pick</span><span class="ps-pct num">25%</span></div>
+        <div class="st-top"><b>You pick the car</b><p>This 911 went up at $90,000. 214 people chipped in until the pool was full, and it was bought the same week.</p></div>
+            <div class="st-ex"><span class="ex-l">Or let the Spin pick · #0218</span>
               <div class="preel" id="preel" aria-hidden="true"><div class="preel-win"><div class="preel-strip" id="reelStrip"></div></div><span class="preel-tag" id="reelTag">Landed</span></div>
-              <p class="ex-note">Pool $90,000 · 214 owners · 13 cars in the draw</p></div>
+              <p class="ex-note">Optional: put in from $50 and the Spin chooses the car</p></div>
       </li>
       <li class="pstep" data-i="1" tabindex="0" style="--i:1">
-        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">02</span><span class="ps-name">Share</span><span class="ps-pct num">50%</span></div>
-        <div class="st-top"><b>Your share is real metal</b><p>Your share is your amount divided by the pool. Its value follows the price of the car, and so does yours.</p></div>
+        <div class="ps-head"><span class="ps-bar"><i></i></span><span class="ps-n num">02</span><span class="ps-name">Chip in</span><span class="ps-pct num">50%</span></div>
+        <div class="st-top"><b>Chip in, own a share</b><p>Your share is your amount divided by the price of the car. Its value follows the price of the car, and so does yours.</p></div>
             <div class="st-ex"><span class="ex-l">Example · $9,000 in</span>
-              <div class="ex-share num"><div class="ex-row"><span>Pool</span><b>$90,000</b></div><div class="ex-row"><span>You put in</span><b>$9,000</b></div>
+              <div class="ex-share num"><div class="ex-row"><span>Car</span><b>$90,000</b></div><div class="ex-row"><span>You put in</span><b>$9,000</b></div>
               <div class="ex-bar"><i></i></div><div class="ex-row big"><span>Your share</span><b>10%</b></div></div>
               <p class="ex-note">10% of the car · 10% of every vote · 10% of any income</p></div>
       </li>
@@ -2376,13 +2449,13 @@ function sampleProject(){
 }
 const saved = store.get();
 const POOLS0=()=>({street:{spin:219,funded:41250,people:168},track:{spin:87,funded:118500,people:61},collector:{spin:12,funded:331200,people:23}});
-const S = Object.assign({usdc:100000, vault:'street', ci:3, pools:POOLS0(), nextNo:1848, projects:[], current:null, listings:{}, trades:[]}, saved||{});
+const S = Object.assign({usdc:25000, vault:'street', ci:3, pools:POOLS0(), nextNo:1848, projects:[], current:null, listings:{}, trades:[]}, saved||{});
 if(!VAULTS[S.vault]) S.vault='street'; if(!(S.ci>=0&&S.ci<4)) S.ci=3; S.pools=Object.assign(POOLS0(), S.pools||{});
 S.projects = (S.projects||[]).filter(p=>carById[p.car]);
 if(!S.projects.length){ S.projects=[sampleProject()]; S.current='p1847'; }
 if(!S.projects.find(p=>p.id===S.current)) S.current=S.projects[0].id;
 S.busy=false; S.mode='safe'; S.pick=null;
-const save = () => store.set({usdc:S.usdc, vault:S.vault, ci:S.ci, pools:S.pools, nextNo:S.nextNo, projects:S.projects, current:S.current, listings:S.listings, trades:S.trades.slice(0,8)});
+const save = () => store.set({funds:S.funds, mine:S.mine, usdc:S.usdc, vault:S.vault, ci:S.ci, pools:S.pools, nextNo:S.nextNo, projects:S.projects, current:S.current, listings:S.listings, trades:S.trades.slice(0,8)});
 const cur = () => S.projects.find(p=>p.id===S.current);
 const others = p => p.owners.find(o=>o.others);
 const me = p => p.owners.find(o=>o.you);
@@ -2409,7 +2482,7 @@ function cardHTML(p){
 }
 
 /* ---------- Hero ---------- */
-const FEATURED=[{car:'911',no:1847,v:90000,vk:'street'},{car:'huracan',no:1852,v:330000,vk:'track'},{car:'nsx',no:1839,v:180000,vk:'track'},{car:'750s',no:1861,v:380000,vk:'collector'},{car:'ford-gt',no:1866,v:1100000,vk:'collector'}];
+const FEATURED=[{car:'911',no:1847,v:90000,vk:'street',fund:74,people:214},{car:'huracan',no:1852,v:330000,vk:'track',fund:41,people:388},{car:'nsx',no:1839,v:180000,vk:'track',fund:88,people:162},{car:'750s',no:1861,v:380000,vk:'collector',fund:23,people:97},{car:'ford-gt',no:1866,v:1100000,vk:'collector',fund:9,people:51}];
 let heroIdx=0, heroTimer, heroSwap, heroPaused=false, heroVisible=true;
 window.vlHeroLock=()=>{ window.__car3d=true; clearTimeout(heroTimer); showHero(0); };
 function heroSchedule(){
@@ -2430,9 +2503,11 @@ function showHero(i){
   // letting them name a car that is still fading in
   const chips=[...document.querySelectorAll('.gchip')];
   const write=()=>{
-    $('hcNo').textContent=`Project #${f.no}`+(f.vk?' · '+VAULTS[f.vk].name:''); $('hcNo').style.color=RAR[r].c;
-    $('hcName').textContent=c.name; $('hcName').className='nm-'+r; $('hcVal').textContent=`Vault ${money(f.v)}`;
-    $('hcPct').textContent='10%'; $('hcUsd').textContent=`${money(f.v/10)} of this car`;
+    const fd=fundOf(f.car)||{price:f.v,raised:f.v*f.fund/100,people:f.people};
+    $('hcNo').textContent='Funding now'; $('hcNo').style.color='';
+    $('hcName').textContent=c.name; $('hcName').className=''; $('hcVal').textContent=`${money(fd.price)} car`;
+    const pc=Math.min(100,Math.round(fd.raised/fd.price*100)); window.__fund=pc/100;
+    $('hcPct').textContent=pc+'%'; $('hcUsd').textContent=`${money(fd.raised)} of ${money(fd.price)} · ${fd.people} people`;
     chips.forEach(x=>x.classList.remove('swap'));
   };
   clearTimeout(heroSwap);
@@ -3229,6 +3304,59 @@ $('railNext').addEventListener('click',()=>$('rail').scrollBy({left:620,behavior
 function renderAll(){ renderBalance(); renderSpin(); renderProject(); renderDrawer(); }
 
 /* ---------- Init ---------- */
+
+/* ---------- cars being funded: the main way in ---------- */
+const FUND0={'911':{price:90000,raised:66600,people:214},'rs6':{price:120000,raised:62400,people:166},'supra':{price:58000,raised:52780,people:133},
+  'huracan':{price:330000,raised:135300,people:388},'gtr':{price:125000,raised:78750,people:190},'m3':{price:84000,raised:15120,people:37}};
+S.funds=Object.assign({},FUND0,S.funds||{}); S.mine=S.mine||{};
+function fundOf(id){ return S.funds[id]; }
+function saveFunds(){ try{ const st=store.get()||{}; st.funds=S.funds; st.mine=S.mine; st.usdc=S.usdc; store.set(st); }catch(e){} }
+function renderFunds(){
+  const g=$('fgrid'); if(!g) return;
+  g.innerHTML=Object.keys(FUND0).map(id=>{ const f=S.funds[id], c=carById[id]; if(!c) return '';
+    const pc=Math.min(100,f.raised/f.price*100), full=pc>=100, mine=S.mine[id]||0;
+    return `<article class="fc${full?' full':''}" data-id="${id}">
+      <div class="fc-ph">${media(c)}</div>
+      <div class="fc-b"><div class="fc-t"><b>${c.name}</b><span class="num">${money(f.price)}</span></div>
+      <div class="fc-bar" role="progressbar" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100" aria-label="Funded"><i style="width:${pc.toFixed(1)}%"></i></div>
+      <div class="fc-m num"><span>${Math.round(pc)}% · ${money(f.raised)}</span><span>${f.people} people</span></div>
+      ${mine?`<p class="fc-mine num">You own ${(mine/f.price*100).toFixed(2)}% · ${money(mine)}</p>`:''}
+      <button type="button" class="btn ${full?'btn-ghost':'btn-lime'} fc-go" ${full?'disabled':''} data-id="${id}">${full?'Funded, buying now':(mine?'Add more':'Chip in')}</button></div></article>`; }).join('');
+}
+let cdCar=null;
+function cdUpdate(){
+  const f=S.funds[cdCar], left=f.price-f.raised, v=Math.floor(+$('cdAmt').value||0), err=$('cdErr');
+  $('cdShare').textContent=(Math.max(0,v)/f.price*100).toFixed(2)+'%';
+  $('cdBal').textContent=num(Math.max(0,S.usdc-v));
+  let m=''; if(v<100) m='The minimum is 100 USDC.'; else if(v>left) m=`Only ${money(left)} is left in this pool.`; else if(v>S.usdc) m='Not enough demo USDC.';
+  err.textContent=m; err.hidden=!m; $('cdGo').disabled=!!m;
+}
+function openChip(id){
+  cdCar=id; const f=S.funds[id], c=carById[id];
+  $('cdImg').src=`cars/${id}.webp`; $('cdName').textContent=c.name;
+  $('cdLeft').textContent=`${money(f.price-f.raised)} left of ${money(f.price)}`;
+  $('cdAmt').value=Math.min(1000,f.price-f.raised); cdUpdate();
+  const d=$('chipDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
+  setTimeout(()=>$('cdAmt').select(),50);
+}
+$('fgrid').addEventListener('click',e=>{ const b=e.target.closest('.fc-go'); if(b&&!b.disabled) openChip(b.dataset.id); });
+$('cdAmt').addEventListener('input',cdUpdate);
+$('cdQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const f=S.funds[cdCar];
+  $('cdAmt').value=b.dataset.v==='max'?Math.max(0,Math.min(S.usdc,f.price-f.raised)):b.dataset.v; cdUpdate(); });
+$('cdCancel').addEventListener('click',()=>$('chipDlg').close());
+$('chipDlg').addEventListener('click',e=>{ if(e.target===$('chipDlg')) $('chipDlg').close(); });
+$('chipForm').addEventListener('submit',e=>{
+  e.preventDefault(); cdUpdate(); if($('cdGo').disabled) return;
+  const v=Math.floor(+$('cdAmt').value), f=S.funds[cdCar], c=carById[cdCar];
+  S.usdc-=v; f.raised+=v; if(!S.mine[cdCar]) f.people+=1; S.mine[cdCar]=(S.mine[cdCar]||0)+v;
+  saveFunds(); renderFunds(); renderBalance(); if(window.VLNav) VLNav.paint();
+  $('chipDlg').close();
+  const pc=(S.mine[cdCar]/f.price*100).toFixed(2);
+  toast(f.raised>=f.price?`Pool full. ${c.name} is being bought, you own ${pc}%`:`You're in: ${pc}% of ${c.name}`);
+  if(FEATURED[heroIdx]&&FEATURED[heroIdx].car===cdCar) showHero(heroIdx);
+});
+renderFunds();
+
 buildHero(); renderFan(); renderFilters(); renderVehicles(); renderAll(); buildMega(); runMega(); setupReveal(); setupPause();
 setupSpy(); setupProgress(); setupFocusTrap();
 idleStrip(); addEventListener('resize',()=>{ if(!S.busy) idleStrip(); });
@@ -3488,15 +3616,19 @@ function updateSplit(now,T){
   if(!SPL.ready) return;
   if(!SPL.start) SPL.start=now+700;
   const sp=reduce?1:ss(Math.min(1,Math.max(0,(now-SPL.start)/1700)));
-  const split=sp*(1-T), pad=.02*SPL.len;
-  /* the boundary walks in from the tail: behind it (the rear 10%) is grid, the rest of the body is real */
-  const lo=SPL.m1+pad-(.375*SPL.len+pad)*split;
+  const pad=.02*SPL.len;
+  /* the car starts as a grid and fills with real metal from the nose up to the funded share;
+     the grid that is left is what is still open. In the showroom the whole car turns real. */
+  const tf=typeof window.__fund==='number'?window.__fund:.74;
+  SPL.f=SPL.f==null?tf:SPL.f+(tf-SPL.f)*.06;
+  const fr=(SPL.f*sp)*(1-T)+1.08*T;
+  const lo=SPL.m0-pad+fr*(SPL.len+2*pad);
   solidPlane.constant=lo; gridPlane.constant=-lo;
-  const on=split>.002;
+  const on=fr<1 && T<.998;
   scan.visible=on;
   if(SPL.gv!==on){ SPL.gv=on; SPL.grids.forEach(g=>g.visible=on); }
   GU.uScan.value=lo; GU.uAx.value.copy(AX);
-  GU.uGlow.value=on?(sp<1?1:.42+.18*Math.sin(now/520))*(1-T):0;
+  GU.uGlow.value=on?(sp<1?1:.5)*(1-T):0;
   /* after the first sweep, a pulse of light runs through the grid into your 10% every few seconds */
   let pa=0;
   if(sp>=1 && !reduce && on){

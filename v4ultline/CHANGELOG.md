@@ -5,6 +5,38 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · New concept: chip in on a car, the Spin is optional
+
+### The main way in is now picking a car
+- Hero text: "Pick a real car and chip in with other people. When the pool is full, the car is bought and you own your share of it."
+- Hero buttons: **Pick a car** (main) and **Or let the Spin pick** (second).
+- The header button on every page is now **Pick a car**. Spin has its own link in the menu.
+
+### The 3D car shows the funding
+- The car starts as a grid and fills with real metal from the nose up to how much is funded (911: 74%). The grid that is left is what is still open.
+- The chips read "Funding now · Porsche 911 Carrera · $90,000 car" and "Funded 74% · $66,600 of $90,000 · 214 people".
+- The legend reads "Real metal: funded so far · Grid: still open, chip in".
+- When you chip in on the car shown, the percentage goes up and the car fills further.
+
+### New block: Cars being funded now
+- Six cars, each with a photo, price, funding bar, % and amount raised, and number of people.
+- **Chip in** opens a window:
+  - amount, with quick buttons 100 / 1,000 / 5,000 / Max;
+  - your share live, and your balance after;
+  - checks for the minimum, what is left in the pool and your balance.
+- After chipping in, the card shows "You own X% · $Y", the balance updates in the header, and a full pool turns into "Funded, buying now". Everything is saved in the browser.
+- Under the cars, a quieter dashed block: "Can't pick? Let the Spin choose" → the Spin.
+
+### Copy
+- Guide card 1: "Pick a car, chip in".
+- Pipeline step 1: "You pick the car", with the Spin shown as the optional route.
+- Step 2: "Chip in, own a share".
+
+### Fix
+- Demo balance starts at 25,000 USDC everywhere (the main page used to start at 100,000).
+
+---
+
 ## 2026-12-09 · Brand on the first screen
 
 - The first screen now opens with the brand: the V mark and a spaced VAULTLINE wordmark, the same as the signage on the vault render, above "A share of the whole car".
