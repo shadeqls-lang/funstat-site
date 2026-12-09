@@ -86,3 +86,12 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .vn-note{display:flex;justify-content:center;gap:12px;padding:8px 20px;font-size:12.5px;line-height:1.4;color:#99B3C6;background:#0B0A11;border-bottom:1px solid rgba(255,255,255,.05);text-align:center;position:relative;z-index:61}
 .vn-18{color:#6B7C9E;font-family:var(--f-mono)}
 .mnav{display:none!important}
+
+/* ---------- strict pass: same corners, no lifts, no pills ---------- */
+.btn,.vn-btn,.vn-cta,.vn-bal,.vn-menu,.vn-links a,.vn-sub a,.search,.field,.amt,.cd-amt,.seg,.quick button,.cd-quick button,.views button{border-radius:8px!important}
+.chip,.pill,.fchip,.chips button,.badge,.tag,.st,.ps-pct,.watch,.star,.xh-jump a,.vn-count{border-radius:6px!important}
+.card,.cc,.fc,.fact,.xt,.pstep,.nx,.buy,.mine,.term,.photo,.facts,.vlt,.c,.stat,.gchip,.kpi,.rule,.path,.item,.vside,.side>div,.plan,.pi,.mc,.luck,.doc,.chip-dlg,dialog{border-radius:10px!important}
+.mag,.is-mag{transform:none!important;translate:none!important}
+.btn:hover,.fc:hover,.cc:hover,.xt:hover,.fact:hover,.nx:hover,.pi:hover,.mc:hover,.vlt:hover,.c:hover{transform:none!important}
+.btn:active{transform:scale(.98)!important}
+.btn-ghost,.btn{box-shadow:none!important}

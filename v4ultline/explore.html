@@ -1894,6 +1894,30 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .fc-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}
 .fc-acts .btn{height:44px;justify-content:center}
 .fc-go{margin-top:0}
+
+/* ===== Strict pass: landing page ===== */
+.how3{margin-top:clamp(56px,6vw,88px);padding-top:40px;border-top:1px solid var(--line)}
+.how3-h{font-size:clamp(28px,3vw,40px);text-align:left;margin:0 0 28px}
+.how3-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.how3-l li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;text-align:left}
+.how3-l .n{width:32px;height:32px;border:1px solid var(--line-2);border-radius:6px;display:grid;place-items:center;font:500 14px/1 var(--f-mono);color:var(--text)}
+.how3-l b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}
+.how3-l p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.how3-l a{display:inline-block;margin-top:10px;font-size:14px;color:var(--text);text-underline-offset:3px}
+.how3-alt{margin:28px 0 0;text-align:left;color:var(--muted);font-size:14.5px}
+.how3-alt a{color:var(--text);text-underline-offset:3px}
+@media (max-width:860px){.how3-l{grid-template-columns:minmax(0,1fr);gap:24px}}
+.safe4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-2);border-left:1px solid var(--line)}
+.safe4 div{padding:24px 24px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.safe4 b{display:block;font-size:16.5px;font-weight:600;margin-bottom:6px}
+.safe4 p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+@media (max-width:860px){.safe4{grid-template-columns:minmax(0,1fr)}}
+.hero-ctas{gap:10px}
+.hq-head{margin-inline:0!important;text-align:left!important}
+.hq-head p{margin-inline:0!important}
+.s-head{align-items:flex-start!important;text-align:left!important}
+.s-head h2,.s-head p{margin-inline:0!important}
+.mega{opacity:.55}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1949,10 +1973,11 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <span class="u-name">Vaultline</span>
     </div>
     <h1><span class="l1">A share</span> <span class="l2">of the whole car</span></h1>
-    <p class="lede">Pick a real car and chip in with other people. When the pool is full, the car is bought and <strong>you own your share of it</strong>. Vote on what it does next, or put it to work for Yield.</p>
+    <p class="lede">Vaultline lets people buy real cars together. Pick an inspected car from a dealer, chip in from $100, and when the pool is full the car is bought, insured and stored. <strong>You own your share of it</strong>, vote on what it does next, and can sell your share at any time.</p>
     <div class="hero-ctas">
-      <a href="#cars" class="btn btn-lime mag" id="heroJoin">Pick a car <span class="arr">→</span></a>
-      <a href="#spin" class="btn btn-ghost mag hero-luck">Or let the Spin pick <span class="mono num" id="heroSpinNo">#0219</span></a>
+      <a href="cars.html" class="btn btn-lime" id="heroJoin">Browse cars <span class="arr">→</span></a>
+      <a href="#how-short" class="btn btn-ghost">How it works</a>
+      <span hidden><span id="heroSpinNo">#0219</span></span>
     </div>
 
     <div class="stage" id="stage">
@@ -1968,40 +1993,20 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     <div class="split-key" aria-hidden="true"><span class="k-real"><i></i>Real metal: funded so far</span><span class="k-grid"><i></i>Grid: still open, chip in</span></div>
     <div class="hero-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag the car to turn it</div>
 
-    <h2 class="guide-kick">How it works in short</h2>
-    <div class="facts">
-      <div class="fact"><span class="fn">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><div><b>Pick a car, chip in</b><span>$9,000 into a $90,000 car is 10% of that car.</span><div class="more"><div><p>Your share is <b>your amount ÷ the price of the car</b>, locked the moment the pool fills. Can't choose? Let the Spin pick the car for your pool instead. You hold the same 10% of its votes and 10% of anything it earns.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
-      <div class="fact"><span class="fn">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div><b>Owners decide the car’s fate</b><span>Every decision about the car is a vote, weighted by share.</span><div class="more"><div><p>Owners vote on the big call: <b>Yield</b> puts it to work, <b>Hold</b> keeps it in its bay, <b>Recycle</b> rolls its value into the next Spin. Smaller calls too, like the colour of its wrap. 10% of the car is 10% of every vote.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
-      <div class="fact"><span class="fn">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></div><div><b>The car earns its keep</b><span>Vote for Yield and the car goes into rental work.</span><div class="more"><div><p>On Yield the car is rented out for <b>rental, chauffeur or taxi work</b>. The income is split by share and shows up in your profile. If owners change their mind, the next vote can bring it back to Hold.</p></div></div></div><span class="more-cue">More <span class="arr">→</span></span></div>
+    <div class="how3" id="how-short">
+      <h2 class="how3-h">How Vaultline works</h2>
+      <ol class="how3-l">
+        <li><span class="n">1</span><div><b>Pick a car</b><p>Every car comes from a dealer, with an independent 120-point inspection, its service history and a price fixed until the pool closes.</p><a href="cars.html">Browse cars</a></div></li>
+        <li><span class="n">2</span><div><b>Chip in from $100</b><p>Your share is your amount divided by the pool target. If the pool is not full by its deadline, everyone is refunded in full.</p><a href="car.html#911">See a listing</a></div></li>
+        <li><span class="n">3</span><div><b>Own it together</b><p>The car is bought, insured and stored in the vault. Owners vote on what it does next, earn rental income on Yield and can sell their share on the Market.</p><a href="marketplace.html">Open the Market</a></div></li>
+      </ol>
+      <p class="how3-alt">Can't choose a car? <a href="explore.html#spin">The Spin</a> picks one for your pool.</p>
     </div>
+  </div>
   </div>
 </section>
 
-<section class="s pg-h" id="cars" aria-labelledby="carsH">
-  <div class="wrap">
-    <div class="row-head rise">
-      <div><h2 id="carsH">Cars being funded now</h2><p>Pick one and chip in from $100. When a pool is full, the car is bought and every backer owns their share.</p></div>
-      <a href="cars.html" class="btn btn-ghost mag big-cta">All 13 cars <span class="arr">→</span></a>
-    </div>
-    <div class="fgrid" id="fgrid"></div>
-    <div class="luck rise">
-      <div><h3>Can't pick? Let the Spin choose</h3><p>Put in from $50. When the pool fills, the Spin picks which car it buys. It can land on a car worth far more than the pool.</p></div>
-      <a href="#spin" class="btn btn-ghost mag">Try the Spin <span class="arr">→</span></a>
-    </div>
-  </div>
-</section>
 
-<dialog class="chip-dlg" id="chipDlg" aria-labelledby="cdName">
-  <form method="dialog" id="chipForm">
-    <div class="cd-top"><img id="cdImg" alt=""><div><small>Chip in</small><b id="cdName">Porsche 911 Carrera</b><span class="num" id="cdLeft">$23,400 left of $90,000</span></div></div>
-    <label class="cd-l" for="cdAmt">Your amount, USDC</label>
-    <div class="cd-amt"><input id="cdAmt" type="number" inputmode="numeric" min="100" step="50" value="1000"><span>USDC</span></div>
-    <div class="cd-quick" id="cdQuick"><button type="button" data-v="100">100</button><button type="button" data-v="1000">1,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="max">Max</button></div>
-    <div class="cd-out"><div><span>Your share</span><b class="num" id="cdShare">1.11%</b></div><div><span>Balance after</span><b class="num" id="cdBal">24,000</b></div></div>
-    <p class="cd-err" id="cdErr" hidden></p>
-    <div class="cd-acts"><button type="button" class="btn btn-ghost" id="cdCancel">Cancel</button><button type="submit" class="btn btn-lime" id="cdGo">Chip in</button></div>
-  </form>
-</dialog>
 
 <section class="pline pg-h" id="showroom" aria-labelledby="showH">
   <h2 class="pipe-word" id="showH" aria-label="The pipeline: how a car goes from Spin to your share"><span class="pw-row" aria-hidden="true"><span class="pl" style="--i:0"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:1"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:2"><span class="pl-b">P</span><span class="pl-f">P</span><span class="pl-g">P</span></span><span class="pl" style="--i:3"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span><span class="pl" style="--i:4"><span class="pl-b">L</span><span class="pl-f">L</span><span class="pl-g">L</span></span><span class="pl" style="--i:5"><span class="pl-b">I</span><span class="pl-f">I</span><span class="pl-g">I</span></span><span class="pl" style="--i:6"><span class="pl-b">N</span><span class="pl-f">N</span><span class="pl-g">N</span></span><span class="pl" style="--i:7"><span class="pl-b">E</span><span class="pl-f">E</span><span class="pl-g">E</span></span></span></h2>
@@ -2040,11 +2045,25 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
         <div class="st-top"><b>Then on what it does next</b><p>Put it out on Yield, Hold it, or Recycle it into a new pool. Every option is a vote, weighted by share.</p></div>
             <div class="st-ex"><span class="ex-l">Example · next vote</span>
               <div class="ex-opts"><div><b>Yield</b><span>Rental work, income split by share</span></div><div><b>Hold</b><span>Stays in its bay, insured</span></div><div><b>Recycle</b><span>Value rolls into the next Spin</span></div></div>
-              <div class="show-acts"><a href="#project" class="btn btn-ghost btn-sm mag">The project <span class="arr">→</span></a><a href="#spin" class="btn btn-lime btn-sm mag">Join Spin</a></div></div>
+              <div class="show-acts"><a href="#project" class="btn btn-ghost btn-sm">The project <span class="arr">→</span></a><a href="#spin" class="btn btn-lime btn-sm">Join Spin</a></div></div>
       </li>
     </ol>
     <div class="psteps-dots" id="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <p class="show-credit">3D model: <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by <a href="https://sketchfab.com/karolmiklas" target="_blank" rel="noopener">Karol Miklas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Compressed for the web and repainted live.</p>
+  </div>
+</section>
+
+<section class="s pg-h" id="safe" aria-labelledby="safeH">
+  <div class="wrap">
+    <div class="row-head"><div><h2 id="safeH">What protects your money</h2><p>Every pool works the same way. These rules are part of every listing.</p></div></div>
+    <div class="safe4">
+      <div><b>Full refund</b><p>If a pool does not fill by its deadline, every backer gets their full amount back.</p></div>
+      <div><b>Price fixed with the dealer</b><p>A reservation agreement holds the price until the pool closes. It cannot rise while you wait.</p></div>
+      <div><b>Independent inspection</b><p>A 120-point check, paint and tyre readings and the service history are on every listing.</p></div>
+      <div><b>Insured and stored</b><p>Insured for its full value from the day of purchase, stored in its own bay, every visit logged.</p></div>
+      <div><b>Costs shown up front</b><p>The pool target lists the car price, insurance, storage, a repair reserve and the 2% fee.</p></div>
+      <div><b>Exit when you want</b><p>Sell part or all of your share on the Market at any time after purchase.</p></div>
+    </div>
   </div>
 </section>
 
@@ -2086,21 +2105,12 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
   </div>
 </section>
 
-<section class="s pg-h" id="explore-cta">
-  <div class="wrap">
-    <div class="row-head rise">
-      <div><h2>Everything else, on one page</h2><p>How it works, the Vaults, the Spin, projects, every car and the FAQ.</p></div>
-      <a href="explore.html" class="btn btn-lime breathe mag big-cta">Open how it works <span class="arr">→</span></a>
-    </div>
-    <div class="xtiles"><a class="xt" href="#how"><span class="xt-n">01</span><b>Six steps</b><span>From pool to payout, with a worked example.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#pools"><span class="xt-n">02</span><b>Three Vaults</b><span>Every car each Vault can land on, and its odds.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#spin"><span class="xt-n">03</span><b>The Spin</b><span>Pick a Vault, put in an amount, watch the car land.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#project"><span class="xt-n">04</span><b>Your project</b><span>Its value, its owners and the vote on what it does next.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#vehicles"><span class="xt-n">05</span><b>Thirteen cars</b><span>Every car in the draw and what it is worth.</span><span class="xt-go">Open <span class="arr">→</span></span></a><a class="xt" href="#faq"><span class="xt-n">06</span><b>FAQ</b><span>Straight answers about shares, votes and risk.</span><span class="xt-go">Open <span class="arr">→</span></span></a></div>
-  </div>
-</section>
 
 <section class="s pg-h" id="roadmap-win">
   <div class="wrap">
     <div class="row-head rise">
       <div><h2>What ships next</h2><p>Four phases after launch, in order. Each bar shows how far that phase has come.</p></div>
-      <a href="roadmap.html" class="btn btn-ghost mag big-cta">Read the roadmap in detail <span class="arr">→</span></a>
+      <a href="roadmap.html" class="btn btn-ghost big-cta">Read the roadmap in detail <span class="arr">→</span></a>
     </div>
     <ol class="rm-win"><li class="done"><span class="rm-dot"></span><span class="rm-t num">Live now</span><b>The base</b><p>Spins, three Vaults, projects and votes, Yield.</p><span class="rm-bar" style="--p:100%"><i></i></span><span class="rm-f num"><span>Shipped</span><b>100%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q1 2027</span><b>Share Market</b><p>Sell part of your share, or buy into a car that already exists.</p><span class="rm-bar" style="--p:38%"><i></i></span><span class="rm-f num"><span>In progress</span><b>38%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q1 2027</span><b>3D Showroom</b><p>Every project car in 3D, with wrap previews before you vote.</p><span class="rm-bar" style="--p:56%"><i></i></span><span class="rm-f num"><span>In progress</span><b>56%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q3 2027</span><b>Race Manager</b><p>Vote your car into a race, hire a driver, split the prize.</p><span class="rm-bar" style="--p:12%"><i></i></span><span class="rm-f num"><span>In progress</span><b>12%</b></span></li><li class=""><span class="rm-dot"></span><span class="rm-t num">Q4 2027</span><b>Upgrade Spin</b><p>Trade the car up for a bigger one, odds shown first.</p><span class="rm-bar" style="--p:8%"><i></i></span><span class="rm-f num"><span>In progress</span><b>8%</b></span></li></ol>
   </div>
@@ -2188,7 +2198,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
         <div class="amts" role="radiogroup" aria-label="Contribution" id="amts"></div>
         <div class="yours num"><div><span>Your share</span><b id="yShare">10%</b></div><div><span>Voting power</span><b id="yVotes">10%</b></div></div>
         <p class="rule">Contribution sets the percentage. The Spin changes the Vault size, never your share.</p>
-        <button class="btn btn-lime btn-open mag" id="spinBtn"><span id="spinLbl">Contribute & spin</span> <span class="price num" id="spinPrice">$5,000</span></button>
+        <button class="btn btn-lime btn-open" id="spinBtn"><span id="spinLbl">Contribute & spin</span> <span class="price num" id="spinPrice">$5,000</span></button>
         <p class="m-msg" id="mMsg" hidden></p>
         <div class="odds" id="oddsMini" aria-label="Vault odds"></div>
         <div class="m-meta num"><span>Expected Vault <b id="evTxt">$48,600</b></span><span><b id="evPctMini">97.2%</b> of pool</span></div>
@@ -2227,7 +2237,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <div class="panel">
         <div class="vote-h"><h3>What happens to the car?</h3><span id="voteCast">51% of votes cast</span></div>
         <div class="opts" role="radiogroup" aria-label="Project strategy" id="opts"></div>
-        <div class="vote-act"><button class="btn btn-lime mag" id="voteBtn">Cast your 10% vote</button></div>
+        <div class="vote-act"><button class="btn btn-lime" id="voteBtn">Cast your 10% vote</button></div>
         <p class="vote-note" id="voteNote">The option with the most voting power when voting closes is applied.</p>
       </div>
     </div>
@@ -2271,8 +2281,8 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 <section class="mega-sec" id="mega">
   <div class="wrap">
     <div class="mega-cta">
-      <p>You start with 25,000 demo USDC. Nothing here costs real money.</p>
-      <a href="#spin" class="btn btn-lime mag" style="height:54px;padding:0 28px;font-size:15.5px">Join the next Spin <span class="arr">→</span></a>
+      <p>13 cars listed. You start with 25,000 demo USDC, nothing here costs real money.</p>
+      <a href="cars.html" class="btn btn-lime" style="height:52px;padding:0 28px;font-size:15.5px">Browse cars <span class="arr">→</span></a>
     </div>
   </div>
   <p class="mega" id="megaTxt" aria-label="A share. Of the whole car."></p>
@@ -2281,8 +2291,8 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline<i>.</i></span></a>
-    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#spin">Spin</a><a href="#project">Project</a><a href="#pools">Vaults</a><a href="#faq">FAQ</a><a href="profile.html">Profile</a><a href="roadmap.html">Roadmap</a><a href="marketplace.html">Share market preview</a></nav>
+    <a href="#top" class="logo" aria-label="vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+    <nav aria-label="Footer"><a href="cars.html">Cars</a><a href="#how">How it works</a><a href="#spin">Spin</a><a href="marketplace.html">Market</a><a href="profile.html">Profile</a><a href="roadmap.html">Roadmap</a><a href="#faq">FAQ</a></nav>
     <p class="legal">Concept interface. Projects, vehicles, valuations, owners, votes, trades and activity shown are examples. Demo USDC has no value and cannot be withdrawn. Nothing on this page is an offer or a solicitation for any security or token. For adults 18+. Set a budget before you take part. 3D model: <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by Karol Miklas, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, compressed and repainted for this page.</p>
   </div>
 </footer>
@@ -2310,7 +2320,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
         <div><dt>Roll · band</dt><dd id="rvRoll"></dd></div>
       </dl>
       <div class="rv-actions">
-        <button class="btn btn-lime mag" id="rvOpen">Open project</button>
+        <button class="btn btn-lime" id="rvOpen">Open project</button>
       </div>
       <button class="rv-again" id="rvAgain">Close</button>
     </div>
@@ -3030,7 +3040,7 @@ function renderOddsTable(){
           <div class="pc-odds"><span class="pc-p num">${fmtP(x.p)}</span><span class="pc-y num">Your ${pct(share*100)} = ${money(x.v*share)}</span></div>
           <div class="pc-meter"><i style="width:${Math.max(2,Math.min(100,x.p/items[0].p*100))}%"></i></div></div></article>`; }).join('')}</div>
     <div class="pool-foot"><p>Cars in the same price tier share that tier’s chance equally. On average the car is worth <b class="num">${pct(Math.round(evOf(v)/v.pool*1000)/10)}</b> of the pool. The rest covers sourcing, storage and insurance. Your share is fixed before the Spin.</p>
-      <a href="#spin" class="btn btn-lime btn-sm mag">Join the ${v.name}</a></div>`;
+      <a href="#spin" class="btn btn-lime btn-sm">Join the ${v.name}</a></div>`;
 }
 
 /* ---------- Drawer ---------- */
@@ -3088,7 +3098,7 @@ document.addEventListener('pointerdown',e=>{
 });
 if(fine && !reduce){
   document.addEventListener('pointermove',e=>{
-    const m=e.target.closest && e.target.closest('.mag');
+    const m=null;
     document.querySelectorAll('.mag.is-mag').forEach(x=>{ if(x!==m){ x.classList.remove('is-mag'); x.style.setProperty('--mx','0px'); x.style.setProperty('--my','0px'); } });
     if(m && !m.disabled){ const r=m.getBoundingClientRect(); m.classList.add('is-mag'); m.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*10+'px'); m.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*8+'px'); }
     const sp=e.target.closest && e.target.closest('.spot');
@@ -3354,13 +3364,13 @@ function openChip(id){
   const d=$('chipDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
   setTimeout(()=>$('cdAmt').select(),50);
 }
-$('fgrid').addEventListener('click',e=>{ const b=e.target.closest('.fc-go'); if(b&&!b.disabled) openChip(b.dataset.id); });
-$('cdAmt').addEventListener('input',cdUpdate);
-$('cdQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const f=S.funds[cdCar];
+if($('fgrid')) $('fgrid').addEventListener('click',e=>{ const b=e.target.closest('.fc-go'); if(b&&!b.disabled) openChip(b.dataset.id); });
+if($('fgrid')) $('cdAmt').addEventListener('input',cdUpdate);
+if($('fgrid')) $('cdQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const f=S.funds[cdCar];
   $('cdAmt').value=b.dataset.v==='max'?Math.max(0,Math.min(S.usdc,f.price-f.raised)):b.dataset.v; cdUpdate(); });
-$('cdCancel').addEventListener('click',()=>$('chipDlg').close());
-$('chipDlg').addEventListener('click',e=>{ if(e.target===$('chipDlg')) $('chipDlg').close(); });
-$('chipForm').addEventListener('submit',e=>{
+if($('fgrid')) $('cdCancel').addEventListener('click',()=>$('chipDlg').close());
+if($('fgrid')) $('chipDlg').addEventListener('click',e=>{ if(e.target===$('chipDlg')) $('chipDlg').close(); });
+if($('fgrid')) $('chipForm').addEventListener('submit',e=>{
   e.preventDefault(); cdUpdate(); if($('cdGo').disabled) return;
   const v=Math.floor(+$('cdAmt').value), f=S.funds[cdCar], c=carById[cdCar];
   S.usdc-=v; f.raised+=v; if(!S.mine[cdCar]) f.people+=1; S.mine[cdCar]=(S.mine[cdCar]||0)+v;

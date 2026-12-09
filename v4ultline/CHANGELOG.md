@@ -5,6 +5,27 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · A real opening page, stricter design
+
+### Main page = the opening page
+- The hero explains the product in one paragraph: buy real cars together, pick an inspected car from a dealer, chip in from $100, the car is bought, insured and stored, you own your share, vote, and can sell any time.
+- Buttons: **Browse cars** (to the catalogue) and **How it works**.
+- The "Cars being funded now" grid and its chip-in window moved off the main page. Picking and buying happens in the catalogue (cars.html) and on each car's page.
+- The three hover cards are now a plain **How Vaultline works** row of 3 steps, each with a link to where you do it (Browse cars · See a listing · Open the Market). The Spin is one line under it.
+- New **What protects your money** block, 6 rules: full refund, price fixed with the dealer, independent inspection, insured and stored, costs up front, exit when you want.
+- Removed the "Everything else, on one page" tiles (the header already links every page).
+- Page order: Hero → How it works → Pipeline → What protects your money → Where your car lives → Roadmap → Browse cars.
+- Footer links: Cars, How it works, Spin, Market, Profile, Roadmap, FAQ.
+
+### Stricter design (all pages)
+- **No magnetic buttons** anywhere: buttons no longer follow the cursor.
+- Cards and buttons no longer lift on hover. Only the colour and border change.
+- Same corners everywhere: 8px buttons and fields, 6px small tags, 10px cards. No more round pills.
+- Section headings are aligned left everywhere.
+- The big footer wordmark is dimmer.
+
+---
+
 ## 2026-12-09 · Car catalogue (cars.html)
 
 A full catalogue page built on the patterns of real car marketplaces (mobile.de, AutoScout24, Carvana).
