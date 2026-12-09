@@ -727,7 +727,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links
 (function(){
   let st={}; try{ st=JSON.parse(localStorage.getItem('vaultline-v10')||'null')||{}; }catch(e){}
   const mine=st.mine||{}, L=window.VL_LISTINGS||{}, ids=Object.keys(mine).filter(k=>L[k]&&mine[k]>0);
-  if(!ids.length) return;
+  if(!ids.length){ document.querySelectorAll('a[href="#pools"]').forEach(a=>a.remove()); return; }
   const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   document.getElementById('pools').hidden=false;
   document.getElementById('plist').innerHTML=ids.map(k=>{ const c=L[k], tot=window.VL_COSTS(c).total, f=(st.funds||{})[k]||{}, raised=Math.min(tot,f.raised??c.raised), pc=raised/tot*100;
