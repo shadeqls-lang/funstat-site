@@ -5,6 +5,13 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · Brand on the first screen
+
+- The first screen now opens with the brand: the V mark and a spaced VAULTLINE wordmark, the same as the signage on the vault render, above "A share of the whole car".
+- The headline is a step smaller, so the brand leads.
+
+---
+
 ## 2026-12-06 · One header on every page, first cleanup pass
 
 ### Same top on every page
