@@ -5,6 +5,48 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-09 · Full car listings you can trust
+
+### New page: car.html (one per car)
+Opened from "Details", the photo or the name on any card in "Cars being funded now". `car.html#911`, `#rs6`, `#supra`, `#huracan`, `#gtr` and `#m3`.
+- **Header:** trim, year, mileage and city, plus badges: Inspected 96/100, Documents checked, Full refund if not funded, and the dealer.
+- **Photo** with the mileage on it, and key facts: mileage, year, power, owners before.
+- **Where this pool stands:** a timeline from Listed to Funding (with % and days left), then Purchase, Inspection and transport, In the vault.
+- **Specification:** year, mileage, owners, exterior, interior, engine, power, gearbox, drive, 0–100, fuel, VIN (masked).
+- **Where the car comes from:**
+  - the dealer, its city and how long it has traded;
+  - how many cars it has sold through Vaultline, the agreed price and the date it is held until;
+  - a note that the price is fixed in a reservation agreement.
+- **Independent inspection:**
+  - a 120-point score ring and a 10-item checklist with values (paint thickness, tyre tread and more);
+  - remarks highlighted, e.g. a stone chip or a repainted bumper.
+- **Service history** table: date, mileage, work, workshop.
+- **What the pool pays for:** car price, inspection and transport, first-year insurance, storage, repair reserve and the 2% fee, which add up to the pool target.
+- **Documents:** inspection report, registration, dealer agreement, insurance quote and service history. Each has a Preview with the key fields.
+- **What you own:** share, votes, income, exit on the Market, plus an honest risks note.
+- **Who is in:** recent backers with amounts and times. Your own line appears at the top once you chip in.
+- **Other cars being funded,** and a demo disclaimer.
+- **Sticky side panel:**
+  - pool target, funding bar, % / people / days left;
+  - amount with quick buttons, your share live, what is left in the pool, your balance after;
+  - **Chip in**, with checks;
+  - a full-refund guarantee with the date.
+
+  After chipping in: a "You own X%" box and a link to the profile.
+
+### Main page cards
+- Show the year and mileage on the photo, and "dealer · city · inspected N/100" under the name.
+- A **Details** button next to Chip in.
+- Prices are now the full pool target (car + first-year costs), the same as on the car page.
+
+### Profile
+- New **Cars you chipped in on** section (and a "Pools" link in the section row). It shows each car with its funding bar, your % and amount, and links to its page.
+
+### Shared
+- All listing data lives in `cars-data.js`, used by the main page, car.html and the profile.
+
+---
+
 ## 2026-12-09 · New concept: chip in on a car, the Spin is optional
 
 ### The main way in is now picking a car

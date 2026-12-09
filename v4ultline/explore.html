@@ -1886,6 +1886,14 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .cd-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .cd-acts .btn{height:48px;justify-content:center}
 .cd-acts .btn:disabled{opacity:.45;cursor:not-allowed}
+.fc-ph{position:relative;text-decoration:none}
+.fc-km{position:absolute;right:12px;top:12px;font-family:var(--f-mono);font-size:12px;color:var(--text);background:rgba(7,6,11,.78);padding:4px 8px;border-radius:7px}
+.fc-t a{font-size:17px;font-weight:600;color:var(--text);text-decoration:none}
+.fc-t a:hover{text-decoration:underline;text-underline-offset:3px}
+.fc-src{margin:-4px 0 0;font-size:13px;color:var(--dim)}
+.fc-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}
+.fc-acts .btn{height:44px;justify-content:center}
+.fc-go{margin-top:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -2330,6 +2338,7 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 <div id="fx" aria-hidden="true"><i class="fx-dim"></i><i class="fx-rays"></i><i class="fx-bloom"></i><i class="fx-flash"></i><i class="fx-ring"></i><i class="fx-flare"></i><i class="fx-bar t"></i><i class="fx-bar b"></i></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="cars-data.js"></script>
 <script>
 /* Two pages share this file: home (the car) and explore (how it works). Links to a section on the other page go there. */
 (function(){
@@ -3306,9 +3315,10 @@ function renderAll(){ renderBalance(); renderSpin(); renderProject(); renderDraw
 /* ---------- Init ---------- */
 
 /* ---------- cars being funded: the main way in ---------- */
-const FUND0={'911':{price:90000,raised:66600,people:214},'rs6':{price:120000,raised:62400,people:166},'supra':{price:58000,raised:52780,people:133},
-  'huracan':{price:330000,raised:135300,people:388},'gtr':{price:125000,raised:78750,people:190},'m3':{price:84000,raised:15120,people:37}};
-S.funds=Object.assign({},FUND0,S.funds||{}); S.mine=S.mine||{};
+const LST=window.VL_LISTINGS||{};
+const FUND0={}; Object.keys(LST).forEach(k=>{ const L=LST[k]; FUND0[k]={price:window.VL_COSTS(L).total,raised:L.raised,people:L.people}; });
+S.funds=S.funds||{}; Object.keys(FUND0).forEach(k=>{ const o=S.funds[k]||{}; S.funds[k]={price:FUND0[k].price,raised:Math.min(FUND0[k].price,typeof o.raised==='number'?o.raised:FUND0[k].raised),people:typeof o.people==='number'?o.people:FUND0[k].people}; });
+S.mine=S.mine||{};
 function fundOf(id){ return S.funds[id]; }
 function saveFunds(){ try{ const st=store.get()||{}; st.funds=S.funds; st.mine=S.mine; st.usdc=S.usdc; store.set(st); }catch(e){} }
 function renderFunds(){
@@ -3316,12 +3326,13 @@ function renderFunds(){
   g.innerHTML=Object.keys(FUND0).map(id=>{ const f=S.funds[id], c=carById[id]; if(!c) return '';
     const pc=Math.min(100,f.raised/f.price*100), full=pc>=100, mine=S.mine[id]||0;
     return `<article class="fc${full?' full':''}" data-id="${id}">
-      <div class="fc-ph">${media(c)}</div>
-      <div class="fc-b"><div class="fc-t"><b>${c.name}</b><span class="num">${money(f.price)}</span></div>
+      <a class="fc-ph" href="car.html#${id}" aria-label="${LST[id].title}: full listing">${media(c)}<span class="fc-km num">${LST[id].year} · ${num(LST[id].km)} km</span></a>
+      <div class="fc-b"><div class="fc-t"><a href="car.html#${id}">${LST[id].title}</a><span class="num">${money(f.price)}</span></div>
+      <p class="fc-src">${LST[id].dealer.name} · ${LST[id].dealer.city} · inspected ${LST[id].score}/100</p>
       <div class="fc-bar" role="progressbar" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100" aria-label="Funded"><i style="width:${pc.toFixed(1)}%"></i></div>
       <div class="fc-m num"><span>${Math.round(pc)}% · ${money(f.raised)}</span><span>${f.people} people</span></div>
       ${mine?`<p class="fc-mine num">You own ${(mine/f.price*100).toFixed(2)}% · ${money(mine)}</p>`:''}
-      <button type="button" class="btn ${full?'btn-ghost':'btn-lime'} fc-go" ${full?'disabled':''} data-id="${id}">${full?'Funded, buying now':(mine?'Add more':'Chip in')}</button></div></article>`; }).join('');
+      <div class="fc-acts"><a class="btn btn-ghost fc-more" href="car.html#${id}">Details</a><button type="button" class="btn ${full?'btn-ghost':'btn-lime'} fc-go" ${full?'disabled':''} data-id="${id}">${full?'Funded, buying now':(mine?'Add more':'Chip in')}</button></div></div></article>`; }).join('');
 }
 let cdCar=null;
 function cdUpdate(){
@@ -3333,7 +3344,7 @@ function cdUpdate(){
 }
 function openChip(id){
   cdCar=id; const f=S.funds[id], c=carById[id];
-  $('cdImg').src=`cars/${id}.webp`; $('cdName').textContent=c.name;
+  $('cdImg').src=`cars/${id}.webp`; $('cdName').textContent=LST[id]?LST[id].title:c.name;
   $('cdLeft').textContent=`${money(f.price-f.raised)} left of ${money(f.price)}`;
   $('cdAmt').value=Math.min(1000,f.price-f.raised); cdUpdate();
   const d=$('chipDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');

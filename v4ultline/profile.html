@@ -227,6 +227,19 @@ h1,h2,h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 h1,h2{font-stretch:112%;letter-spacing:-.038em}
 .num,[class*="num"]{font-variant-numeric:tabular-nums}
+
+.plist{display:grid;gap:8px}
+.pi{display:grid;grid-template-columns:120px minmax(0,1fr) 220px 120px;gap:20px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(18,15,26,.8);text-decoration:none;color:var(--text);transition:border-color .2s}
+.pi:hover{border-color:rgba(153,179,198,.4)}
+.pi img{width:120px;height:60px;object-fit:contain}
+.pi b{display:block;font-size:16px}
+.pi small{display:block;color:var(--dim);font-size:13px}
+.pi .pb{height:6px;border-radius:3px;background:rgba(153,179,198,.14);overflow:hidden}
+.pi .pb i{display:block;height:100%;background:#D3D7E7}
+.pi .pm{font-size:12.5px;color:var(--muted);margin-top:6px;font-family:var(--f-mono)}
+.pi .ps{text-align:right;font-family:var(--f-mono)}
+.pi .ps span{display:block;font-size:12.5px;color:var(--dim)}
+@media (max-width:760px){.pi{grid-template-columns:90px minmax(0,1fr)}.pi img{width:90px}.pi>div:nth-child(3),.pi .ps{grid-column:1/-1;text-align:left}}
 </style>
 <style>
 /* collectible cards, shared with the main site */
@@ -387,7 +400,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-  <div class="vn-sub"><div class="vn-in"><nav aria-label="On this page"><a href="#profit">Profit</a><a href="#collection">Cards</a><a href="#achievements">Achievements</a><a href="#activity">Activity</a></nav><div class="vn-act"><button type="button" id="share">Copy profile link</button></div></div></div>
+  <div class="vn-sub"><div class="vn-in"><nav aria-label="On this page"><a href="#pools">Pools</a><a href="#profit">Profit</a><a href="#collection">Cards</a><a href="#achievements">Achievements</a><a href="#activity">Activity</a></nav><div class="vn-act"><button type="button" id="share">Copy profile link</button></div></div></div>
   <div class="vn-sheet" id="vnSheet">
     <a href="index.html" data-page="index">Home</a>
     <a href="explore.html" data-page="explore">How it works</a>
@@ -432,6 +445,11 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
         <div class="legend" style="margin:0 0 14px" id="splitLeg"></div>
         <div class="bars" id="bars"></div></div>
     </div>
+  </section>
+
+  <section class="sec" id="pools" aria-labelledby="poolH" hidden>
+    <div class="sec-h"><h2 id="poolH">Cars you chipped in on</h2><p>Pools still filling. Each car is bought once its pool is full.</p></div>
+    <div class="plist" id="plist"></div>
   </section>
 
   <section class="sec" id="collection" aria-labelledby="colH">
@@ -703,6 +721,21 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links
 </script>
 <script>window.SOFT_REVEAL=['.sec .sec-h','.stat','.sec > .wrap > *:not(.sec-h)'];</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="cars-data.js"></script>
+<script>
+/* pools the visitor chipped in on (saved by the main page and car pages) */
+(function(){
+  let st={}; try{ st=JSON.parse(localStorage.getItem('vaultline-v10')||'null')||{}; }catch(e){}
+  const mine=st.mine||{}, L=window.VL_LISTINGS||{}, ids=Object.keys(mine).filter(k=>L[k]&&mine[k]>0);
+  if(!ids.length) return;
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  document.getElementById('pools').hidden=false;
+  document.getElementById('plist').innerHTML=ids.map(k=>{ const c=L[k], tot=window.VL_COSTS(c).total, f=(st.funds||{})[k]||{}, raised=Math.min(tot,f.raised??c.raised), pc=raised/tot*100;
+    return `<a class="pi" href="car.html#${k}"><img src="cars/${k}.webp" alt=""><div><b>${c.title}</b><small>${c.year} · ${c.km.toLocaleString('en-US')} km · ${c.dealer.name}</small></div>
+    <div><div class="pb"><i style="width:${pc.toFixed(1)}%"></i></div><div class="pm">${Math.round(pc)}% funded</div></div>
+    <div class="ps">${(mine[k]/tot*100).toFixed(2)}%<span>${usd.format(mine[k])}</span></div></a>`; }).join('');
+})();
+</script>
 <script src="vl.js"></script>
 <script src="soft.js"></script>
 </body>
