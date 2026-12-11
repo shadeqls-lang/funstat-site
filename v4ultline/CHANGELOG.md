@@ -5,6 +5,18 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-11 · Lighter site, Spin on its own page
+
+- New page **Spin** (`spin.html`): Vaults with odds, the roulette, rarities, all Spin cars. It has its own link in the header on every page.
+- How it works no longer has anything about the Spin. It is now: steps, costs, voting, exit.
+- FAQ removed from How it works and from the footer.
+- Less text everywhere, except the roadmap:
+  - Home: shorter intro, cards and safety rules; the vault block is three lines.
+  - How it works: one line per step; the worked example, the second timeline and the extra intros are gone.
+  - Car page: the "What you own" block is gone, with one line about risk in the buy panel instead; the backers list is shorter.
+  - Profile: achievements hidden; section subtitles removed.
+  - Market: the rules are now four short points instead of two 6-step lists and six cards.
+
 ## 2026-12-11 · Two ways to join, header split by function
 
 ### Main page

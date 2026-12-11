@@ -389,7 +389,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
       <nav class="vn-page" aria-label="On this page"><a href="#pools">Pools</a><a href="#profit">Profit</a><a href="#collection">Cards</a><a href="#activity">Activity</a><button type="button" id="share">Copy link</button></nav>
     </div>
     <div class="vn-right">
-      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
+      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num"><span id="balHdr">25,000</span> USDC</span><span id="countHdr" hidden>1</span></a>
       <button type="button" id="openDrawer" hidden></button>
       <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
@@ -401,7 +401,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
     <div class="vn-sp"><nav class="vn-page" aria-label="On this page"><a href="#pools">Pools</a><a href="#profit">Profit</a><a href="#collection">Cards</a><a href="#activity">Activity</a></nav></div>
     <p class="vn-sh">Vaultline</p>
     <a href="index.html" data-page="index">Home</a>
-    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
     <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
@@ -431,7 +431,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   </section>
 
   <section class="sec" id="profit" aria-labelledby="profitH">
-    <div class="sec-h"><h2 id="profitH">Where your profit came from</h2><p>Profit is what your shares are worth now, minus what you put in, plus every Yield payout you've received.</p></div>
+    <div class="sec-h"><h2 id="profitH">Where your profit came from</h2></div>
     <div class="pgrid">
       <div class="card2"><div class="h"><h3>Your money over time</h3><span class="sub">Monthly</span></div><div class="chart" id="chart"><div class="tip" id="tip"></div></div>
         <div class="legend"><span><i style="background:var(--up)"></i>Shares + Yield</span><span><i style="background:var(--dim)"></i>Put in</span></div></div>
@@ -443,17 +443,17 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
   </section>
 
   <section class="sec" id="pools" aria-labelledby="poolH" hidden>
-    <div class="sec-h"><h2 id="poolH">Cars you chipped in on</h2><p>Pools still filling. Each car is bought once its pool is full.</p></div>
+    <div class="sec-h"><h2 id="poolH">Cars you chipped in on</h2></div>
     <div class="plist" id="plist"></div>
   </section>
 
   <section class="sec" id="collection" aria-labelledby="colH">
-    <div class="sec-h"><h2 id="colH">Every car you co-own</h2><p>One card per project. The card shows the share, the ledger under it shows the money.</p></div>
+    <div class="sec-h"><h2 id="colH">Every car you co-own</h2></div>
     <div class="ctools"><div class="chips" id="rf" role="group" aria-label="Filter by rarity"></div><div class="chips" id="sort" role="group" aria-label="Sort cards"></div></div>
     <div class="cgrid" id="cards"></div>
   </section>
 
-  <section class="sec" id="achievements" aria-labelledby="achH">
+  <section class="sec" id="achievements" aria-labelledby="achH" hidden>
     <div class="sec-h"><h2 id="achH">Achievements</h2><div class="asum num" id="asum"></div></div>
     <div class="agrid" id="ach"></div>
   </section>
@@ -546,7 +546,7 @@ $('stats').innerHTML=`
   $('nxPay').innerHTML=`<span class="nx-k">Next Yield payout</span><b class="num">+${money(est)}</b><span class="nx-s">est. from ${payN} projects on ${new Date(pay).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</span>
     <span class="nx-t num" id="nxPayT"></span><a class="nx-a" href="#activity">See past payouts <span>→</span></a>`;
   $('nxSpin').innerHTML=`<span class="nx-k">Spin #0219 · Street Vault</span><b class="num">${fill}% filled</b><span class="nx-s">${money(pool*(100-fill)/100)} left before the Spin runs</span>
-    <span class="nx-bar"><i style="--f:${fill}%"></i></span><a class="nx-a" href="explore.html#spin">Join this Spin <span>→</span></a>`;
+    <span class="nx-bar"><i style="--f:${fill}%"></i></span><a class="nx-a" href="spin.html#spin">Join this Spin <span>→</span></a>`;
   const tick=()=>{ const n=Date.now(); $('nxVoteT').innerHTML='closes in '+clock(voteEnd-n); $('nxPayT').innerHTML='in '+clock(pay-n); };
   tick(); setInterval(tick,1000);
   const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ $('next').classList.add('on'); io.disconnect(); } },{threshold:.3}); io.observe($('next'));

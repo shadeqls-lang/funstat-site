@@ -377,7 +377,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
       <nav class="vn-page" aria-label="On this page"><a href="#overview">Phases</a><a href="#shipped">Shipped</a><a href="#vote">Vote</a><a href="#ideas">Ideas</a><a href="#faq">FAQ</a></nav>
     </div>
     <div class="vn-right">
-      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
+      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num"><span id="balHdr">25,000</span> USDC</span><span id="countHdr" hidden>1</span></a>
       <button type="button" id="openDrawer" hidden></button>
       <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
@@ -389,7 +389,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
     <div class="vn-sp"><nav class="vn-page" aria-label="On this page"><a href="#overview">Phases</a><a href="#shipped">Shipped</a><a href="#vote">Vote</a><a href="#ideas">Ideas</a><a href="#faq">FAQ</a></nav></div>
     <p class="vn-sh">Vaultline</p>
     <a href="index.html" data-page="index">Home</a>
-    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
     <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
@@ -491,7 +491,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
     <div class="wrap">
       <div class="mega-cta rv">
         <p>The fastest way to have a say in what comes next is a share of a car.</p>
-        <div class="hero-acts"><a class="btn btn-mist" href="explore.html#spin" style="height:54px;padding:0 28px;font-size:15.5px">Join the next Spin <span class="arr">→</span></a><a class="btn btn-ghost" href="profile.html" style="height:54px">Your profile</a></div>
+        <div class="hero-acts"><a class="btn btn-mist" href="spin.html#spin" style="height:54px;padding:0 28px;font-size:15.5px">Join the next Spin <span class="arr">→</span></a><a class="btn btn-ghost" href="profile.html" style="height:54px">Your profile</a></div>
       </div>
     </div>
     <p class="mega" id="megaTxt" aria-label="Built in the open. One phase at a time."></p>
@@ -501,7 +501,7 @@ h1,h2{font-stretch:112%;letter-spacing:-.038em}
 <footer>
   <div class="wrap">
     <a href="index.html" class="logo" aria-label="vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline<i>.</i></span></a>
-    <nav aria-label="Footer"><a href="explore.html#how">How it works</a><a href="explore.html#spin">Spin</a><a href="explore.html#pools">Vaults</a><a href="profile.html">Profile</a><a href="marketplace.html">Share market preview</a><a href="#top">Back to top</a></nav>
+    <nav aria-label="Footer"><a href="explore.html#how">How it works</a><a href="spin.html#spin">Spin</a><a href="spin.html#pools">Vaults</a><a href="profile.html">Profile</a><a href="marketplace.html">Share market preview</a><a href="#top">Back to top</a></nav>
     <p class="legal">Concept roadmap. Phases, order, dates and progress are examples and can change. Nothing on this page is a promise of a feature or a date, or an offer or solicitation for any security or token. For adults 18+.</p>
   </div>
 </footer>
@@ -614,7 +614,7 @@ const SHIP=[
   ['Oct 2026','Monthly Yield','Rental income now pays out every month, split by share.',null],
   ['Sep 2026','Profiles','Every card you own, your profit and your achievements on one page.',['profile.html','Your profile']],
   ['Aug 2026','Projects and votes','Every car is a project, and your share is your voting power.',null],
-  ['Jun 2026','Three Vaults','Street, Track and Collector, each with its own pool of cars.',['explore.html#pools','The Vaults']]];
+  ['Jun 2026','Three Vaults','Street, Track and Collector, each with its own pool of cars.',['spin.html#pools','The Vaults']]];
 $('ship').innerHTML=SHIP.map(([d,t,x,l],i)=>`<article class="sh rv" style="transition-delay:${(i%3)*.06}s"><div class="d"><span><i class="mk live"></i>Shipped</span>${d}</div><b>${t}</b><p>${x}</p>${l?`<a href="${l[0]}">${l[1]} →</a>`:''}</article>`).join('');
 
 /* ---------- vote: three votes, kept in this browser ---------- */

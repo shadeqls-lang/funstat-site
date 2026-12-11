@@ -244,7 +244,7 @@ dialog::backdrop{background:rgba(5,5,8,.72)}
       <nav class="vn-page" aria-label="On this page"><a href="#timeline">Pool</a><a href="#spec">Specs</a><a href="#dealer">Dealer</a><a href="#inspection">Inspection</a><a href="#costs">Costs</a><a href="#docs">Documents</a><a href="#qa">Questions</a></nav>
     </div>
     <div class="vn-right">
-      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
+      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
       <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num"><span id="balHdr">25,000</span> USDC</span><span id="countHdr" hidden>1</span></a>
       <button type="button" id="openDrawer" hidden></button>
       <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
@@ -256,7 +256,7 @@ dialog::backdrop{background:rgba(5,5,8,.72)}
     <div class="vn-sp"><nav class="vn-page" aria-label="On this page"><a href="#timeline">Pool</a><a href="#spec">Specs</a><a href="#dealer">Dealer</a><a href="#inspection">Inspection</a><a href="#costs">Costs</a><a href="#docs">Documents</a><a href="#qa">Questions</a></nav></div>
     <p class="vn-sh">Vaultline</p>
     <a href="index.html" data-page="index">Home</a>
-    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="spin.html" data-page="spin">Spin</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
     <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
@@ -299,7 +299,7 @@ if(!L){
   /* seeded backers so the list is stable between visits */
   let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0; const rnd=()=>((seed=Math.imul(seed^seed>>>15,2246822507)>>>0)%10000)/10000;
   const hex=()=>Math.floor(rnd()*65536).toString(16).padStart(4,'0');
-  const BACK=Array.from({length:7},(_,i)=>({who:`0x${hex()}…${hex()}`,amt:[100,250,500,1000,1500,2500,5000,9000][Math.floor(rnd()*8)],ago:[4,11,26,48,95,180,320][i]}));
+  const BACK=Array.from({length:4},(_,i)=>({who:`0x${hex()}…${hex()}`,amt:[100,250,500,1000,1500,2500,5000,9000][Math.floor(rnd()*8)],ago:[4,11,26,48,95,180,320][i]}));
 
   const daysLeft=Math.max(0,Math.ceil((L.deadline-Date.now())/864e5));
   const SPEC=[['Year',L.year],['Mileage',km(L.km)],['Owners before',L.owners],['Exterior',L.color],['Interior',L.interior],['Engine',L.engine],['Power',L.power],['Gearbox',L.gearbox],['Drive',L.drive],['0–100 km/h',L.accel.replace(' 0–100 km/h','')],['Fuel',L.fuel],['VIN',L.vin]];
@@ -344,7 +344,7 @@ if(!L){
           <div><b>${esc(L.dealer.name)}</b><p>${esc(L.dealer.city)} · dealer since ${L.dealer.since}</p></div>
           <a class="btn" href="#docs">See the agreement</a></div>
           <div class="dstats"><div><span>Cars sold through Vaultline</span><b class="num">${L.dealer.deals}</b></div><div><span>Price agreed</span><b class="num">${money(L.car)}</b></div><div><span>Price held until</span><b>${fmtDate(L.deadline)}</b></div></div>
-          <p class="sub" style="margin-top:12px">${esc(L.dealer.note)}. The price is fixed in a reservation agreement, so it cannot change while the pool fills.</p></section>
+          <p class="sub" style="margin-top:12px">Price fixed until the pool closes.</p></section>
 
         <section class="card" id="inspection"><div class="ch"><h2>Independent inspection</h2><span class="sub">120-point check before listing</span></div>
           <div class="score"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(153,179,198,.15)" stroke-width="8"/><circle cx="42" cy="42" r="36" fill="none" stroke="#D3D7E7" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(L.score/100*226).toFixed(1)} 226" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" fill="#ECEEF6" font-family="Geist Mono" font-size="20">${L.score}</text></svg>
@@ -365,15 +365,6 @@ if(!L){
         <section class="card" id="qa"><div class="ch"><h2>Questions about this car</h2><span class="sub">Answered by the dealer and Vaultline</span></div>
           <div class="qa">${QA.map(([q,a,w])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p><span>${esc(w)}</span></details>`).join('')}</div>
           <form class="ask" id="ask"><label for="askQ" class="sub">Ask your own question</label><div class="askrow"><input id="askQ" maxlength="240" placeholder="For example: are winter wheels included?"><button class="btn" type="submit">Send</button></div><p class="sub" id="askMsg" hidden></p></form></section>
-
-        <section class="card" id="terms"><div class="ch"><h2>What you own</h2></div>
-          <div class="terms">
-            <div class="term"><b>A share of this exact car</b><p>Your amount ÷ the pool target. 1,000 USDC here is ${(1000/price*100).toFixed(2)}%.</p></div>
-            <div class="term"><b>Votes, by share</b><p>Wrap colour, Yield, Hold or Recycle, and when to sell.</p></div>
-            <div class="term"><b>Income, by share</b><p>If owners vote for Yield, rental income is split every month.</p></div>
-            <div class="term"><b>Exit any time after purchase</b><p>Sell part or all of your share on the Market. Buyers pay no fee, sellers 2.5%.</p></div>
-          </div>
-          <p class="risk"><b>Risks.</b> Car prices go up and down, and so does your share. Repairs come out of the reserve first, then are voted on. Income is not guaranteed.</p></section>
 
         <section class="card" id="backers"><div class="ch"><h2>Who is in</h2><span class="sub num">${f.people} people · ${money(f.raised)}</span></div>
           <div class="backers">${mine?`<div class="bk you"><span class="av">You</span><span>You</span><span class="num">${money(mine)}</span><em>${(mine/price*100).toFixed(2)}%</em></div>`:''}
@@ -396,7 +387,7 @@ if(!L){
           <div class="out"><div><span>Your share</span><b id="oShare">–</b></div><div><span>Left in the pool</span><b>${money(f.price-f.raised)}</b></div><div><span>Your balance after</span><b id="oBal">–</b></div></div>
           <p class="err" id="err" hidden></p>
           <button type="button" class="btn btn-lime go" id="go">Chip in</button>`}
-          ${full?'':`<div class="safe">${ICON.shield}<span>If the pool is not full by <b>${fmtDate(L.deadline)}</b>, everyone gets their money back in full, automatically.</span></div>`}
+          ${full?'':`<div class="safe">${ICON.shield}<span>Not full by <b>${fmtDate(L.deadline)}</b>? Full refund.</span></div><p class="sub" style="margin:10px 0 0;font-size:12.5px">Car prices move, and your share moves with them.</p>`}
         </div>
         ${mine?`<div class="mine">You own <b>${(mine/price*100).toFixed(2)}%</b> of this car · <b>${money(mine)}</b>. <a href="profile.html">See it in your profile</a></div>`:''}
       </aside>
