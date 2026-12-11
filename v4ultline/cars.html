@@ -170,30 +170,24 @@ dialog::backdrop{background:rgba(5,5,8,.75)}
 <div class="vn-note"><span>Concept demo. Everything runs on demo USDC in your browser, nothing here is real money.</span><span class="vn-18">18+</span></div>
 <header class="vlnav" id="vlnav">
   <div class="vn-in">
-    <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
-    <nav class="vn-links" aria-label="Site">
-      <a href="index.html" data-page="index">Home</a>
-      <a href="cars.html" data-page="cars">Cars</a>
-      <a href="explore.html" data-page="explore">How it works</a>
-      <a href="explore.html#spin">Spin</a>
-      <a href="marketplace.html" data-page="marketplace">Market</a>
-      <a href="roadmap.html" data-page="roadmap">Roadmap</a>
-    </nav>
+    <div class="vn-left">
+      <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+      <nav class="vn-page" aria-label="On this page"><a href="#res">Results</a><button type="button" data-go="fopen">Filters</button><button type="button" data-go="trayGo">Compare</button></nav>
+    </div>
     <div class="vn-right">
-      <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
-      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
+      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
+      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num"><span id="balHdr">25,000</span> USDC</span><span id="countHdr" hidden>1</span></a>
       <button type="button" id="openDrawer" hidden></button>
       <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-  </div></div>
+  </div>
   <div class="vn-sheet" id="vnSheet">
+    <p class="vn-sh">On this page</p>
+    <div class="vn-sp"><nav class="vn-page" aria-label="On this page"><a href="#res">Results</a></nav></div>
+    <p class="vn-sh">Vaultline</p>
     <a href="index.html" data-page="index">Home</a>
-    <a href="cars.html" data-page="cars">Cars</a>
-    <a href="explore.html" data-page="explore">How it works</a>
-    <a href="explore.html#spin">Spin</a>
-    <a href="marketplace.html" data-page="marketplace">Market</a>
-    <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
     <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>

@@ -98,3 +98,31 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 /* strict headings: smaller, calmer */
 .s-head h2,.row-head h2,.hq-head h2,.sec-h h2,.xhead h1{font-size:clamp(30px,3.4vw,46px)!important;line-height:1.05!important;letter-spacing:-.03em!important}
 .s-head,.row-head{margin-bottom:32px!important}
+
+/* ---------- header v2: page actions left, site navigation right ---------- */
+.vn-in{gap:20px}
+.vn-left{display:flex;align-items:center;gap:20px;min-width:0;flex:1}
+.vn-page{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;padding-left:20px;border-left:1px solid rgba(255,255,255,.1)}
+.vn-page::-webkit-scrollbar{display:none}
+.vn-page a,.vn-page button,.vn-page span{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:6px!important;font:500 13px/1 var(--f-body);color:#8A9BB8;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.vn-page a:hover,.vn-page button:hover{color:#ECEEF6;background:rgba(255,255,255,.04)}
+.vn-page a[aria-current="true"]{color:#ECEEF6;background:rgba(255,255,255,.06)}
+.vn-page button{border:1px solid rgba(255,255,255,.1)}
+.vn-page.vn-crumb span:not([hidden])::before{content:"/";margin-right:8px;color:#6B7C9E}
+.vn-page.vn-crumb span{color:#ECEEF6;padding-left:0}
+.vn-right{gap:6px}
+.vn-links{margin-right:8px}
+.vn-links a{font-size:14px}
+.vn-btn .vn-count{min-width:0;height:22px;padding:0 7px;font-size:11.5px;color:#99B3C6}
+.vn-sub{display:none!important}
+.vn-sh{margin:12px 0 4px;font-size:12.5px;color:#6B7C9E}
+.vn-sp{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}
+.vn-sp nav{display:contents}
+.vn-sp a{height:36px!important;padding:0 12px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:8px!important;font-size:14px!important;justify-content:center!important}
+.vn-sp a::after{display:none!important}
+@media (max-width:1260px){.vn-btn .vn-count{display:none}}
+@media (max-width:1160px){.vn-left .vn-page{display:none!important}}
+@media (max-width:900px){.vn-links,.vn-btn{display:none}}
+html[data-page="home"] .vn-sp .pg-x,html[data-page="explore"] .vn-sp .pg-h{display:none!important}
+.vn-btn .vn-count{white-space:nowrap}
+.vn-sheet{background:#09080E!important}

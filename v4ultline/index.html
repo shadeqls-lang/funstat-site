@@ -1932,6 +1932,27 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 .tl2 span{display:block;margin-top:4px;color:var(--muted);font-size:14px}
 @media (max-width:760px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr span:nth-child(2){display:none}.tl2{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #D3D7E7}.tl2 div{padding:0 0 14px 16px}}
 .pipe .node b .sn{display:none}
+
+/* ===== two ways to join ===== */
+.ways{margin-top:clamp(56px,6vw,88px);padding-top:40px;border-top:1px solid var(--line);text-align:left}
+.ways-h{font-size:clamp(28px,3vw,40px);margin:0 0 24px}
+.ways-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.way{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line-2);border-radius:10px;background:rgba(14,13,20,.9)}
+.way.main{border-color:rgba(211,215,231,.32);background:rgba(22,22,32,.95)}
+.way-k{margin:0;font:500 12.5px/1 var(--f-mono);color:var(--muted)}
+.way.main .way-k{color:var(--text)}
+.way h3{margin:0;font-family:var(--f-display);font-stretch:110%;font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em}
+.way > p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.way dl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.way dl div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.way dt{font-size:12.5px;color:var(--dim)}
+.way dd{margin:2px 0 0;font-size:14.5px;font-weight:500}
+.way-s{margin:0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap;counter-reset:w}
+.way-s li{counter-increment:w;font-size:13.5px;color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:6px}
+.way-s li::before{content:counter(w) "  ";font-family:var(--f-mono);color:var(--text)}
+.way-w{margin:0!important;font-size:13px!important;color:#C9B48F!important}
+.way-a{margin-top:auto;padding-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:860px){.ways-g{grid-template-columns:minmax(0,1fr)}.way{padding:20px}.way-a .btn{flex:1;justify-content:center}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add("js");(function(){var x=/explore(\.html)?\/?$/.test(location.pathname);document.documentElement.dataset.page=x?'explore':'home';if(x)document.title='How it works · Vaultline';})()</script>
@@ -1946,31 +1967,24 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
 <div class="vn-note"><span>Concept demo. Everything runs on demo USDC in your browser, nothing here is real money.</span><span class="vn-18">18+</span></div>
 <header class="vlnav" id="vlnav">
   <div class="vn-in">
-    <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
-    <nav class="vn-links" aria-label="Site">
-      <a href="index.html" data-page="index">Home</a>
-      <a href="cars.html" data-page="cars">Cars</a>
-      <a href="explore.html" data-page="explore">How it works</a>
-      <a href="explore.html#spin">Spin</a>
-      <a href="marketplace.html" data-page="marketplace">Market</a>
-      <a href="roadmap.html" data-page="roadmap">Roadmap</a>
-    </nav>
+    <div class="vn-left">
+      <a href="index.html" class="vn-logo" aria-label="Vaultline home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h5l4 9 4-9h5l-7.2 16H10.2z" fill="#D3D7E7"/><path d="M10 4h4l-2 4.5z" fill="#07060B"/></svg><span>vaultline</span></a>
+      <nav class="vn-page pg-h" aria-label="On this page"><a href="#ways">Two ways</a><a href="#showroom">Pipeline</a><a href="#safe">Safety</a><a href="#vault">Vault</a><a href="#roadmap-win">What's next</a></nav><nav class="vn-page pg-x" aria-label="On this page"><a href="#how">Steps</a><a href="#costs">Costs</a><a href="#project">Project</a><a href="#exit">Exit</a><a href="#luck">Spin</a><a href="#faq">FAQ</a></nav>
+    </div>
     <div class="vn-right">
-      <a href="profile.html" class="vn-bal num" id="balPill" title="Your demo balance"><span>USDC</span><b id="balHdr">25,000</b></a>
-      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num" id="countHdr">1</span></a>
+      <nav class="vn-links" aria-label="Site"><a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a></nav>
+      <a href="profile.html" class="vn-btn" data-page="profile" id="hdrProfile">Profile <span class="vn-count num"><span id="balHdr">25,000</span> USDC</span><span id="countHdr" hidden>1</span></a>
       <button type="button" id="openDrawer" hidden></button>
       <a href="cars.html" class="vn-cta" id="hdrSpin">Pick a car</a>
       <button type="button" class="vn-menu" id="vnMenu" aria-expanded="false" aria-controls="vnSheet" aria-label="Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-  <div class="vn-sub pg-x"><div class="vn-in"><nav aria-label="On this page"><a href="#how">Six steps</a><a href="#costs">Costs</a><a href="#project">Your project</a><a href="#exit">Exit</a><a href="#luck">Spin</a><a href="#vehicles">Spin cars</a><a href="#faq">FAQ</a></nav></div></div>
   <div class="vn-sheet" id="vnSheet">
+    <p class="vn-sh">On this page</p>
+    <div class="vn-sp"><nav class="vn-page pg-h" aria-label="On this page"><a href="#ways">Two ways</a><a href="#showroom">Pipeline</a><a href="#safe">Safety</a><a href="#vault">Vault</a><a href="#roadmap-win">What's next</a></nav><nav class="vn-page pg-x" aria-label="On this page"><a href="#how">Steps</a><a href="#costs">Costs</a><a href="#project">Project</a><a href="#exit">Exit</a><a href="#luck">Spin</a><a href="#faq">FAQ</a></nav></div>
+    <p class="vn-sh">Vaultline</p>
     <a href="index.html" data-page="index">Home</a>
-    <a href="cars.html" data-page="cars">Cars</a>
-    <a href="explore.html" data-page="explore">How it works</a>
-    <a href="explore.html#spin">Spin</a>
-    <a href="marketplace.html" data-page="marketplace">Market</a>
-    <a href="roadmap.html" data-page="roadmap">Roadmap</a>
+    <a href="cars.html" data-page="cars">Cars</a><a href="explore.html" data-page="explore">How it works</a><a href="marketplace.html" data-page="marketplace">Market</a><a href="roadmap.html" data-page="roadmap">Roadmap</a>
     <a href="profile.html" data-page="profile">Profile</a>
     <div class="vn-sbal"><span>Demo balance</span><b><span data-bal>25,000</span> USDC</b></div>
   </div>
@@ -1987,10 +2001,10 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
       <span class="u-name">Vaultline</span>
     </div>
     <h1><span class="l1">A share</span> <span class="l2">of the whole car</span></h1>
-    <p class="lede">Vaultline lets people buy real cars together. Pick an inspected car from a dealer, chip in from $100, and when the pool is full the car is bought, insured and stored. <strong>You own your share of it</strong>, vote on what it does next, and can sell your share at any time.</p>
+    <p class="lede">Vaultline lets people own real cars together. <strong>Invest in a car you choose</strong>, or let the Spin pick one for you. Either way the car is bought, insured and stored, and you own your share of it.</p>
     <div class="hero-ctas">
       <a href="cars.html" class="btn btn-lime" id="heroJoin">Browse cars <span class="arr">→</span></a>
-      <a href="#how-short" class="btn btn-ghost">How it works</a>
+      <a href="#ways" class="btn btn-ghost">Two ways to join <span class="arr">↓</span></a>
       <span hidden><span id="heroSpinNo">#0219</span></span>
     </div>
 
@@ -2007,14 +2021,36 @@ body h1:not(.pipe-word),body h2:not(.pipe-word){font-weight:600}
     <div class="split-key" aria-hidden="true"><span class="k-real"><i></i>Real metal: funded so far</span><span class="k-grid"><i></i>Grid: still open, chip in</span></div>
     <div class="hero-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Drag the car to turn it</div>
 
-    <div class="how3" id="how-short">
-      <h2 class="how3-h">How Vaultline works</h2>
-      <ol class="how3-l">
-        <li><span class="n">1</span><div><b>Pick a car</b><p>Every car comes from a dealer, with an independent 120-point inspection, its service history and a price fixed until the pool closes.</p><a href="cars.html">Browse cars</a></div></li>
-        <li><span class="n">2</span><div><b>Chip in from $100</b><p>Your share is your amount divided by the pool target. If the pool is not full by its deadline, everyone is refunded in full.</p><a href="car.html#911">See a listing</a></div></li>
-        <li><span class="n">3</span><div><b>Own it together</b><p>The car is bought, insured and stored in the vault. Owners vote on what it does next, earn rental income on Yield and can sell their share on the Market.</p><a href="marketplace.html">Open the Market</a></div></li>
-      </ol>
-      <p class="how3-alt">Can't choose a car? <a href="explore.html#spin">The Spin</a> picks one for your pool.</p>
+    <div class="ways" id="ways">
+      <h2 class="ways-h">Two ways to join</h2>
+      <div class="ways-g">
+        <article class="way main">
+          <p class="way-k">Investment</p>
+          <h3>Invest in a car you choose</h3>
+          <p>Pick a specific car from a dealer, chip in from 100 USDC and own that share of it. Its value follows the car's market price, it can earn rental income, and you can sell your share at any time.</p>
+          <dl>
+            <div><dt>Minimum</dt><dd>100 USDC</dd></div>
+            <div><dt>Who picks the car</dt><dd>You</dd></div>
+            <div><dt>If the pool doesn't fill</dt><dd>Full refund</dd></div>
+            <div><dt>Main risk</dt><dd>The car's price moves</dd></div>
+          </dl>
+          <ol class="way-s"><li>Pick an inspected car</li><li>Chip in</li><li>Own, vote, earn or sell</li></ol>
+          <div class="way-a"><a href="cars.html" class="btn btn-lime">Browse cars <span class="arr">→</span></a><a href="explore.html#how" class="btn btn-ghost">How investing works</a></div>
+        </article>
+        <article class="way">
+          <p class="way-k">Game of chance</p>
+          <h3>Let the Spin pick</h3>
+          <p>Put in from 50 USDC and the Spin picks a car from a Vault when the pool fills. It can land on a car worth more or less than you expected. The odds are shown before you join.</p>
+          <dl>
+            <div><dt>Minimum</dt><dd>50 USDC</dd></div>
+            <div><dt>Who picks the car</dt><dd>The Spin, at shown odds</dd></div>
+            <div><dt>If the pool doesn't fill</dt><dd>Full refund</dd></div>
+            <div><dt>Main risk</dt><dd>You don't choose the car</dd></div>
+          </dl>
+          <p class="way-w">Only play with money you can afford to lose. 18+.</p>
+          <div class="way-a"><a href="explore.html#spin" class="btn btn-ghost">Try the Spin <span class="arr">→</span></a><a href="explore.html#pools" class="btn btn-ghost">See the odds</a></div>
+        </article>
+      </div>
     </div>
   </div>
   </div>

@@ -24,6 +24,7 @@
     var n = Array.isArray(s.projects) ? s.projects.length : 1;
     var b = d.getElementById('balHdr'); if (b && !window.VL_OWN_BALANCE) b.textContent = Math.round(usdc).toLocaleString('en-US');
     var c = d.getElementById('countHdr'); if (c) c.textContent = n;
+    var t = d.getElementById('hdrProfile'); if (t) t.title = n + (n === 1 ? ' project' : ' projects');
     d.querySelectorAll('[data-bal]').forEach(function (e) { e.textContent = Math.round(usdc).toLocaleString('en-US'); });
   }
   paint();
@@ -50,7 +51,9 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* section row: mark the section in view and keep its link visible */
-  var sub = nav.querySelector('.vn-sub nav');
+  /* page buttons that trigger something on the page */
+  nav.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { var t = d.getElementById(b.getAttribute('data-go')); if (t && !t.disabled) t.click(); }); });
+  var sub = [].slice.call(nav.querySelectorAll('.vn-left .vn-page')).filter(function (n) { return n.offsetParent !== null || getComputedStyle(n).display !== 'none'; })[0];
   if (sub && 'IntersectionObserver' in window) {
     var links = [].slice.call(sub.querySelectorAll('a[href^="#"]'));
     var secs = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);

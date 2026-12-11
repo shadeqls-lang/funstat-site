@@ -5,6 +5,37 @@ Live: http://funstat.xyz/v4ultline/
 
 ---
 
+## 2026-12-11 · Two ways to join, header split by function
+
+### Main page
+- The hero stays "A share of the whole car". The text now names both options: invest in a car you choose, or let the Spin pick one. Buttons: **Browse cars** and **Two ways to join ↓**.
+- New **Two ways to join** block right under the hero:
+  - **Invest in a car you choose** (main, marked "Investment"):
+    - from 100 USDC, you pick the car, full refund if the pool doesn't fill;
+    - main risk: the car's price moves;
+    - three steps, then Browse cars and How investing works.
+  - **Let the Spin pick** (marked "Game of chance"):
+    - from 50 USDC, the Spin picks at shown odds, full refund if the pool doesn't fill;
+    - main risk: you don't choose the car;
+    - "Only play with money you can afford to lose. 18+";
+    - Try the Spin and See the odds.
+- This replaces the earlier "How Vaultline works" row.
+
+### Header on every page: page actions on the left, site navigation on the right
+- **Left, after the logo:** small links and buttons for the page you are on. The one you are reading is highlighted as you scroll.
+  - Home: Two ways · Pipeline · Safety · Vault · What's next
+  - How it works: Steps · Costs · Project · Exit · Spin · FAQ
+  - Cars: Results · Filters · Compare
+  - Car page: Pool · Specs · Dealer · Inspection · Costs · Documents · Questions
+  - Profile: Pools · Profit · Cards · Activity · Copy link
+  - Roadmap: Phases · Shipped · Vote · Ideas · FAQ
+  - Market: breadcrumb
+- **Right:** Cars · How it works · Market · Roadmap (current page marked), Profile with the balance inside it, and Pick a car.
+- The second row under the header is gone, so the header is one line on every page. The separate balance pill is merged into Profile.
+- Phones: logo, Pick a car and a menu. The menu shows "On this page" buttons first, then the site pages and the balance.
+
+---
+
 ## 2026-12-09 · How it works rebuilt for the chip-in model, car page Q&A
 
 ### How it works (explore.html)
