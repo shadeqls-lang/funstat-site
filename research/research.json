@@ -19,6 +19,15 @@
   },
   {
     "c": 1,
+    "name": "HWOS Service Club",
+    "url": "https://www.hwos.co.uk/service-club-info",
+    "cat": "Монтаж",
+    "task": "Покупки отопительных запчастей; токены",
+    "gifts": "Love2shop, Mastercard",
+    "done": false
+  },
+  {
+    "c": 1,
     "name": "myVaillant myREWARDS",
     "url": "https://www.myvaillantpro.co.uk/myrewards",
     "cat": "Монтаж",
@@ -28,11 +37,29 @@
   },
   {
     "c": 1,
+    "name": "Salamander Pumps",
+    "url": "https://www.salamanderpumps.co.uk/loyalty-program/",
+    "cat": "Монтаж",
+    "task": "Регистрация установленной продукции",
+    "gifts": "Amazon, Love2shop, iTunes, M&S",
+    "done": false
+  },
+  {
+    "c": 1,
     "name": "Viessmann VPlus",
     "url": "https://vplus.viessmann.co.uk/register/a385c0ff-0aff-49cd-8f90-6a64128632ce/user-details",
     "cat": "Монтаж",
     "task": "Регистрация установленного оборудования; карты уточнить",
     "gifts": "",
+    "done": false
+  },
+  {
+    "c": 1,
+    "name": "WiloXperts",
+    "url": "https://www.wiloxperts.co.uk/join-wiloxperts",
+    "cat": "Монтаж",
+    "task": "Покупка подходящих насосов Wilo; для монтажников",
+    "gifts": "Amazon",
     "done": false
   },
   {
@@ -51,6 +78,24 @@
     "cat": "Строительство",
     "task": "Покупки товаров партнёров; баллы VIPoints",
     "gifts": "Amazon, Zalando",
+    "done": false
+  },
+  {
+    "c": 5,
+    "name": "Midea Club",
+    "url": "https://www.midea.com/es/midea-club",
+    "cat": "Монтаж",
+    "task": "Подтверждённая установка оборудования; для монтажников",
+    "gifts": "Amazon",
+    "done": false
+  },
+  {
+    "c": 5,
+    "name": "mySchneider Rewards",
+    "url": "https://blogespanol.se.com/hogares/2025/07/30/myschneider-rewards-schneider-electric/",
+    "cat": "Электротехника",
+    "task": "Покупки, обучение и мероприятия; для электриков; ассортимент зависит от каталога",
+    "gifts": "Подарочные карты",
     "done": false
   },
   {
@@ -91,10 +136,37 @@
   },
   {
     "c": 6,
+    "name": "Well / Amentum",
+    "url": "https://www.well.co/amentum",
+    "cat": "Здоровье",
+    "task": "Программа здоровья для подходящих сотрудников Amentum",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "AASM Sleep ISR",
+    "url": "https://isr.aasm.org/RecordRewardsProgram",
+    "cat": "Медицина",
+    "task": "Для учреждений: предоставление допустимых обезличенных исследований сна согласно требованиям программы; GEO участников уточнить",
+    "gifts": "Amazon",
+    "done": false
+  },
+  {
+    "c": 6,
     "name": "BCBS Texas Medicaid",
     "url": "https://www.bcbstx.com/medicaid/benefits-and-coverage/value-added-services",
     "cat": "Медицина",
     "task": "Wellness Rewards для участников Medicaid",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Chorus Community Health Plans",
+    "url": "https://chorushealthplans.org/for-members/member-resources/member-wellness-portal",
+    "cat": "Медицина",
+    "task": "Оздоровительные мероприятия для застрахованных участников",
     "gifts": "Подарочные карты",
     "done": false
   },
@@ -172,6 +244,15 @@
   },
   {
     "c": 6,
+    "name": "Interlight Lumen Points",
+    "url": "https://www.interlightus.com/loyalty-rewards/",
+    "cat": "Электротехника",
+    "task": "Покупки освещения и комплектующих; условия корпоративного использования",
+    "gifts": "Amazon, Home Depot, Starbucks, Nike",
+    "done": false
+  },
+  {
+    "c": 6,
     "name": "BriteCo Rewards",
     "url": "https://brite.co/briteco-rewards/",
     "cat": "Ювелирные изделия",
@@ -186,6 +267,60 @@
     "cat": "Электротехника",
     "task": "Каталог карт Premio; условия начисления уточнить",
     "gifts": "Amazon, Walmart",
+    "done": false
+  },
+  {
+    "c": 30,
+    "name": "Club Premio (Polyglass)",
+    "url": "https://www.club-premio.com/Anonymous/Login.aspx",
+    "cat": "Строительство",
+    "task": "США и Канада; покупки кровельных материалов, обучение; бренды зависят от каталога",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 30,
+    "name": "BRAVO",
+    "url": "https://getbravo.io/features/extensive-rewards/",
+    "cat": "HR",
+    "task": "Поощрения сотрудников; доступные карты зависят от страны и работодателя",
+    "gifts": "Amazon, Netflix, Spotify, Uber, Zalando",
+    "done": false
+  },
+  {
+    "c": 30,
+    "name": "HiThrive",
+    "url": "https://www.hithrive.com/",
+    "cat": "HR",
+    "task": "Поощрения сотрудников от работодателя; каталог зависит от страны и организации",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 30,
+    "name": "Nectar",
+    "url": "https://nectarhr.com/",
+    "cat": "HR",
+    "task": "Признание и задания сотрудников; каталог зависит от работодателя и страны",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 30,
+    "name": "Recognize",
+    "url": "https://recognizeapp.com/",
+    "cat": "HR",
+    "task": "Поощрения сотрудников; каталог зависит от страны и организации",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 31,
+    "name": "GROHE +",
+    "url": "https://play.google.com/store/apps/details?id=com.grohe.loyalty",
+    "cat": "Монтаж",
+    "task": "Сервисное приложение установщиков; наличие обмена баллов на карты и GEO не подтверждено",
+    "gifts": "",
     "done": false
   }
 ]
