@@ -1,0 +1,9 @@
+function art(n){
+const rep=(x,k,fn)=>Array.from({length:k},(_,i)=>fn(x+i*8,i)).join('')
+let city=rep(0,20,(x,i)=>'<path d="M'+x+' 112v-'+(10+i*7%22)+'h8v28"/>')
+let rome='<g transform="translate(0 11) skewY(-6)"><path d="M12 111V54Q43 24 106 26v14h9v17h12v10h25v46Z"/>'+[30,50,70,90].map((y,i)=>'<path d="M25 '+(y+12)+'Q64 '+(y-5)+' 107 '+y+'h'+(i*15)+'"/>'+rep(28,10+i*2,(x,j)=>'<path fill="currentColor" fill-opacity=".26" d="M'+x+' '+(y+16+Math.pow(Math.max(0,9-j),2)*.14)+'v-10a2.6 3.8 0 0 1 5.2 0v10Z"/>')).join('')+'</g>'
+let london='<circle cx="63" cy="70" r="32"/><circle cx="63" cy="70" r="29"/>'+rep(0,16,(x,i)=>'<path transform="rotate('+i*22.5+' 63 70)" d="M63 70V38m-2 -2h4v4h-4Z"/>')+'<path d="M48 110l15-40 15 40M95 110V42h23v68M93 42h27l-5-7-3-15-5-12-5 12-4 15ZM107 0v8M95 66h23M95 62h23M97 36h19"/><circle cx="106.5" cy="52" r="8"/><path d="M107 46v6l4 2M99 70v38m5 0V70m5 0v38m5 0V70M122 110V80l5-13 5 13v30m0-23h22"/>'
+let palace='<path d="M15 110V72h16V60h13V48h16V32h56v16h16v12h12v12h12v38M55 32h66L88 20ZM88 20V6h12v7H88M48 60h80M32 72h112M16 91h140"/>'+[36,51,63,76,94].map((y,i)=>rep(64-i*12,6+i*3,x=>'<path d="M'+x+' '+y+'h4v'+(i>2?12:8)+'h-4Z"/>')).join('')
+let gate='<path d="M4 110V64h145v46M16 64V42h125v22M10 42h137v-5H10ZM15 48h126M16 58h125M43 37v-6h68v6M76 31V11m-5 5h10M65 30L51 14l9 1 11 8 5-6 7 6 13-9 5 2-14 14Z"/>'+rep(22,6,(x,i)=>'<path d="M'+(22+i*21)+' 64v4h2v35h-2v6h12v-6h-2V68h2v-4M'+(28+i*21)+' 69v33"/>')
+return '<svg class="art" viewBox="0 0 150 115" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><g opacity=".5"><path d="M0 22h23q5-10 14 0h18m62-3h10q6-9 13 0h20M30 12h15m78 16h26"/></g>'+([rome,london,palace,gate][n]||city+'<circle cx="101" cy="49" r="28"/><ellipse cx="101" cy="49" rx="14" ry="28"/><path d="M73 49h56M77 36h48M77 62h48"/>')+'</svg>'
+}
