@@ -1,1 +1,191 @@
-[]
+[
+  {
+    "c": 0,
+    "name": "Lesaffre & Me",
+    "url": "https://lesaffre.it/lesaffre-me/",
+    "cat": "Продукты",
+    "task": "Покупка товаров; для профессионалов выпечки; карты уточнить",
+    "gifts": "",
+    "done": false
+  },
+  {
+    "c": 1,
+    "name": "Baxi Works",
+    "url": "https://www.baxiworks.co.uk/why-join/rewarding",
+    "cat": "Монтаж",
+    "task": "Регистрация оборудования; для монтажников",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 1,
+    "name": "myVaillant myREWARDS",
+    "url": "https://www.myvaillantpro.co.uk/myrewards",
+    "cat": "Монтаж",
+    "task": "Регистрация установок; для специалистов",
+    "gifts": "Amazon, Screwfix",
+    "done": false
+  },
+  {
+    "c": 1,
+    "name": "Viessmann VPlus",
+    "url": "https://vplus.viessmann.co.uk/register/a385c0ff-0aff-49cd-8f90-6a64128632ce/user-details",
+    "cat": "Монтаж",
+    "task": "Регистрация установленного оборудования; карты уточнить",
+    "gifts": "",
+    "done": false
+  },
+  {
+    "c": 1,
+    "name": "BetterPoints",
+    "url": "https://www.betterpoints.org/",
+    "cat": "Фитнес",
+    "task": "Участие в локальных программах и активностях",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 4,
+    "name": "VIPros",
+    "url": "https://vipros.fr/cartes-cadeaux",
+    "cat": "Строительство",
+    "task": "Покупки товаров партнёров; баллы VIPoints",
+    "gifts": "Amazon, Zalando",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "BioBridge Global",
+    "url": "https://biobridgeglobal.org/donors/blood-donation/resources-for-donors/donor-rewards-program/",
+    "cat": "Донорство",
+    "task": "Донации; карты через Tango",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Carter BloodCare",
+    "url": "https://www.carterbloodcare.org/donate-blood/dedicated-donor-rewards/",
+    "cat": "Донорство",
+    "task": "Донации; электронные подарочные карты",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Community Blood Center",
+    "url": "https://www.communityblood.org/rewards/",
+    "cat": "Донорство",
+    "task": "Запись, донации и опросы",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Quartz Well Rewards",
+    "url": "https://quartzbenefits.com/health-wellness-program/quartz-well-rewards/",
+    "cat": "Здоровье",
+    "task": "Здоровые привычки и профилактика; только подходящие участники",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "BCBS Texas Medicaid",
+    "url": "https://www.bcbstx.com/medicaid/benefits-and-coverage/value-added-services",
+    "cat": "Медицина",
+    "task": "Wellness Rewards для участников Medicaid",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Kings Two Dental",
+    "url": "https://www.kings2.com/pages/reward-points-program",
+    "cat": "Медицина",
+    "task": "Заказы стоматологических материалов; для стоматологий",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "DAB DCLUB",
+    "url": "https://dclub.dabpumps.com/us/rewards.html",
+    "cat": "Монтаж",
+    "task": "Установка оборудования, обучение и опросы; каталог уточнить",
+    "gifts": "",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Paxton Rewards",
+    "url": "https://www.paxton-access.com/us/install-paxton/resources/paxton-rewards/",
+    "cat": "Монтаж",
+    "task": "Покупки у партнёров; для установщиков",
+    "gifts": "Amazon",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Purina Pro Club",
+    "url": "https://www.purinaproclub.com/frequently-asked-questions",
+    "cat": "Питомцы",
+    "task": "Покупки Purina и рекомендации; действуют условия участия",
+    "gifts": "Visa, Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Dinova myDinova",
+    "url": "https://www.dinova.com/mydinova-rewards/",
+    "cat": "Рестораны",
+    "task": "Покупки корпоративной картой в ресторанах-партнёрах",
+    "gifts": "Amazon, Target",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Atlas PRO+",
+    "url": "https://www.atlasroofing.com/asphalt-life/win-a-classic-truck-with-atlas-pro-plus",
+    "cat": "Строительство",
+    "task": "Программа для кровельщиков; карты и условия уточнить",
+    "gifts": "",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "Floor & Decor PRO",
+    "url": "https://www.flooranddecor.com/pro-premier-rewards-program?pp=1",
+    "cat": "Строительство",
+    "task": "Покупки профессионалов и их клиентов",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "ICT Rewards",
+    "url": "https://innovativeconcrete.com/pages/contractor-rewards-prizes",
+    "cat": "Строительство",
+    "task": "Вознаграждения для подрядчиков; условия начисления уточнить",
+    "gifts": "Visa",
+    "done": false
+  },
+  {
+    "c": 6,
+    "name": "BriteCo Rewards",
+    "url": "https://brite.co/briteco-rewards/",
+    "cat": "Ювелирные изделия",
+    "task": "Оценки ювелирных изделий; для профессионалов; актуальность уточнить",
+    "gifts": "Подарочные карты",
+    "done": false
+  },
+  {
+    "c": 7,
+    "name": "Premio Westburne",
+    "url": "https://www.premiowestburne.ca/produit/25-gift-card/",
+    "cat": "Электротехника",
+    "task": "Каталог карт Premio; условия начисления уточнить",
+    "gifts": "Amazon, Walmart",
+    "done": false
+  }
+]
